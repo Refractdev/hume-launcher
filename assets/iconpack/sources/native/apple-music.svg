@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480"><defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ff5770"/><stop offset="1" stop-color="#f3154d"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="silver" x2=".25" y2="1"><stop stop-color="#fafbfc"/><stop offset=".4" stop-color="#c6cbd0"/><stop offset="1" stop-color="#88929c"/></linearGradient>
+ <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#ff5c98"/><stop offset="1" stop-color="#ec1756"/></linearGradient>
+ <linearGradient id="lime" x2=".8" y2="1"><stop stop-color="#d9fc2d"/><stop offset="1" stop-color="#71d80f"/></linearGradient>
+ <linearGradient id="cyan" x2=".8" y2="1"><stop stop-color="#58f8ec"/><stop offset="1" stop-color="#07badd"/></linearGradient>
+ </defs><path fill="url(#bg)" d="M0 0h800v480H0z"/><path d="M354 153q0-12 12-15l157-33q12-3 12 10v170q0 29-35 38c-29 8-52-3-52-22 0-20 24-38 53-38h10V159l-133 28v135q0 28-34 37c-29 8-52-3-52-22s23-37 51-38h11z" fill="#fff"/></svg>

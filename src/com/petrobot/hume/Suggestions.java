@@ -149,7 +149,7 @@ final class Suggestions {
         if (own != null) return own;
         SharedPreferences p = prefs(c);
         if (!p.contains(K_SHELF) && !p.getBoolean(K_ENABLED, true)) return SHELF_NONE;  // older setting
-        return p.getString(K_SHELF, SHELF_BOTH);
+        return p.getString(K_SHELF, SHELF_NONE);
     }
 
     static void setShelf(Context c, String value) {

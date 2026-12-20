@@ -82,7 +82,7 @@ final class Search {
     }
 
     static boolean titlesEnabled(Context c) {
-        return prefs(c).getBoolean(K_TITLES, true);
+        return prefs(c).getBoolean(K_TITLES, false);
     }
 
     // ------------------------------------------------------------------ recent searches
@@ -148,9 +148,12 @@ final class Search {
 
     /** Titles matching q on any service in India (JustWatch), best match first. */
     static List<Title> titles(Context c, String q, Apps apps) throws Exception {
+        String country = Locale.getDefault().getCountry().toUpperCase(Locale.ROOT);
+        if (!country.matches("[A-Z]{2}")) return new ArrayList<>();
         JSONObject vars = new JSONObject().put("q", q).put("first", MAX_TITLES);
         JSONObject res = post("https://apis.justwatch.com/graphql",
-                new JSONObject().put("query", JW_SEARCH).put("variables", vars).toString());
+                new JSONObject().put("query", JW_SEARCH.replace("country: IN", "country: " + country))
+                        .put("variables", vars).toString());
         JSONArray edges = res.getJSONObject("data").getJSONObject("popularTitles").getJSONArray("edges");
         List<Title> out = new ArrayList<>();
         for (int i = 0; i < edges.length(); i++) {

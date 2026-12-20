@@ -78,6 +78,9 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".NativeUiActivity" android:exported="false"
+            android:screenOrientation="landscape" android:theme="@style/HomeTheme" />
+
         <!-- Control Center: Power Off / Sleep Timer (force-lock device admin only). -->
         <receiver
             android:name=".SleepReceiver$Admin"

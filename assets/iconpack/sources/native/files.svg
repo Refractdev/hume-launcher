@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480"><defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#53c8ff"/><stop offset="1" stop-color="#1673ce"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="silver" x2=".25" y2="1"><stop stop-color="#fafbfc"/><stop offset=".4" stop-color="#c6cbd0"/><stop offset="1" stop-color="#88929c"/></linearGradient>
+ <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#ff5c98"/><stop offset="1" stop-color="#ec1756"/></linearGradient>
+ <linearGradient id="lime" x2=".8" y2="1"><stop stop-color="#d9fc2d"/><stop offset="1" stop-color="#71d80f"/></linearGradient>
+ <linearGradient id="cyan" x2=".8" y2="1"><stop stop-color="#58f8ec"/><stop offset="1" stop-color="#07badd"/></linearGradient>
+ </defs><path fill="url(#bg)" d="M0 0h800v480H0z"/><path d="M265 162q0-20 22-20h87l28 30h110q23 0 23 23v131q0 25-25 25H290q-25 0-25-25z" fill="#fff"/><path d="M265 207h270" stroke="#c5e9ff" stroke-width="12"/></svg>

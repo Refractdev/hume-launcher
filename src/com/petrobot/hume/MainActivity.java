@@ -219,7 +219,7 @@ public class MainActivity extends Activity {
         tileW = (screenW - 2 * side - (COLS - 1) * gap) / COLS;
         tileH = tileW * 3 / 5;
         labelH = dp(30);
-        radius = Math.round(tileW * 0.071f);  // Apple's tvOS 26 card corner: ~7% of card width
+        radius = IconPack.cornerRadius(this, tileW);
         shelfH = (int) (screenH * 0.73f);    // dock top sits ~73% down the screen
         dockPadV = dp(20);
 
@@ -781,12 +781,9 @@ public class MainActivity extends Activity {
                     // drifts with the card's gentle sway (HIG: "gently sways while the surface
                     // illuminates").
                     glare.animate().cancel();
-                    glare.setTranslationX(-tileW * 0.7f);
-                    glare.setAlpha(1f);
-                    glare.animate().translationX(tileW * 1.1f).alpha(0f).setStartDelay(Motion.d(60)).setDuration(Motion.d(700))
-                            .setInterpolator(EASE).start();
+                    glare.setAlpha(0f);
                 }
-                topSheen.animate().alpha(1f).setDuration(Motion.d(200)).start();
+                topSheen.animate().alpha(0.35f).setDuration(Motion.d(200)).start();
                 onTileFocused(index);
             } else {
                 cell.setTranslationZ(0);
@@ -950,7 +947,7 @@ public class MainActivity extends Activity {
      * Settings gets the silver card with a drawn gear, like tvOS.
      */
     Bitmap tvosCard(AppEntry e) {
-        int w = 640, h = 360;
+        int w = 640, h = 384;
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
@@ -1251,21 +1248,8 @@ public class MainActivity extends Activity {
                 }
                 place(shader1, b, 1f);
                 c.drawRoundRect(box, r, r, body);
-                if (lens > 0) {
-                    // Edge lensing: the band along the rim shows the backdrop magnified (two soft steps).
-                    float w1 = lens1.getStrokeWidth(), w2 = lens2.getStrokeWidth();
-                    place(shader2, b, 1.035f);
-                    tmp.set(box.left + w1 / 2, box.top + w1 / 2, box.right - w1 / 2, box.bottom - w1 / 2);
-                    c.drawRoundRect(tmp, r - w1 / 2, r - w1 / 2, lens1);
-                    place(shader3, b, 1.06f);
-                    tmp.set(box.left + w2 / 2, box.top + w2 / 2, box.right - w2 / 2, box.bottom - w2 / 2);
-                    c.drawRoundRect(tmp, r - w2 / 2, r - w2 / 2, lens2);
-                }
             }
             c.drawRoundRect(box, r, r, fill);
-            c.drawRoundRect(box, r, r, glow);
-            float in = rim.getStrokeWidth() / 2f;
-            c.drawRoundRect(box.left + in, box.top + in, box.right - in, box.bottom - in, r - in, r - in, rim);
         }
 
         @Override public void setAlpha(int a) { }
@@ -1656,13 +1640,13 @@ public class MainActivity extends Activity {
 
     /** The tab bar only appears when there are two things to switch between. */
     boolean tabsShown() {
-        return false;  // one carousel mixes everything; no Suggestions / Continue Watching tabs
+        return cwEnabled();
     }
 
     /** Applies the profile's choices: hides the tab bar and picks the one remaining mode. */
     void applyTabs() {
         if (switcher == null) return;
-        if (!"suggest".equals(shelfMode)) setShelfMode("suggest");
+        if (!cwEnabled() && continueMode()) setShelfMode("suggest");
         boolean show = tabsShown();
         if (!show && switcher.isFocused()) ccButton.requestFocus();
         switcher.setVisibility(show ? View.VISIBLE : View.GONE);
@@ -1691,12 +1675,38 @@ public class MainActivity extends Activity {
 
     /** Loads cached suggestions at once and refreshes them in the background when stale or reconfigured. */
     String lastCwSig = "";
+    private int shelfRequest;
+    private int heroImageRequest;
 
     /**
      * One carousel: news / recommendations (if this profile shows them) with Continue Watching
      * titles mixed in (if it's on) — one after every two items; or Continue Watching alone.
      */
     void loadHero() {
+        final int request = ++shelfRequest;
+        final String pkg = focusedIndex >= 0 && focusedIndex < shown.size()
+                && focusedIndex < COLS ? shown.get(focusedIndex).pkg : "";
+        final boolean resumeMode = continueMode();
+        io.execute(() -> {
+            AppRows.Rows rows = AppRows.load(this);
+            List<Suggestions.Item> items = new ArrayList<>();
+            if (resumeMode && cwEnabled()) {
+                items.addAll(Carousel.continueWatching(this, WatchNext.all(this), rows.resume));
+            } else if (!resumeMode && AppRows.enabled(this) && pkg != null
+                    && !AppRows.hidden(this).contains(pkg)) {
+                List<Suggestions.Item> appItems = rows.byApp.get(pkg);
+                if (appItems != null) items.addAll(appItems);
+            }
+            handler.post(() -> {
+                if (request != shelfRequest || resumeMode != continueMode()) return;
+                setHeroItems(items);
+                updateEmpty();
+            });
+        });
+    }
+
+    /** Previous combined carousel retained for reference during the migration. */
+    void loadCombinedHero() {
         updateEmpty();
         boolean shelf = Suggestions.enabled(this) && Suggestions.ready(this);
         boolean cw = cwEnabled();
@@ -1779,6 +1789,7 @@ public class MainActivity extends Activity {
         }
         buildStrip(items);
         if (items.isEmpty()) {
+            ++heroImageRequest;
             setHeroShown(false);
             return;
         }
@@ -1845,19 +1856,21 @@ public class MainActivity extends Activity {
     void showHero(int index, int dir) {
         heroIndex = index;
         Suggestions.Item it = heroItems.get(index);
+        final int request = ++heroImageRequest;
         for (int i = 0; i < heroDots.getChildCount(); i++) {
             heroDots.getChildAt(i).animate().alpha(i == index ? 1f : 0.35f).setDuration(Motion.d(250)).start();
         }
         int want = index;
         heroIo.execute(() -> {
             if (heroIndex != want) return;  // already moved on: don't spend time on this one
-            Bitmap raw = Suggestions.image(this, it.backdrop, "w1280", Math.min(1280, screenW));
+            Bitmap raw = Suggestions.image(this, it.backdrop, "original", Math.min(1920, screenW));
             Bitmap bd = "news".equals(it.type) ? bakeNews(raw) : bakeScrims(raw);
             Bitmap bdBlur = Ui.glassBackdrop(bd, 160, 90);
             String logoPath = Suggestions.logoFor(this, it);
             Bitmap logo = logoPath.isEmpty() ? null : Suggestions.image(this, logoPath, "w500", 500);
             handler.post(() -> {
-                if (heroIndex != want || heroItems.isEmpty()) return;
+                if (request != heroImageRequest || heroIndex != want || heroItems.isEmpty()
+                        || heroIndex >= heroItems.size() || heroItems.get(heroIndex) != it) return;
                 applyHeroInfo(it, logo, dir);
                 if (bd != null) crossfadeHero(bd, dir);
                 if (bdBlur != null) {
@@ -2328,6 +2341,10 @@ public class MainActivity extends Activity {
      */
     void launchAnimated(View tile, AppEntry a) {
         if (launchOverlay != null) return;
+        if ("native:search".equals(a.key)) {
+            showSearch(null);
+            return;
+        }
         if (INPUTS_KEY.equals(a.key)) {
             showInputs(tile);
             return;
@@ -2639,9 +2656,15 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- focus & shelf
 
     void onTileFocused(int index) {
+        boolean switchingApp = focusedIndex != index && !continueMode();
+        if (switchingApp) {
+            ++shelfRequest;
+            ++heroImageRequest;
+            setHeroShown(false);
+        }
         focusedIndex = index;
         boolean dock = hasDock() && index < COLS;
-        setHeroShown(dock && !heroItems.isEmpty());
+        setHeroShown(!switchingApp && dock && !heroItems.isEmpty());
         scrollToRow(index / COLS);
         handler.removeCallbacks(shelfUpdate);
         handler.postDelayed(shelfUpdate, 90);
@@ -2661,7 +2684,9 @@ public class MainActivity extends Activity {
     }
 
     void updateShelf(AppEntry a) {
+        boolean changed = shelfEntry == null || !shelfEntry.key.equals(a.key);
         shelfEntry = a;
+        if (changed && !continueMode()) loadHero();
     }
 
     void focusIndex(int i) {
@@ -2896,12 +2921,19 @@ public class MainActivity extends Activity {
         Set<String> pkgs = new HashSet<>();
         addResolved(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, pkgs, true);
         addResolved(pm, Intent.CATEGORY_LAUNCHER, pkgs, false);
-        if (!pkgs.contains(TV_SETTINGS)) addSettingsEntry(pm);
-        if (com.petrobot.hume.present.Presenter.enabled(this)) addPresentEntry();
+        // Native showcase entries are UI owned by Hume. OEM Settings remain accessible inside Settings.
+        for (java.util.Iterator<AppEntry> it = all.values().iterator(); it.hasNext();) {
+            AppEntry entry = it.next();
+            if (TV_SETTINGS.equals(entry.pkg)) it.remove();
+        }
+        addNativeEntries();
         inputs = Inputs.list(this);
-        if (Inputs.showCard(this) && !inputs.isEmpty()) addInputsEntry();
         for (AppEntry e : all.values()) {
-            if (e.banner == null || TVOS_CARD_PKGS.contains(e.pkg)) {
+            if (e.key.startsWith("native:") || SETTINGS_KEY.equals(e.key)) continue;
+            Drawable packed = IconPack.load(this, e.pkg, e.label, tileW);
+            if (packed != null) {
+                e.banner = packed;
+            } else if (e.banner == null || TVOS_CARD_PKGS.contains(e.pkg)) {
                 e.banner = new BitmapDrawable(getResources(), tvosCard(e));
             }
         }
@@ -2924,6 +2956,11 @@ public class MainActivity extends Activity {
             return px != py ? Integer.compare(px, py) : x.label.compareToIgnoreCase(y.label);
         });
         apps.addAll(rest);
+        // Keep the requested eight native entries together; installed third-party order is preserved.
+        Collections.sort(apps, (x,y) -> {
+            int a = nativePriority(x), b = nativePriority(y);
+            return a == b ? 0 : Integer.compare(a,b);
+        });
         // Inputs starts as the first card in the dock until it is moved.
         if (!Arrays.asList(prefs.getString(PREF_ORDER, "").split(",")).contains(INPUTS_KEY)) {
             for (int i = 0; i < apps.size(); i++) {
@@ -2932,6 +2969,29 @@ public class MainActivity extends Activity {
                     break;
                 }
             }
+        }
+    }
+
+    static final String[] NATIVE_ICONS = {"search", "arcade", "apple-music", "apple-tv", "photos", "facetime", "settings", "fitness"};
+    static final String[] NATIVE_NAMES = {"Search", "Arcade", "Music", "Apple TV", "Gallery", "FaceTime", "Settings", "Fitness"};
+
+    int nativePriority(AppEntry entry) {
+        for (int i=0;i<NATIVE_ICONS.length;i++)
+            if (entry.key.equals("native:"+NATIVE_ICONS[i]) || (i==6 && SETTINGS_KEY.equals(entry.key))) return i;
+        return 100;
+    }
+
+    void addNativeEntries() {
+        for (int i=0;i<NATIVE_ICONS.length;i++) {
+            String id=NATIVE_ICONS[i];
+            AppEntry e=new AppEntry();
+            e.key="settings".equals(id)?SETTINGS_KEY:"native:"+id;
+            e.pkg="";
+            e.label=NATIVE_NAMES[i];e.system=true;e.color=0xFF151820;
+            e.banner=IconPack.artwork(this,id,tileW);e.icon=e.banner;
+            e.launch="settings".equals(id)?new Intent(this,SettingsActivity.class)
+                    :new Intent(this,NativeUiActivity.class).putExtra("screen",id);
+            all.put(e.key,e);
         }
     }
 
@@ -3132,7 +3192,11 @@ public class MainActivity extends Activity {
                 actions.add(() -> setHidden(a, true));
             }
         }
-        if (!isSettings(a) && !INPUTS_KEY.equals(a.key)) {
+        if (a.pkg != null && !a.pkg.isEmpty() && !INPUTS_KEY.equals(a.key)) {
+            labels.add("Change Icon");
+            actions.add(() -> showIconPicker(a));
+        }
+        if (!a.key.startsWith("native:") && !isSettings(a) && !INPUTS_KEY.equals(a.key)) {
             labels.add("App Info");
             actions.add(() -> startSafe(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:" + a.pkg))));
@@ -3149,6 +3213,75 @@ public class MainActivity extends Activity {
             });
         }
         showMenu(tile, a.label, labels, actions, labels.indexOf("Uninstall"));
+    }
+
+    /** All bundled artwork, including native-style symbols, can be assigned to a real app. */
+    void showIconPicker(AppEntry app) {
+        dropPicker();
+        FrameLayout layer = new FrameLayout(this);
+        addBlurredBackdrop(layer, 0xD90B0B12);
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(48), dp(30), dp(48), dp(30));
+        TextView heading = text(26, Ui.font(this, "display"), 1f);
+        heading.setText("Choose Icon · " + app.label);
+        content.addView(heading);
+        TextView reset = text(15, Ui.font(this, "medium"), 1f);
+        reset.setText("Use default icon");
+        reset.setPadding(dp(8), dp(12), dp(8), dp(12));
+        reset.setFocusable(true);
+        reset.setOnFocusChangeListener((v, has) -> v.setBackgroundColor(has ? 0x443D82F6 : Color.TRANSPARENT));
+        reset.setOnClickListener(v -> {
+            Profiles.homePrefs(this).edit().remove("icon_pack:" + app.pkg).apply();
+            closeProfilePicker();
+            reload(app.key);
+        });
+        content.addView(reset);
+        ScrollView scrollIcons = new ScrollView(this);
+        scrollIcons.setClipToPadding(false);
+        LinearLayout rows = new LinearLayout(this);
+        rows.setOrientation(LinearLayout.VERTICAL);
+        scrollIcons.addView(rows);
+        content.addView(scrollIcons, new LinearLayout.LayoutParams(-1, 0, 1));
+        List<View> cells = new ArrayList<>();
+        cells.add(reset);
+        LinearLayout row = null;
+        int count = 0;
+        for (String id : IconPack.choices(this)) {
+            if (count++ % 5 == 0) {
+                row = new LinearLayout(this);
+                row.setPadding(0, dp(10), 0, dp(10));
+                rows.addView(row);
+            }
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setPadding(dp(8), dp(6), dp(8), dp(6));
+            cell.setFocusable(true);
+            ImageView art = new ImageView(this);
+            // Bound the whole catalog's thumbnail memory even on 4K output.
+            art.setImageDrawable(IconPack.artwork(this, id, Math.min(320, dp(145))));
+            art.setOutlineProvider(roundedOutline(new float[]{IconPack.cornerRadius(this, dp(145))}));
+            art.setClipToOutline(true);
+            cell.addView(art, new LinearLayout.LayoutParams(dp(145), dp(87)));
+            TextView name = text(12, Ui.font(this, "medium"), .9f);
+            name.setText(IconPack.title(id));
+            name.setSingleLine(true);
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            cell.addView(name, new LinearLayout.LayoutParams(dp(145), dp(26)));
+            cell.setOnFocusChangeListener((v, has) -> v.setBackgroundColor(has ? 0x443D82F6 : Color.TRANSPARENT));
+            cell.setOnClickListener(v -> {
+                Profiles.homePrefs(this).edit().putString("icon_pack:" + app.pkg, id).apply();
+                closeProfilePicker();
+                reload(app.key);
+            });
+            row.addView(cell);
+            cells.add(cell);
+        }
+        layer.addView(content, match());
+        root.addView(layer, match());
+        pickerLayer = layer;
+        pickerCells = cells;
+        reset.requestFocus();
     }
 
     // ---------------------------------------------------------------- Control Center
@@ -3173,14 +3306,11 @@ public class MainActivity extends Activity {
         panel.setClipChildren(false);
         List<View> cells = new ArrayList<>();
 
-        // Row 1: Power | Memory (used bar; OK cleans). Row 2: Wi-Fi | Do Not Disturb.
-        cells.add(ccTile(panel, 0, 0, col, cap, "power", "Power Off", null, false, v -> {
+        // Power occupies the height of the Wi-Fi and Do Not Disturb controls.
+        cells.add(ccTile(panel, 0, 0, col, col, "power", "Power Off", null, false, v -> {
             if (!SleepReceiver.sleepNow(this)) Perms.requestAdmin(this);
         }));
-        View mem = ccTile(panel, col + gap, 0, col, cap, "memory", "Memory", this::memoryState, false, v -> cleanMemory());
-        addMemoryBar(mem);
-        cells.add(mem);
-        cells.add(ccTile(panel, 0, cap + gap, col, cap, "wifi", "Wi-Fi", this::wifiName, false,
+        cells.add(ccTile(panel, col + gap, 0, col, cap, "wifi", "Wi-Fi", this::wifiName, false,
                 v -> {
                     // The network name needs location access on Android 9+: ask on screen the first time.
                     if (!Perms.hasLocation(this)) Perms.requestLocation(this);
@@ -3194,14 +3324,8 @@ public class MainActivity extends Activity {
                 v -> Suggestions.start(this, new Intent("android.settings.SOUND_SETTINGS"))));
         cells.add(ccTile(panel, col + gap, y3, col, cap, "timer", "Sleep Timer", this::timerState, false,
                 v -> cycleSleepTimer()));
-        // Row 4: Motion | Sounds (OK cycles Full / Reduced / Off; toggles navigation sounds).
-        int yMs = y3 + cap + gap;
-        cells.add(ccTile(panel, 0, yMs, col, cap, "motion", "Motion", () -> Motion.NAMES[Motion.level()], false,
-                v -> Motion.cycle(this)));
-        cells.add(ccTile(panel, col + gap, yMs, col, cap, "sound", "Sounds", () -> Clicks.enabled(this) ? "On" : "Off", false,
-                v -> Clicks.setEnabled(this, !Clicks.enabled(this))));
-        // Row 5: round shortcuts \u2014 Inputs (TVs with inputs) or Accessibility, controllers, Settings, Search.
-        int y4 = yMs + cap + gap;
+        // Round shortcuts: Inputs or Accessibility, controllers, Settings, Search.
+        int y4 = y3 + cap + gap;
         String[] g = inputs.isEmpty() ? new String[]{"gamepad", "accessibility", "gear", "search"}
                 : new String[]{"input", "gamepad", "gear", "search"};
         for (int i = 0; i < g.length; i++) {
@@ -3218,9 +3342,9 @@ public class MainActivity extends Activity {
                         startActivity(new Intent(this, SettingsActivity.class));
                         break;
                     default:
-                        if (!Suggestions.start(this, new Intent(Intent.ACTION_ASSIST))) {
-                            Suggestions.start(this, new Intent("android.search.action.GLOBAL_SEARCH"));
-                        }
+                        closeProfilePicker();
+                        showSearch(null);
+                        return;
                 }
                 closeProfilePicker();
             }));

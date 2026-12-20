@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480"><defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ff8c65"/><stop offset="1" stop-color="#fc1768"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="silver" x2=".25" y2="1"><stop stop-color="#fafbfc"/><stop offset=".4" stop-color="#c6cbd0"/><stop offset="1" stop-color="#88929c"/></linearGradient>
+ <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#ff5c98"/><stop offset="1" stop-color="#ec1756"/></linearGradient>
+ <linearGradient id="lime" x2=".8" y2="1"><stop stop-color="#d9fc2d"/><stop offset="1" stop-color="#71d80f"/></linearGradient>
+ <linearGradient id="cyan" x2=".8" y2="1"><stop stop-color="#58f8ec"/><stop offset="1" stop-color="#07badd"/></linearGradient>
+ </defs><path fill="url(#bg)" d="M0 0h800v480H0z"/><path d="M278 286q-13-7 0-15l110-62q12-7 24 0l110 62q13 8 0 15l-110 63q-12 7-24 0z" fill="#cf1950"/><path d="M278 270q-13-7 0-15l110-62q12-7 24 0l110 62q13 8 0 15l-110 63q-12 7-24 0z" fill="#ffd4df"/><path d="M281 254l107-60q12-7 24 0l107 60-107 61q-12 7-24 0z" fill="#fff"/><ellipse cx="400" cy="250" rx="32" ry="16" fill="#f9a8c0"/><path d="M399 157v91" stroke="#fff" stroke-width="17" stroke-linecap="round"/><circle cx="400" cy="140" r="33" fill="#fff"/></svg>

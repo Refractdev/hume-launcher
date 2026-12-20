@@ -151,55 +151,25 @@ public class SettingsActivity extends Activity {
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
         left.setGravity(Gravity.CENTER_HORIZONTAL);
-        android.view.View icon;
-        if (p.equals(ROOT)) {
-            // Petrobot's mark on a white 5:3 tile, the same shape and radius as the Home cards.
-            FrameLayout tile = new FrameLayout(this);
-            GradientDrawable plate = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                    new int[]{0xFFFFFFFF, 0xFFE9EAEE});
-            plate.setCornerRadius(Ui.px(this, 12));
-            tile.setBackground(plate);
-            ImageView mark = new ImageView(this);
-            mark.setImageResource(R.drawable.petrobot_mark);
-            mark.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            tile.addView(mark, new FrameLayout.LayoutParams(Ui.px(this, 58), Ui.px(this, 58), Gravity.CENTER));
-            icon = tile;
-        } else {
-            ImageView iv = new ImageView(this);
-            iv.setImageBitmap(pageIcon(p, Ui.px(this, 150), Ui.px(this, 90)));
-            iv.setClipToOutline(true);
-            GradientDrawable shape = new GradientDrawable();
-            shape.setCornerRadius(Ui.px(this, 12));
-            iv.setBackground(shape);
-            icon = iv;
-        }
-        icon.setElevation(Ui.px(this, 8));
-        left.addView(icon, new LinearLayout.LayoutParams(Ui.px(this, 150), Ui.px(this, 90)));
-
+        ImageView art = new ImageView(this);
+        if (p.equals(ROOT)) art.setImageDrawable(IconPack.artwork(this, "settings", Ui.px(this, 250)));
+        else art.setImageBitmap(pageIcon(p, Ui.px(this, 200), Ui.px(this, 120)));
+        GradientDrawable mask = new GradientDrawable();
+        mask.setCornerRadius(IconPack.cornerRadius(this, Ui.px(this, 250)));
+        art.setBackground(mask);
+        art.setClipToOutline(true);
+        art.setElevation(Ui.px(this, 6));
+        left.addView(art, new LinearLayout.LayoutParams(Ui.px(this, p.equals(ROOT)?250:200), Ui.px(this,p.equals(ROOT)?150:120)));
         TextView title = new TextView(this);
         title.setText(p.equals(ROOT) ? "Settings" : p);
         title.setTextColor(Color.WHITE);
         title.setTypeface(Ui.font(this, "display"));
-        title.setLetterSpacing(-0.02f);
-        Ui.textSize(title, p.equals(ROOT) ? 34 : 28);
+        Ui.textSize(title, 30);
         title.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tlp.topMargin = Ui.px(this, 22);
-        left.addView(title, tlp);
-
-        if (p.equals(ROOT)) {
-            TextView by = new TextView(this);
-            by.setText("Hume Launcher by Petrobot");
-            by.setTextColor(0x8CFFFFFF);
-            by.setTypeface(Ui.font(this, "regular"));
-            Ui.textSize(by, 13);
-            by.setGravity(Gravity.CENTER);
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            blp.topMargin = Ui.px(this, 4);
-            left.addView(by, blp);
-        }
-        leftPane.addView(left, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2,-2);
+        lp.topMargin = Ui.px(this, 20);
+        left.addView(title, lp);
+        leftPane.addView(left,new FrameLayout.LayoutParams(-2,-2,Gravity.CENTER));
     }
 
     /** A 5:3 icon for a section page: a gradient tile with a white glyph (or the section's own art). */
@@ -779,7 +749,7 @@ public class SettingsActivity extends Activity {
         int padH = Ui.px(this, 16);
         r.setPadding(padH, 0, padH, 0);
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(Ui.px(this, 10));
+        bg.setCornerRadius(Ui.px(this, 20));
         bg.setColor(0x14FFFFFF);
         r.setBackground(bg);
 
