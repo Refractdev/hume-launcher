@@ -4,6 +4,7 @@ import urllib.request, concurrent.futures, json, io
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
+(ROOT/'docs/iconpack').mkdir(parents=True,exist_ok=True)
 OUT=ROOT/'assets/iconpack'; SRC=OUT/'sources'; SRC.mkdir(parents=True,exist_ok=True)
 # id, brand mark, colors, packages. Logos remain proportional; geometry is authored for TV.
 SPECS=[

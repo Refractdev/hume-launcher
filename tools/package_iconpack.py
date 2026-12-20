@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import json,zipfile
-root=Path(__file__).resolve().parents[1];out=root/'assets/iconpack';docs=root/'docs/iconpack';m=json.loads((out/'manifest.json').read_text())
+root=Path(__file__).resolve().parents[1];out=root/'assets/iconpack';docs=root/'docs/iconpack';m=json.loads((out/'manifest.json').read_text());docs.mkdir(parents=True,exist_ok=True)
 music={'spotify','apple-music','amazon-music','tidal','soundcloud','tunein','bandcamp','deezer'}
 games={'nvidia','steam','xbox','playstation'}
 tools={'google-play','google-photos','google-drive','firefox','chrome','brave','opera','nordvpn','protonvpn','wireguard','tailscale','openvpn','synology','home-assistant'}
