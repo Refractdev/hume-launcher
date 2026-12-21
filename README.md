@@ -1,69 +1,31 @@
 # Hume Launcher
 
-A tvOS 26–style home screen for Android TV, by Petrobot. It replaces the stock launcher with one
-modelled on Apple TV — glass dock, full-screen carousel, Control Center, profiles — and is built to
-stay smooth on low-end TV boxes like the Xiaomi Mi Box. Plain Java, no Gradle, no third-party
-runtime libraries; the APK is about 1 MB.
+Android TV launcher with tvOS 26 composition and classic diffuse blur. Native Java Views, no Gradle or web runtime. Android 7.0+ (API 24).
 
-![Home screen](docs/images/home-dock-glass.jpg)
+Home uses app-owned cinematic artwork, a five- or six-column icon grid, layered focus, explicit folders and per-profile visibility. Setup and Settings share the same hidden-app manager. Long-press an icon for organization; Menu opens Control Center; hold Menu for recent apps. Apple TV opens the installed Apple TV application. The App Store artwork maps the installed Play Store.
 
-## Features
+Music, Gallery, FaceTime, Arcade and Fitness are launcher-owned surfaces. Gallery imports local photos; installed games and music players can open. These surfaces do not implement Apple subscriptions, FaceTime calls, cloud accounts or fake playback. Screen Saver provides still landscapes/local photos and can be selected as an Android system dream.
 
-- **Home**: Liquid Glass dock, 6-across app grid in Apple's measured proportions, focus lift and
-  zoom-to-open, More Apps folder, five backgrounds.
-- **Carousel**: Continue Watching first (apps' Watch Next lists, Android TV 8+; Resume opens the
-  episode), then Indian news
-  (India, your city, world) and rotating recommendations from your streaming services. Goes full
-  screen when Home is idle.
-- **Status row**: internet indicator, time, Refresh, Search, Control Center, profile avatar.
-- **Search**: apps, settings and inputs instantly, plus movies and shows on every streaming service
-  in India (Indian titles included, typed in English or Hindi, or spoken) with **Open** in the app
-  you have or **Get** for the one you don't.
-- **Weather**: a glass pill with a 5-day forecast panel (Open-Meteo, MET Norway or wttr.in — no keys).
-- **Control Center**: Power Off, Memory/Clean, Wi-Fi, Do Not Disturb, audio, sleep timer, inputs,
-  settings, search.
-- **Profiles**: up to 3, each with its own layout, background and carousel; full-screen switcher.
-- **Inputs**: HDMI/AV/TV picker with connector icons, on TVs that have inputs.
-- **Presentation mode**: send images, videos and webpages from a browser and loop them full screen;
-  can start with the TV (signage).
-- **First-time setup** in Apple's style, **multi-page Settings**, permissions asked **on screen**
-  (adb only as a last resort), system or carousel **screensaver**, and Android TV navigation sounds.
-- **AirPlay**: works with the open-source [AirPlay Server](https://github.com/jqssun/android-airplay-server)
-  app; Hume keeps the receiver visible to Macs and iPhones after the TV sleeps.
+The legacy weather widget, source toolbar, news/catalog feed, automatic More Apps folder and idle full-screen carousel have been removed. Reduce Motion, animation Off, Reduce Transparency and quiet original UI sounds are supported.
 
-Full list with screenshots: **[docs/features.md](docs/features.md)**.
+## Build
 
-## Quick start
+Requires JDK 17 and Android SDK platform 34/build-tools 34.0.0:
 
 ```sh
-# needs JDK 17+ and Android SDK build-tools 34.0.0 + platform android-34 (see getting started)
-./build.sh                                   # → build/tvos-home.apk
-adb connect <tv-ip>:5555
-adb install -r build/tvos-home.apk
-adb shell am start -n com.petrobot.hume/.MainActivity
+JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/sdk \
+  VERSION_CODE=260001 VERSION_NAME=0.26.0-preview.1 ./build.sh
 ```
 
-## Documentation
+Output: `build/tvos-home.apk`. The local debug key is persistent and ignored by Git. Distribution must use a stable signing key. An APK signed by a different key cannot update an existing installation; do not delete an existing installation to work around this without preserving its data.
 
-| | |
-|---|---|
-| **[Getting started](docs/getting-started.md)** | Install the tools, build, run on a TV or the emulator, developer shortcuts |
-| **[Features](docs/features.md)** | Everything Hume does, by area |
-| **[Install and set up](docs/install.md)** | Make it the home screen, permissions, undo |
-| **[Presentation mode](docs/presentation.md)** | Sending content from a browser, the player, the web API |
-| **[Architecture](docs/architecture.md)** | Code map, build, design decisions, performance |
-| **[Contributing](CONTRIBUTING.md)** | Workflow, code style, design and performance rules, testing, pull requests |
+## Design and validation
 
-## Requirements
+- [Full surface/state specification and Apple references](docs/tvos26-design.md)
+- [Current features and platform adaptations](docs/features.md)
+- [Architecture](docs/architecture.md)
+- Device regression: `ANDROID_HOME=/path/to/sdk tests/device/run.sh` after installing the matching build on a test device.
 
-Android TV 7.0+ (API 24). Developed and tested on a Xiaomi Mi Box 4 (Android 12) and an Android 9
-TV with 1 GB RAM.
+Software-emulator screenshots demonstrate composition and behavior, not sustained physical-TV frame rate. Physical TV navigation and frame-time validation are required before a smoothness claim.
 
-## License
-
-Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
-
-## Credits
-
-Inter font (SIL OFL) · Nayuki QR Code generator (MIT) · weather from Open-Meteo, MET Norway and
-wttr.in · recommendations from JustWatch / TMDB / Stremio Cinemeta · news from Indian newsrooms' public RSS feeds.
+Code: Apache 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Artwork/logo provenance is recorded in `assets/artwork/sources.json` and the icon pack manifest; these are not a blanket license for third-party brands.

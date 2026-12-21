@@ -28,6 +28,8 @@ public class MediaWatchService extends NotificationListenerService {
 
     static boolean granted(Context c) {
         android.app.NotificationManager nm = c.getSystemService(android.app.NotificationManager.class);
-        return nm != null && nm.isNotificationListenerAccessGranted(new ComponentName(c, MediaWatchService.class));
+        if(android.os.Build.VERSION.SDK_INT>=27)return nm != null && nm.isNotificationListenerAccessGranted(new ComponentName(c, MediaWatchService.class));
+        String listeners=android.provider.Settings.Secure.getString(c.getContentResolver(),"enabled_notification_listeners");
+        return listeners!=null&&java.util.Arrays.asList(listeners.split(":" )).contains(new ComponentName(c,MediaWatchService.class).flattenToString());
     }
 }

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "owners": [
+        "com.apple.atve.androidtv.appletv"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "title": "Severance",
+          "art": "severance",
+          "wordmark": true,
+          "link": "https://tv.apple.com/show/umc.cmc.1srk2goyh2q2zdxcx605w8vtx"
+        },
+        {
+          "title": "Silo",
+          "art": "silo",
+          "wordmark": true,
+          "link": "https://tv.apple.com/show/umc.cmc.3yksgc857px0k0rqe5zd4jice"
+        }
+      ]
+    },
+    {
+      "owners": [
+        "com.netflix.ninja",
+        "com.netflix.mediaclient"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "title": "Wednesday",
+          "art": "wednesday",
+          "link": "https://www.netflix.com/title/81231974"
+        }
+      ]
+    },
+    {
+      "owners": [
+        "com.disney.disneyplus"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "title": "Andor",
+          "art": "andor"
+        }
+      ]
+    },
+    {
+      "owners": [
+        "com.amazon.amazonvideo.livingroom",
+        "com.amazon.avod.thirdpartyclient"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "title": "The Rings of Power",
+          "art": "rings"
+        }
+      ]
+    },
+    {
+      "owners": [
+        "native:apple-music",
+        "com.apple.android.music"
+      ],
+      "layout": "album",
+      "items": [
+        {
+          "title": "HIT ME HARD AND SOFT",
+          "artist": "Billie Eilish",
+          "art": "billie",
+          "link": "https://music.apple.com/album/1739659134"
+        },
+        {
+          "title": "Dawn FM",
+          "artist": "The Weeknd",
+          "art": "weeknd",
+          "link": "https://music.apple.com/album/1603164027"
+        }
+      ]
+    },
+    {
+      "owners": [
+        "native:photos"
+      ],
+      "layout": "landscape",
+      "items": [
+        {
+          "title": "Places worth remembering",
+          "art": "landscape-0"
+        },
+        {
+          "title": "A different perspective",
+          "art": "landscape-1"
+        }
+      ]
+    },
+    {
+      "owners": [
+        "native:arcade"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "title": "Oceanhorn 2",
+          "art": "arcade"
+        }
+      ]
+    },
+    {
+      "owners": [
+        "native:fitness"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "title": "Fitness",
+          "art": "fitness"
+        }
+      ]
+    }
+  ]
+}

@@ -78,6 +78,13 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ScreenSaverActivity" android:exported="false" android:screenOrientation="landscape" />
+        <service android:name=".ScreenSaverService" android:exported="true" android:label="Hume Landscapes" android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter><action android:name="android.service.dreams.DreamService" /></intent-filter>
+        </service>
+
+        <activity android:name=".AppVisibilityActivity" android:exported="false" android:screenOrientation="landscape" android:theme="@style/HomeTheme" />
+
         <activity android:name=".NativeUiActivity" android:exported="false"
             android:screenOrientation="landscape" android:theme="@style/HomeTheme" />
 

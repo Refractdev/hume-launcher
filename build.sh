@@ -21,7 +21,18 @@ command -v javac >/dev/null || { echo "javac not found — install JDK 17+ or se
 rm -rf build && mkdir -p build/gen build/classes build/dex
 
 "$BT/aapt2" compile --dir res -o build/res.zip
-"$BT/aapt2" link -o build/unsigned.apk -I "$JAR" --manifest AndroidManifest.xml \
+APP_ID="${APPLICATION_ID:-com.petrobot.hume}"
+[[ "$APP_ID" =~ ^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$ ]] || { echo "Invalid APPLICATION_ID" >&2; exit 1; }
+python3 - "$APP_ID" <<'PYMANIFEST'
+from pathlib import Path
+import sys
+s=Path('AndroidManifest.xml').read_text()
+s=s.replace('android:name=".', 'android:name="com.petrobot.hume.')
+if sys.argv[1]!='com.petrobot.hume':
+    s=s.replace('android:label="Hume Launcher"','android:label="Hume Preview"')
+Path('build/AndroidManifest.xml').write_text(s)
+PYMANIFEST
+"$BT/aapt2" link -o build/unsigned.apk -I "$JAR" --manifest build/AndroidManifest.xml --rename-manifest-package "$APP_ID" --custom-package com.petrobot.hume \
     -A assets --java build/gen --min-sdk-version 24 --target-sdk-version 34 \
     --version-code "${VERSION_CODE:-1}" --version-name "${VERSION_NAME:-1.0}" build/res.zip
 
@@ -33,7 +44,7 @@ javac -encoding UTF-8 --release 11 -classpath "$JAR" \
 "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 
 # Signing. Release builds: RELEASE_KEYSTORE + RELEASE_KEYSTORE_PASS (the private key lives in the
-# separate, private hume-launcher-signing repo). Development builds: a local debug key, created on
+# ignored keystore / CI secrets). Development builds: a local debug key, created on
 # first use and never committed (it's in .gitignore).
 if [ -n "${RELEASE_KEYSTORE:-}" ]; then
     [ -n "${RELEASE_KEYSTORE_PASS:-}" ] || { echo "Set RELEASE_KEYSTORE_PASS for $RELEASE_KEYSTORE" >&2; exit 1; }

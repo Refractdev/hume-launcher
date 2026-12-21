@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
 /**
  * Search, as on tvOS: the Home Screen blurred behind, what you typed at the top, a one-row
  * keyboard, and rows of results under it. Apps, settings and inputs match on every key press with
- * no network; movies and series (JustWatch, any service in India, and Stremio) are fetched once
+ * no network; movies and series (available services and Stremio) are fetched once
  * typing pauses. OK on a title opens its "How to Watch" sheet with an Open / Get button per app.
  *
  * Geometry in design units (960 x 540, half of Apple's 1920 x 1080 points): 48 side margin as the
@@ -314,8 +314,7 @@ final class SearchPanel {
     Intent speechIntent() {
         return new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_WEB_SEARCH)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
-                .putExtra("android.speech.extra.EXTRA_ADDITIONAL_LANGUAGES", new String[]{"hi-IN"})
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, java.util.Locale.getDefault().toLanguageTag())
                 .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
                 .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, a.getPackageName())
@@ -480,7 +479,7 @@ final class SearchPanel {
         List<View> trend = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         List<Suggestions.Item> items = a.heroItems;
-        if (items == null || items.isEmpty()) items = Suggestions.cached(a, true);
+
         if (items != null) {
             for (Suggestions.Item it : items) {
                 if ("news".equals(it.type) || it.title == null || it.title.isEmpty() || !seen.add(it.title)) continue;
@@ -519,13 +518,12 @@ final class SearchPanel {
     List<Object[]> actions() {
         List<Object[]> l = new ArrayList<>();
         l.add(new Object[]{"Control Center", "controls power sleep", "controls", (Runnable) () -> { close(); a.showControlCenter(); }});
-        l.add(new Object[]{"Weather Forecast", "weather temperature rain", "refresh", (Runnable) () -> { close(); a.showWeather(); }});
+
         l.add(new Object[]{"Switch Profile", "profile user who", "controls", (Runnable) () -> { close(); a.showProfilePicker(false); }});
         l.add(new Object[]{"Hume Settings", "settings launcher preferences", "gear", (Runnable) () -> {
             a.returningFromSettings = true;
             a.startActivity(new Intent(a, SettingsActivity.class));
         }});
-        l.add(new Object[]{"Refresh Carousel", "refresh reload news recommendations", "refresh", (Runnable) () -> { close(); a.refreshAll(); }});
         l.add(new Object[]{"Wi-Fi", "wifi network internet", "wifi", settings(Settings.ACTION_WIFI_SETTINGS)});
         l.add(new Object[]{"Bluetooth", "bluetooth remote controller headphones speaker pair", "gamepad", settings(Settings.ACTION_BLUETOOTH_SETTINGS)});
         l.add(new Object[]{"Sound", "sound audio volume speaker", "audio", settings("android.settings.SOUND_SETTINGS")});

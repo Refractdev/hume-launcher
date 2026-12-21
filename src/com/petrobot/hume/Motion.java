@@ -20,6 +20,7 @@ final class Motion {
     static final String[] NAMES = {"Full", "Reduced", "Off"};
 
     private static volatile int level = -1;
+    private static volatile boolean systemOff;
 
     private Motion() {
     }
@@ -29,11 +30,12 @@ final class Motion {
     }
 
     static void init(Context c) {
-        if (level < 0) level = prefs(c).getInt("level", FULL);
+        level = prefs(c).getInt("level", FULL);
+        try{systemOff=android.provider.Settings.Global.getFloat(c.getContentResolver(),android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1)==0;}catch(Exception ignored){systemOff=false;}
     }
 
     static int level() {
-        return Math.max(0, level);
+        return systemOff?OFF:Math.max(0,Math.min(2,level));
     }
 
     static void set(Context c, int l) {
@@ -83,10 +85,11 @@ final class Motion {
             v.animate().cancel();
             v.setAlpha(0f);
             v.setTranslationY(dist(lift));
-            v.setScaleX(0.97f);
-            v.setScaleY(0.97f);
-            v.animate().alpha(1f).translationY(0).scaleX(1f).scaleY(1f).setStartDelay(stagger(i))
-                    .setDuration(d(420)).setInterpolator(SETTLE).withLayer().start();
+            android.view.ViewPropertyAnimator animation=v.animate().alpha(1f).translationY(0).setStartDelay(stagger(i));
+            if(!(v instanceof FocusCard)) {
+                v.setScaleX(.97f);v.setScaleY(.97f);animation.scaleX(1).scaleY(1);
+            }
+            animation.setDuration(d(320)).setInterpolator(SETTLE).withLayer().start();
         }
     }
 

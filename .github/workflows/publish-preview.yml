@@ -2,7 +2,8 @@ name: Publish Android TV preview
 on:
   workflow_dispatch:
   push:
-    branches: [overhaul/native-ui-preview]
+    branches: [overhaul/tvos18-refinement]
+    paths-ignore: ["docs/**", "tests/**", "README.md"]
 permissions:
   contents: write
 jobs:
@@ -17,30 +18,36 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-34 build-tools;34.0.0'
-      - name: Build development preview
+      - name: Rebuild source for payload verification
         env:
-          VERSION_CODE: '180001'
-          VERSION_NAME: 0.18.0-preview.1
+          APPLICATION_ID: com.petrobot.hume.preview
+          VERSION_CODE: '260001'
+          VERSION_NAME: 0.26.0-preview.1
         run: ./build.sh
+      - name: Verify signed distribution and source correspondence
+        run: |
+          python3 tools/verify_distribution.py build/tvos-home.apk release/Hume-tvOS26-preview-0.26.0.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs release/Hume-tvOS26-preview-0.26.0.apk > build/certificate.txt
+          grep -F 'd200479e05c7672270a1429d7acca8cf1e77608c0f6a5f42aae6c101066f2c6f' build/certificate.txt
       - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/tvos-home.apk build/Hume-tvOS18-preview-0.18.0.apk
+          cp release/Hume-tvOS26-preview-0.26.0.apk build/Hume-tvOS26-preview-0.26.0.apk
           cd build
-          sha256sum Hume-tvOS18-preview-0.18.0.apk > SHA256SUMS.txt
+          sha256sum Hume-tvOS26-preview-0.26.0.apk > SHA256SUMS.txt
           cd ..
           cat > build/release-notes.md <<'NOTES'
-          Android TV UI preview inspired by tvOS 18, using classic frosted surfaces.
+          tvOS 26 composition adapted to classic blur. Native Android TV shell with app-owned Top Shelf artwork, explicit folders, app visibility during setup and Settings, layered focus, profiles, Control Center, recent app history and rebuilt internal surfaces.
 
-          Home includes Search, Arcade, Music, Apple TV, Gallery, FaceTime, Settings and Fitness. Search and Settings use Hume functionality. The other native-style screens are offline visual demonstrations, not Apple service implementations. App Store artwork maps to the installed Play Store.
+          Separate preview: package com.petrobot.hume.preview, label Hume Preview. Installs alongside the earlier Hume Launcher; existing installation and data remain untouched. Settings are separate. This preview uses a persistent signing key for future preview updates.
 
-          Android 7.0+ (API 24). Package com.petrobot.hume. This development-signed prerelease cannot update an installation signed with a different key. Do not uninstall an existing copy without backing up its data.
+          Apple TV opens the actual installed application. Music, Gallery, FaceTime, Arcade and Fitness are launcher-owned surfaces; they do not implement Apple cloud services, subscriptions or FaceTime calling. Screen Saver includes still landscapes/local photos. No Siri, weather widget or mixed news/catalog feed.
 
-          Compiled by GitHub Actions from the selected branch. Physical TV navigation, screenshots and performance validation remain outstanding. SHA256SUMS.txt refers to this downloadable build.
+          Android 7.0+ (API 24). Software-emulator screenshots and behavioral checks are included in the source validation report. Sustained physical-TV frame rate remains unverified.
           NOTES
-          if ! gh release view v0.18.0-preview.1 >/dev/null 2>&1; then
-            gh release create v0.18.0-preview.1 --target "$GITHUB_SHA" --title 'Hume tvOS 18 UI — Preview 0.18.0' --notes-file build/release-notes.md --prerelease --draft
+          if ! gh release view v0.26.0-preview.1 >/dev/null 2>&1; then
+            gh release create v0.26.0-preview.1 --target "$GITHUB_SHA" --title 'Hume — tvOS 26 classic blur preview' --notes-file build/release-notes.md --prerelease --draft
           fi
-          gh release upload v0.18.0-preview.1 build/Hume-tvOS18-preview-0.18.0.apk build/SHA256SUMS.txt --clobber
-          gh release edit v0.18.0-preview.1 --draft=false --prerelease --notes-file build/release-notes.md
+          gh release upload v0.26.0-preview.1 build/Hume-tvOS26-preview-0.26.0.apk build/SHA256SUMS.txt --clobber
+          gh release edit v0.26.0-preview.1 --draft=false --prerelease --notes-file build/release-notes.md

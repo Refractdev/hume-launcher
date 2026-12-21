@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Search data: titles from JustWatch (every service in India, with each service's link) and
+ * Search data: titles from JustWatch (available services, with each service's link) and
  * Stremio's Cinemeta catalogue, plus the generic matching of a streaming service to the app that
  * plays it. Nothing here touches views; network calls block and run off the UI thread.
  */
@@ -138,21 +138,21 @@ final class Search {
 
     // ------------------------------------------------------------------ titles
 
-    static final String JW_SEARCH = "query S($q: String!, $first: Int!) { popularTitles(country: IN, first: $first,"
+    static final String JW_SEARCH = "query S($q: String!, $first: Int!) { popularTitles(country: COUNTRY, first: $first,"
             + " filter: {searchQuery: $q}) { edges { node { objectType"
-            + " content(country: IN, language: \"en\") { title originalReleaseYear shortDescription"
+            + " content(country: COUNTRY, language: \"en\") { title originalReleaseYear shortDescription"
             + " posterUrl(profile: S332, format: JPG) backdrops(profile: S1440, format: JPG) { backdropUrl }"
             + " genres { translation(language: \"en\") } externalIds { imdbId } scoring { imdbScore } }"
-            + " offers(country: IN, platform: WEB) { monetizationType standardWebURL deeplinkURL(platform: ANDROID_TV)"
+            + " offers(country: COUNTRY, platform: WEB) { monetizationType standardWebURL deeplinkURL(platform: ANDROID_TV)"
             + " package { clearName technicalName icon(profile: S100, format: PNG) } } } } } }";
 
-    /** Titles matching q on any service in India (JustWatch), best match first. */
+    /** Titles matching q on available services (JustWatch), best match first. */
     static List<Title> titles(Context c, String q, Apps apps) throws Exception {
         String country = Locale.getDefault().getCountry().toUpperCase(Locale.ROOT);
         if (!country.matches("[A-Z]{2}")) return new ArrayList<>();
         JSONObject vars = new JSONObject().put("q", q).put("first", MAX_TITLES);
         JSONObject res = post("https://apis.justwatch.com/graphql",
-                new JSONObject().put("query", JW_SEARCH.replace("country: IN", "country: " + country))
+                new JSONObject().put("query", JW_SEARCH.replace("COUNTRY", country))
                         .put("variables", vars).toString());
         JSONArray edges = res.getJSONObject("data").getJSONObject("popularTitles").getJSONArray("edges");
         List<Title> out = new ArrayList<>();

@@ -17,6 +17,7 @@ final class IconPack {
     private static final Map<String, String> labels = new HashMap<>();
     private static final Map<String, String> ids = new java.util.LinkedHashMap<>();
     private static final Map<String, String> titles = new HashMap<>();
+    private static final android.util.LruCache<String,Bitmap> cache=new android.util.LruCache<String,Bitmap>(8*1024*1024){protected int sizeOf(String k,Bitmap b){return b.getByteCount();}};
     private static boolean loaded;
     private static float cornerFraction = .10f;
 
@@ -75,11 +76,27 @@ final class IconPack {
         return file == null ? null : decode(context, file, width);
     }
 
+    static String idFor(Context c,String pkg,String key) {
+        if(!loaded)load(c,"","",1);
+        if(key.startsWith("native:"))return key.substring(7);
+        if(MainActivity.SETTINGS_KEY.equals(key))return "settings";
+        String chosen=Profiles.homePrefs(c).getString("icon_pack:"+pkg,"");
+        if(ids.containsKey(chosen))return chosen;
+        String file=files.get(pkg);return file==null?"":file.replace(".png","");
+    }
+    static Drawable layer(Context c,String id,boolean front,int width) {
+        if(id.isEmpty())return null;
+        return decode(c,"layers/"+id+(front?"-foreground.png":"-background.png"),Math.round(width*1.2f));
+    }
+
     private static Drawable decode(Context context, String file, int width) {
+        String key=file+":"+(width<=200?4:width<=400?2:1);
+        Bitmap cached=cache.get(key);if(cached!=null)return new BitmapDrawable(context.getResources(),cached);
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inSampleSize = width <= 200 ? 4 : width <= 400 ? 2 : 1;
         try (InputStream in = context.getAssets().open("iconpack/" + file)) {
             Bitmap bitmap = BitmapFactory.decodeStream(in, null, options);
+            if(bitmap!=null)cache.put(key,bitmap);
             return bitmap == null ? null : new BitmapDrawable(context.getResources(), bitmap);
         } catch (Exception e) {
             return null;
