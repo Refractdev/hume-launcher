@@ -11,7 +11,7 @@
 
 ## Evidence
 
-See [index.html](index.html) for official Apple references beside real emulator captures and the additional screen inventory. Home, full Top Shelf, lower grid, Control Center, long-press context, folders, profiles, Search, recent apps, setup, hidden-app settings, Settings and the five internal surfaces are included. The navigation recording is from the software emulator and does not represent physical-TV timing.
+See [index.html](index.html) for official Apple references beside real emulator captures and the additional screen inventory. Home, full Top Shelf, lower grid, Control Center, long-press context, folders, profiles, Search, recent apps, setup, hidden-app settings, Settings and the five internal surfaces are included. No navigation video was finalized before the environment restarted. The evidence provided is the actual window screenshots; physical-TV motion and frame timing remain unverified.
 
 The emulator contains minimal routing fixtures for streaming packages. Home artwork is real bundled editorial artwork, but opening a fixture is not a test of the actual Netflix/Apple TV streaming service. No fixtures or test instrumentation are bundled in the distribution APK.
 
