@@ -3,3 +3,6 @@ signing.keystore
 debug.keystore
 *.jks
 keystore-password.txt
+
+# Imagens de referência, não distribuir
+referencias/
