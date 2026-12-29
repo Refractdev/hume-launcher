@@ -21,16 +21,16 @@ public class AppVisibilityActivity extends Activity {
         TextView done=ShellStyle.button(this,"Done",this::finish);LinearLayout.LayoutParams dp=new LinearLayout.LayoutParams(u(190),u(46));dp.gravity=Gravity.CENTER;dp.topMargin=u(12);content.addView(done,dp);TvStyle.showCanvas(this,page);done.requestFocus();Clicks.quiet(page);
         new Thread(()->{List<HomeCatalog.Entry> entries=HomeCatalog.entries(this);runOnUiThread(()->{if(!alive)return;Set<String> hidden=HomeCatalog.hidden(this);View restore=null;for(HomeCatalog.Entry entry:entries){
             boolean initiallyHidden=hidden.contains(entry.key);
-            ShellStyle.PreferenceRow row=new ShellStyle.PreferenceRow(this,entry.name,initiallyHidden?"Hidden":"Shown");
+            ShellStyle.PreferenceRow row=new ShellStyle.PreferenceRow(this,entry.name,initiallyHidden?"Hidden":"Shown",false);
             row.setOnClickListener(view->{
                 boolean hide=!HomeCatalog.hidden(this).contains(entry.key);
                 HomeCatalog.hidden(this,entry.key,hide);
                 String status=Texts.get(this,hide?"Hidden":"Shown");
                 row.value.setText(status);row.setContentDescription(entry.name+", "+status);
             });
-            row.setOnFocusChangeListener((view,focused)->{if(focused)focusKey=entry.key;});
+            row.setFocusObserver((view,focused)->{if(focused)focusKey=entry.key;});
             row.setTag(entry.key);row.setContentDescription(entry.name+", "+Texts.get(this,initiallyHidden?"Hidden":"Shown"));
-            String pkg=entry.key.contains("/")?entry.key.substring(0,entry.key.indexOf('/')):"";ImageView image=new ImageView(this);image.setScaleType(ImageView.ScaleType.FIT_CENTER);image.setBackground(TvStyle.rounded(this,0xFF27292D,4));image.setClipToOutline(true);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(u(53),u(32));ip.rightMargin=u(16);row.addView(image,0,ip);icons.execute(()->{android.graphics.drawable.Drawable icon=entry.key.startsWith("native:")?IconPack.artwork(this,entry.key.substring(7),u(80)):entry.key.equals(MainActivity.SETTINGS_KEY)?IconPack.artwork(this,"settings",u(80)):IconPack.load(this,pkg,entry.name,u(80));if(icon==null&&!pkg.isEmpty())try{icon=getPackageManager().getApplicationIcon(pkg);}catch(Exception ignored){}final android.graphics.drawable.Drawable art=icon;runOnUiThread(()->{if(alive)image.setImageDrawable(art);});});
+            String pkg=entry.key.contains("/")?entry.key.substring(0,entry.key.indexOf('/')):"";ImageView image=new ImageView(this);image.setScaleType(ImageView.ScaleType.FIT_CENTER);image.setBackground(TvStyle.rounded(this,0xFF27292D,8));image.setClipToOutline(true);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(u(53),u(32));ip.rightMargin=u(16);row.addView(image,0,ip);icons.execute(()->{android.graphics.drawable.Drawable icon=entry.key.startsWith("native:")?IconPack.artwork(this,entry.key.substring(7),u(80)):entry.key.equals(MainActivity.SETTINGS_KEY)?IconPack.artwork(this,"settings",u(80)):IconPack.load(this,pkg,entry.name,u(80));if(icon==null&&!pkg.isEmpty())try{icon=getPackageManager().getApplicationIcon(pkg);}catch(Exception ignored){}final android.graphics.drawable.Drawable art=icon;runOnUiThread(()->{if(alive){image.setScaleType(TvStyle.artworkScale(art));image.setImageDrawable(art);}});});
             LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,u(51));rp.bottomMargin=u(8);list.addView(row,rp);if(entry.key.equals(focusKey))restore=row;
         }if(restore!=null)restore.requestFocus();else if(list.getChildCount()>0)list.getChildAt(0).requestFocus();Clicks.quiet(list);});},"home-apps").start();
     }

@@ -301,5 +301,18 @@
   "Playback availability is not provided by Movie Database.": "A base de dados de filmes não indica onde podes reproduzir este título.",
   "TMDB API key or read access token": "Chave API ou token de acesso TMDB",
   "Enter a TMDB API key or read access token": "Introduz uma chave API ou token de acesso TMDB",
-  "Disconnect": "Desligar"
+  "Disconnect": "Desligar",
+  "Users and Accounts": "Utilizadores e contas",
+  "Notifications": "Notificações",
+  "Accessibility": "Acessibilidade",
+  "AirPlay and Apple Home": "AirPlay e Casa",
+  "Apple Home and AirPlay need compatible Apple hardware.": "A Casa Apple e o AirPlay requerem hardware Apple compatível.",
+  "AirPlay": "AirPlay",
+  "Unavailable on Android TV.": "Indisponível nesta Android TV.",
+  "Cast and Connected Displays": "Transmitir ecrã e dispositivos ligados",
+  "APPLE HOME": "CASA APPLE",
+  "Home Accessories": "Acessórios para casa",
+  "Apple Home requires a compatible Apple TV or Home hub.": "A Casa Apple requer uma Apple TV compatível ou um concentrador Home.",
+  "Privacy and Security": "Privacidade e segurança",
+  "Launcher Settings": "Definições do launcher"
 }

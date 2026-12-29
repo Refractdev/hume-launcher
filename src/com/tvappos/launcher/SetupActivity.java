@@ -41,7 +41,7 @@ public class SetupActivity extends Activity {
         TextView next=ShellStyle.button(this,step==5?"Start Using tvappOS":step==0?"Get Started":"Continue",()->{if(step==5){getSharedPreferences("setup",0).edit().putBoolean(K_DONE,true).apply();startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));finish();}else{step++;render();}});FrameLayout.LayoutParams nextBounds=new FrameLayout.LayoutParams(u(230),u(46),Gravity.TOP|Gravity.CENTER_HORIZONTAL);nextBounds.topMargin=u(485);page.addView(next,nextBounds);
         TvStyle.showCanvas(this,root);TvStyle.enter(page,true);Clicks.quiet(root);View initial=null;for(int i=0;i<choices.getChildCount();i++)if(choices.getChildAt(i).isFocusable()){initial=choices.getChildAt(i);break;}if(initial!=null)initial.requestFocus();else next.requestFocus();
     }
-    void choice(String label,String value,Runnable run){ShellStyle.PreferenceRow row=new ShellStyle.PreferenceRow(this,label,value);row.setOnClickListener(view->run.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,u(49));lp.bottomMargin=u(10);choices.addView(row,lp);}
+    void choice(String label,String value,Runnable run){ShellStyle.PreferenceRow row=new ShellStyle.PreferenceRow(this,label,value,true);row.setOnClickListener(view->run.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,u(49));lp.bottomMargin=u(10);choices.addView(row,lp);}
     public void onBackPressed(){if(step>0){step--;render();}else super.onBackPressed();}
     public boolean dispatchKeyEvent(KeyEvent e){MainActivity.navSound(this,e);return super.dispatchKeyEvent(e)||Clicks.moveFocus(getWindow(),e);}
     protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putInt("step",step);}

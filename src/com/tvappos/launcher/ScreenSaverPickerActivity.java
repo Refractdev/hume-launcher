@@ -39,7 +39,42 @@ public class ScreenSaverPickerActivity extends Activity {
         if(category.equals("Your Photos")){TextView note=TvStyle.text(this,"Use every photo in your local library.",17,"regular");note.setTextColor(TvStyle.SECONDARY);note.setPadding(0,u(25),0,u(25));c.addView(note);action(c,"Preview Photos",()->{getSharedPreferences("screensaver",0).edit().putBoolean("photos",true).putBoolean("video",false).apply();preview();});action(c,"Open Gallery",()->startActivity(new Intent(this,NativeUiActivity.class).putExtra("screen","photos")));boolean portrait=getSharedPreferences("screensaver",0).getBoolean("portrait_clock",false);action(c,portrait?"Clock: Portrait":"Clock: Corner",()->{getSharedPreferences("screensaver",0).edit().putBoolean("portrait_clock",!portrait).apply();render();});return;}
         LinearLayout tools=new LinearLayout(this);TextView hideAll=ShellStyle.button(this,"Hide All",()->{for(int n=0;n<5;n++)if(!ScreenSaverMedia.hidden(this,"landscape-"+n))ScreenSaverMedia.hide(this,"landscape-"+n);render();});TextView showAll=ShellStyle.button(this,"Show All",()->{for(int n=0;n<5;n++)if(ScreenSaverMedia.hidden(this,"landscape-"+n))ScreenSaverMedia.hide(this,"landscape-"+n);render();});hideAll.setTag("hide-all");showAll.setTag("show-all");tools.addView(hideAll,new LinearLayout.LayoutParams(u(150),u(38)));LinearLayout.LayoutParams showLp=new LinearLayout.LayoutParams(u(150),u(38));showLp.leftMargin=u(12);tools.addView(showAll,showLp);c.addView(tools);
         ScrollView scroll=new ScrollView(this);scroll.setClipChildren(false);scroll.setClipToPadding(false);scroll.setPadding(u(12),u(28),u(12),u(15));LinearLayout grid=new LinearLayout(this);grid.setOrientation(1);grid.setClipChildren(false);scroll.addView(grid);c.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));String[] names={"Northern Light","Blue Horizons","Into the Mountains","A Different Perspective","Quiet Places"};
-        for(int start=0;start<5;start+=3){LinearLayout row=new LinearLayout(this);row.setClipChildren(false);for(int i=start;i<Math.min(start+3,5);i++){final int index=i;String id="landscape-"+i;FocusCard card=new FocusCard(this);card.setFocusable(true);card.setClickable(true);card.setBackground(TvStyle.rounded(this,0xFF2F3D50,14));card.setClipToOutline(true);card.setContentDescription(names[i]);card.setTag(id);ImageView image=new ImageView(this);image.setScaleType(ImageView.ScaleType.CENTER_CROP);card.addView(image,new FrameLayout.LayoutParams(-1,-1));int token=generation;io.execute(()->{Bitmap b=ShelfArtwork.image(this,id,u(320));runOnUiThread(()->{if(alive&&generation==token)image.setImageBitmap(b);});});TextView label=TvStyle.text(this,names[i]+(ScreenSaverMedia.hidden(this,id)?" · Hidden":""),15,"medium");label.setPadding(u(12),u(8),u(12),u(8));label.setBackgroundColor(0xC027292E);card.addView(label,new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM));card.setOnFocusChangeListener((v,on)->card.focused(on));card.setOnClickListener(v->{ScreenSaverMedia.hide(this,id);label.setText(names[index]+(ScreenSaverMedia.hidden(this,id)?" · Hidden":""));});card.setOnLongClickListener(v->{TvDialog.choose(this,names[index],new String[]{"Preview",ScreenSaverMedia.hidden(this,id)?"Show":"Hide"},which->{if(which==0){getSharedPreferences("screensaver",0).edit().putInt("landscape",index).putBoolean("photos",false).putBoolean("video",false).apply();preview();}else{ScreenSaverMedia.hide(this,id);render();}});return true;});LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(u(200),u(120));lp.setMargins(0,0,u(18),u(24));row.addView(card,lp);}grid.addView(row);}
+        for(int start=0;start<5;start+=3){
+            LinearLayout row=new LinearLayout(this);row.setClipChildren(false);
+            for(int i=start;i<Math.min(start+3,5);i++){
+                final int index=i;String id="landscape-"+i;
+                boolean hidden=ScreenSaverMedia.hidden(this,id);
+                boolean selected=!getSharedPreferences("screensaver",0).getBoolean("photos",false)
+                        &&!getSharedPreferences("screensaver",0).getBoolean("video",false)
+                        &&getSharedPreferences("screensaver",0).getInt("landscape",0)==i;
+                FocusCard card=new FocusCard(this);card.setFocusable(true);card.setClickable(true);
+                card.setBackground(TvStyle.rounded(this,0xFF22252A,16));card.setClipToOutline(true);
+                card.setContentDescription(names[i]+(selected?", current screen saver":"")+(hidden?", hidden":""));card.setTag(id);
+                ImageView image=new ImageView(this);image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                card.addView(image,new FrameLayout.LayoutParams(-1,-1));int token=generation;
+                io.execute(()->{Bitmap b=ShelfArtwork.image(this,id,u(420));runOnUiThread(()->{if(alive&&generation==token)image.setImageBitmap(b);});});
+                View scrim=new View(this);scrim.setBackground(new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
+                        new int[]{0xD9000000,0x00000000}));
+                card.addView(scrim,new FrameLayout.LayoutParams(-1,-1));
+                TextView label=TvStyle.text(this,names[i],16,"medium");
+                label.setPadding(u(12),u(7),u(12),u(8));label.setGravity(Gravity.CENTER_VERTICAL);
+                card.addView(label,new FrameLayout.LayoutParams(-1,u(39),Gravity.BOTTOM));
+                if(hidden||selected){
+                    TextView badge=TvStyle.text(this,hidden?"Hidden":"Current",11,"semibold");
+                    badge.setPadding(u(8),u(4),u(8),u(4));badge.setGravity(Gravity.CENTER);
+                    badge.setBackground(TvStyle.rounded(this,0xC61A1B1F,13));
+                    FrameLayout.LayoutParams badgeBox=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.RIGHT);
+                    badgeBox.setMargins(0,u(8),u(8),0);card.addView(badge,badgeBox);
+                }
+                card.setOnFocusChangeListener((v,on)->card.focused(on));
+                card.setOnClickListener(v->{ScreenSaverMedia.hide(this,id);render();});
+                card.setOnLongClickListener(v->{TvDialog.choose(this,names[index],new String[]{"Preview",ScreenSaverMedia.hidden(this,id)?"Show":"Hide"},which->{if(which==0){getSharedPreferences("screensaver",0).edit().putInt("landscape",index).putBoolean("photos",false).putBoolean("video",false).apply();preview();}else{ScreenSaverMedia.hide(this,id);render();}});return true;});
+                LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(u(200),u(120));
+                lp.setMargins(0,0,u(18),u(24));row.addView(card,lp);
+            }
+            grid.addView(row);
+        }
     }
     void action(LinearLayout c,String title,Runnable run){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(u(310),u(44));lp.topMargin=u(14);TextView button=ShellStyle.button(this,title,run);button.setTag(title);c.addView(button,lp);}
     void download(){TvDialog.confirm(this,"Download NASA Footage","7.6 MB will be stored in a removable cache on this TV.","Download",()->{body.setAlpha(.5f);io.execute(()->{boolean success=ScreenSaverMedia.download(this);runOnUiThread(()->{if(!alive)return;body.setAlpha(1);render();if(!success)TvDialog.confirm(this,"Download Unavailable","Check your connection and available storage. Landscapes remain available.","Done",()->{});});});});}
