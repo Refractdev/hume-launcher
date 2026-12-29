@@ -799,7 +799,7 @@ final class SearchPanel {
                 new int[]{0xEE1C1D20, 0xB31C1D20, 0x201C1D20}));
         s.addView(scrim, a.match());
         String art = !t.backdrop.isEmpty() ? t.backdrop : t.poster;
-        if (!art.isEmpty()) load(back, art, Math.min(1280, a.screenW), null);
+        if (!art.isEmpty() && a.screenW <= ImageBudget.artworkWidth(a.screenW)) load(back, art, a.screenW, null);
 
         LinearLayout col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -848,7 +848,7 @@ final class SearchPanel {
         }
         if (buttons.isEmpty()) {
             TextView none = a.text(14, Ui.font(a, "regular"), 0.7f);
-            none.setText(Texts.get(a,"No available playback options for this title."));
+            none.setText("Playback availability is not provided by Movie Database.");
             col.addView(none);
         }
         s.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
