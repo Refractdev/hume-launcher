@@ -144,16 +144,26 @@ final class Suggestions {
                 con.setReadTimeout(15000);
                 try {
                     if (con.getResponseCode() != 200) return null;
-                    byte[] data = readAll(con.getInputStream());
-                    File tmp = new File(dir, f.getName() + ".part");
-                    try (OutputStream os = new FileOutputStream(tmp)) {
-                        os.write(data);
-                    }
-                    tmp.renameTo(f);
+                    if (con.getContentLengthLong() > 16L * 1024 * 1024) return null;
+                    File tmp = File.createTempFile("image-", ".part", dir);
+                    try {
+                        try (InputStream in = con.getInputStream(); OutputStream os = new FileOutputStream(tmp)) {
+                            byte[] buffer = new byte[16384];
+                            int n; long total = 0;
+                            while ((n = in.read(buffer)) != -1) {
+                                total += n;
+                                if (total > 16L * 1024 * 1024) return null;
+                                os.write(buffer, 0, n);
+                            }
+                        }
+                        if (!tmp.renameTo(f) && !f.exists()) return null;
+                    } finally { tmp.delete(); }
                 } finally {
                     con.disconnect();
                 }
             }
+            f.setLastModified(System.currentTimeMillis());
+            trimImageCache(dir, f, 64L * 1024 * 1024);
             BitmapFactory.Options o = new BitmapFactory.Options();
             o.inJustDecodeBounds = true;
             BitmapFactory.decodeFile(f.getPath(), o);
@@ -163,6 +173,22 @@ final class Suggestions {
             return BitmapFactory.decodeFile(f.getPath(), o);
         } catch (Exception e) {
             return null;
+        }
+    }
+
+    /** Called by image workers only. The file currently being decoded is never evicted. */
+    private static synchronized void trimImageCache(File directory, File current, long limit) {
+        File[] files = directory.listFiles((dir, name) -> name.endsWith(".img"));
+        if (files == null) return;
+        java.util.Arrays.sort(files, java.util.Comparator.comparingLong(File::lastModified));
+        long total = 0;
+        for (File file : files) total += file.length();
+        for (File file : files) {
+            if (total <= limit) break;
+            if (!file.equals(current)) {
+                long length = file.length();
+                if (file.delete()) total -= length;
+            }
         }
     }
 
