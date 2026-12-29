@@ -19,7 +19,7 @@ final class Tmdb {
     private static final Pattern READ_TOKEN = Pattern.compile("[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+");
 
     static boolean validCredential(String credential) {
-        return credential.length() <= 2048
+        return credential != null && credential.length() <= 2048
                 && (V3_KEY.matcher(credential).matches() || READ_TOKEN.matcher(credential).matches());
     }
     static String token(Context context) {

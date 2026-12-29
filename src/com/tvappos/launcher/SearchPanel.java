@@ -68,11 +68,6 @@ final class SearchPanel {
             return size() > 20;
         }
     };
-    final Map<String, List<Search.Title>> stremioCache = new LinkedHashMap<String, List<Search.Title>>(24, 0.75f, true) {
-        @Override protected boolean removeEldestEntry(Map.Entry<String, List<Search.Title>> e) {
-            return size() > 20;
-        }
-    };
     /** Shares the launcher-wide decoded-image budget. */
     final Runnable fetch = this::fetchTitles;
     /** The TV has voice input (a prompt app); live dictates in place when it also has a speech service. */
@@ -85,7 +80,7 @@ final class SearchPanel {
     String failed;
     FrameLayout sheet;
     View sheetReturn;
-    LinearLayout titleRow, stremioRow;
+    LinearLayout titleRow;
     TextView titleStatus;
     boolean closed;
 
@@ -422,7 +417,7 @@ final class SearchPanel {
         View focus = a.getCurrentFocus();
         boolean inResults = focus != null && isInside(focus, list);
         list.removeAllViews();
-        titleRow = stremioRow = null;
+        titleRow = null;
         titleStatus = null;
         String q = q();
         if (q.isEmpty()) {
@@ -434,11 +429,7 @@ final class SearchPanel {
                 titleRow = addRow("Movies & TV", new ArrayList<>(), a.dp(176));
                 List<Search.Title> hit = cache.get(q.toLowerCase());
                 if (hit != null) fillTitles(hit);
-                else titleStatus(q.equals(failed) ? "Can’t reach the internet" : "Searching…");
-                if (Tmdb.token(a).isEmpty() && Search.hasStremioApp(a)) {
-                    List<Search.Title> sh = stremioCache.get(q.toLowerCase());
-                    if (sh != null) fillStremio(sh);
-                }
+                else titleStatus(Tmdb.token(a).isEmpty()?"Set up Movie Database in Settings":q.equals(failed)?"Movie Database is unavailable":"Searching…");
             } else if (local.isEmpty()) {
                 addNote(q.length() < 2 ? "Keep typing to search movies and shows" : "No results");
             }
@@ -601,10 +592,14 @@ final class SearchPanel {
         int g = gen;
         String key = q.toLowerCase();
         String tmdbToken=Tmdb.token(a);
+        if(tmdbToken.isEmpty()){
+            titleStatus("Set up Movie Database in Settings");
+            return;
+        }
         net.execute(() -> {
             List<Search.Title> r = null;
             try {
-                r = tmdbToken.isEmpty()?Search.titles(a, q, apps):Tmdb.search(tmdbToken,q,java.util.Locale.getDefault().toLanguageTag());
+                r = Tmdb.search(tmdbToken,q,java.util.Locale.getDefault().toLanguageTag());
             } catch (Exception e) {
                 android.util.Log.w("TvHome", "Title search unavailable");
             }
@@ -615,24 +610,9 @@ final class SearchPanel {
                 else failed = q;
                 if (g != gen) return;
                 if (res != null) fillTitles(res);
-                else titleStatus(tmdbToken.isEmpty()?"Can’t reach the internet":"Movie Database is unavailable");
+                else titleStatus("Movie Database is unavailable");
             });
         });
-        if (tmdbToken.isEmpty() && Search.hasStremioApp(a) && !stremioCache.containsKey(key)) {
-            net.execute(() -> {
-                List<Search.Title> r;
-                try {
-                    r = Search.stremio(a, q);
-                } catch (Exception e) {
-                    return;
-                }
-                a.handler.post(() -> {
-                    if (closed) return;
-                    stremioCache.put(key, r);
-                    if (g == gen) fillStremio(r);
-                });
-            });
-        }
     }
 
     void fillTitles(List<Search.Title> ts) {
@@ -644,21 +624,6 @@ final class SearchPanel {
         List<View> cards = new ArrayList<>();
         for (Search.Title t : ts) cards.add(titleCard(t));
         setItems(titleRow, cards);
-        // Stremio-only titles may have arrived first; drop the ones JustWatch now lists.
-        List<Search.Title> sh = stremioCache.get(q().toLowerCase());
-        if (Tmdb.token(a).isEmpty() && sh != null) fillStremio(sh);
-    }
-
-    /** Titles only Stremio's catalogue has (JustWatch lists the rest with their services). */
-    void fillStremio(List<Search.Title> ts) {
-        Set<String> listed = new HashSet<>();
-        List<Search.Title> jw = cache.get(q().toLowerCase());
-        if (jw != null) for (Search.Title t : jw) if (!t.imdb.isEmpty()) listed.add(t.imdb);
-        List<View> cards = new ArrayList<>();
-        for (Search.Title t : ts) if (!listed.contains(t.imdb)) cards.add(titleCard(t));
-        if (cards.isEmpty()) return;
-        if (stremioRow == null) stremioRow = addRow("On " + Suggestions.stremioApp(a).name, cards, a.dp(176));
-        else setItems(stremioRow, cards);
     }
 
     // ---------------------------------------------------------------- cards
