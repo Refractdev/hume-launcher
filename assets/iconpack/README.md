@@ -1,15 +1,39 @@
-# Hume TV icon pack v5
+# tvappOS TV icon pack — Classic Satin v7
 
-85 horizontal cards, 800×480 PNG (5:3). Five collections: native-style, entertainment, music, games and utilities. The catalog excludes Camera, Bluetooth, Notifications, Accessibility, Movies and TV Shows. Only Search, Arcade, Music, Apple TV, Gallery, FaceTime, Settings and Fitness are added as native Home entries. Other artwork stays in the chooser or maps to installed third-party apps. App Store artwork maps to the actual Play Store; it is not added as a fake store. Runtime uses one manifest; the separate ZIPs are asset collections for browsing or reuse, not selectable themes inside the app.
+85 cards: 11 tvOS-style app/function identities, 7 optional companion symbols and 67 third-party identities. Runtime PNGs are 1600×960 (5:3), with separate background and transparent foreground images for every card. The launcher applies the corner mask; source images remain rectangular. `cornerRadiusRatio: 0.125` is tvappOS's optical calibration, not an Apple-published measurement or an exact continuous-curve mask.
 
-Artwork: original Hume gradients and proportional placements around sourced brand marks. Most SVG marks are from Simple Icons 11.15.0 (CC0 project); trademarks remain with owners. These are custom Hume compositions, not official tvOS icons. Corners and focus shadows are applied by the launcher. Runtime uses flattened artwork. Background/foreground files for system-style artwork are included for future motion work; layered parallax is not implemented. The shared corner mask is configured by cornerRadiusRatio in manifest.json. See docs/iconpack/TVOS18-V4.md for the tvOS 18 research and visual decisions.
+## This revision
 
-EveryCine: source image from https://everycine.com/wp-content/themes/everycine/assets/images/home/logo.png ; package evidence https://apkpure.com/everycine-tv/com.android.everycine.tv/download . Both TV and mobile package variants are listed there. Source raster is 192×192, kept at native size rather than upscaled.
+- Fit the actual outlined mark bounds, rather than its padded SVG canvas. Marks keep their aspect ratio and individual optical size.
+- Refine Music, Arcade, Fitness, FaceTime, Search, Podcasts and the mechanical Settings gear with softer classic materials.
+- Use identified outlined brand marks instead of typed approximations for Hayu, Crave, Citytv, Plex, Stremio, Peacock, Discovery+, Rakuten TV, Viki, Globoplay, RTP Play, SPORT TV, NOS, MEO, TSN, FXNOW and BBC iPlayer.
+- Use the 2024 Disney+ white identity on teal, the 2022 Chrome mark, the 2019 Firefox browser identity, the 2023 Deezer heart and the official TuneIn website mark. Keep the source's colours where appropriate.
+- EveryCine's EC silhouette is reconstructed as vector geometry from its published raster. TryBox retains its published 1920px source. Neither is presented as an official supplied TV icon.
+- Preserve all existing IDs, package matches and explicit label aliases. No new app is added to Home by installing artwork.
 
-TryBox: source image from https://trybox.app/__l5e/assets-v1/fa96f25f-e648-498f-b4f6-cf44857e2518/trybox-logo.png ; app identity cross-checked with https://t.me/s/tryboxapp . Package ID remains unconfirmed. The explicit names `TryBox` and `TryBox TV` are temporary exact-label aliases; no package ID was invented. Package matches take priority over labels.
+Only the previously requested Home entries remain relevant to Home visibility: Search, Arcade, Music, installed Apple TV, Gallery, FaceTime, Settings and Fitness. App Store artwork maps to the actual Play Store. Other artwork remains available for installed apps or explicit icon choices. Companion symbols are not claimed to be native tvOS apps. Camera, Bluetooth, Notifications, Accessibility, Movies and TV Shows are absent from this catalog.
 
-Only installed apps are affected. Missing artwork retains installed app art. Runtime never downloads icons. Build with `python3 tools/build_iconpack.py`, then `python3 tools/package_iconpack.py` (Pillow, CairoSVG). Sources are cached under sources/ for reproducibility. Additional marks without available vectors use explicitly recorded Hume typographic variants, not exact official brand logos. Native-style SVG artwork is original Hume drawing inspired by the supplied Apple TV references; it is not extracted Apple artwork.
+## Identity and sources
 
-Hold OK on an app, choose Change Icon, then select any artwork. Use default icon resets the per-profile override. FaceTime, Arcade, etc. are artwork choices and do not install or emulate the Apple services. Unassigned artwork remains selectable. Native sources are in sources/native/; generation modules are tools/native_artwork.py and tools/extra_artwork.py.
+These are custom tvappOS TV compositions, not extracted or certified Apple icons. Full-colour and monochrome treatments are chosen per background for legibility. Native-style materials intentionally adapt the tvOS reference to classic shading rather than Liquid Glass. `manifest.json` records each identity's source; `sources/v7/sources.json` records newly acquired vector URLs. Native Photos uses the identified Apple Photos mark from Trace Logos. Authored symbols and third-party logos remain distinguished in metadata.
 
-Previews are asset sheets, not Android screenshots. The pack is not a certification of visual equivalence to Apple.
+Brand marks retain their owners' identity and rights. Original source files and provenance are kept under `sources/`; they are excluded from the APK by the existing build staging. Mozilla's Firefox source is supplied under MPL 2.0: https://www.mozilla.org/MPL/2.0/ . Most retained monochrome source marks are from Simple Icons 11.15.0 (CC0 project), with project/source links in the manifest. The SVG sources are included with the complete downloadable pack for inspection.
+
+EveryCine: https://everycine.com/wp-content/themes/everycine/assets/images/home/logo.png . Published package evidence: https://apkpure.com/everycine-tv/com.android.everycine.tv/download .
+TryBox: https://trybox.app/__l5e/assets-v1/fa96f25f-e648-498f-b4f6-cf44857e2518/trybox-logo.png . Its package remains unconfirmed: existing explicit `TryBox` / `TryBox TV` label aliases are preserved; no package ID is invented.
+FXNOW is retained as an optional legacy identity; its service is discontinued. The HBO Max identity uses the May 2025 return to that name while preserving the existing `max` catalog ID. Retained legacy alternatives are artwork options, not evidence of a working service.
+
+## Rebuild and review
+
+Requires Python, Pillow, CairoSVG, Playwright, Chromium and imagequant. Generation uses cached local sources, with no network calls.
+
+```sh
+python3 tools/build_iconpack_v7.py
+python3 tools/optimize_iconpack_v7.py
+python3 tools/preview_iconpack_v7.py
+python3 tools/package_iconpack_v7.py
+```
+
+The high-quality PNG palette encoder keeps full-colour files when its quality threshold cannot be met. SVG masters remain available independently of runtime encoding. `docs/iconpack/v7/encoding.json` records output sizes and pixel error after downsampling to 400×240.
+
+Preview sheets show the exact runtime PNGs with display-only rounded corners and shadows, not Android screenshots. `docs/iconpack/v7/REVIEW.md` records references, corrections and limits. Existing IDs, hidden apps, order and profile choices are preserved. Runtime motion, visual focus on a physical TV and the wider launcher overhaul are not validated by these asset sheets.

@@ -2,7 +2,7 @@
    "Default" playlist, playback control), minus the admin lock, debug telemetry and app updater. */
 "use strict";
 
-const TOKEN_KEY = "hume.present.token";
+const TOKEN_KEY = "tvappos.present.token";
 const state = {
   token: localStorage.getItem(TOKEN_KEY) || "",
   media: [],
@@ -85,7 +85,7 @@ function bind() {
 async function loadInfo() {
   try {
     const info = await api("/api/info", { auth: false });
-    if (info.device) $("deviceName").textContent = `${info.device}${info.versionName ? " · Hume " + info.versionName : ""}`;
+    if (info.device) $("deviceName").textContent = `${info.device}${info.versionName ? " · tvappOS " + info.versionName : ""}`;
   } catch (_) { /* shown when calls fail */ }
 }
 

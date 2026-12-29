@@ -1,0 +1,20 @@
+[
+  {
+    "page": "https://music.apple.com/us/station/apple-music-1/ra.978194965",
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/f2/52/f6/f252f662-44e1-8860-73e8-5dab557d3e52/35d45158-76c3-4b9a-9a77-9a44317c1d79.png/632x632sr.webp",
+    "id": "station-1",
+    "download": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/f2/52/f6/f252f662-44e1-8860-73e8-5dab557d3e52/35d45158-76c3-4b9a-9a77-9a44317c1d79.png/1000x1000bb.jpg"
+  },
+  {
+    "page": "https://music.apple.com/us/station/apple-music-country/ra.1498157166",
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/0e/eb/97/0eeb9759-323e-2aae-86e9-163feabb65c2/66506341-7a2f-4856-b736-644f62be6db1.png/632x632sr.webp",
+    "id": "station-country",
+    "download": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/0e/eb/97/0eeb9759-323e-2aae-86e9-163feabb65c2/66506341-7a2f-4856-b736-644f62be6db1.png/1000x1000bb.jpg"
+  },
+  {
+    "page": "https://music.apple.com/us/station/apple-music-hits/ra.1498155548",
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/40/0f/72/400f7213-1311-a1d6-dd9d-f88d10b0c80f/51c24bce-b22a-4fea-aa1e-68e3d2b1163e.png/632x632sr.webp",
+    "id": "station-hits",
+    "download": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/40/0f/72/400f7213-1311-a1d6-dd9d-f88d10b0c80f/51c24bce-b22a-4fea-aa1e-68e3d2b1163e.png/1000x1000bb.jpg"
+  }
+]

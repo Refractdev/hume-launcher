@@ -1,0 +1,427 @@
+[
+  {
+    "id": "apple-tv",
+    "top": "#292a2d",
+    "bottom": "#060608"
+  },
+  {
+    "id": "photos",
+    "top": "#ffffff",
+    "bottom": "#f5f5f1"
+  },
+  {
+    "id": "apple-music",
+    "top": "#ff5770",
+    "bottom": "#f3154d"
+  },
+  {
+    "id": "facetime",
+    "top": "#62ed43",
+    "bottom": "#12c337"
+  },
+  {
+    "id": "arcade",
+    "top": "#ff8c65",
+    "bottom": "#fc1768"
+  },
+  {
+    "id": "fitness",
+    "top": "#202024",
+    "bottom": "#070709"
+  },
+  {
+    "id": "app-store",
+    "top": "#20b5ff",
+    "bottom": "#0750dd"
+  },
+  {
+    "id": "settings",
+    "top": "#edf0ed",
+    "bottom": "#b6bdb9"
+  },
+  {
+    "id": "podcasts",
+    "top": "#c179fc",
+    "bottom": "#7439dc"
+  },
+  {
+    "id": "search",
+    "top": "#d8e2e4",
+    "bottom": "#8c9da3"
+  },
+  {
+    "id": "computers",
+    "top": "#ffca40",
+    "bottom": "#ff8b12"
+  },
+  {
+    "id": "home",
+    "top": "#ffd45c",
+    "bottom": "#f49d12"
+  },
+  {
+    "id": "files",
+    "top": "#53c8ff",
+    "bottom": "#1673ce"
+  },
+  {
+    "id": "downloads",
+    "top": "#60d1fa",
+    "bottom": "#2674ca"
+  },
+  {
+    "id": "clock",
+    "top": "#26282c",
+    "bottom": "#08090c"
+  },
+  {
+    "id": "calendar",
+    "top": "#fafafa",
+    "bottom": "#e4e8eb"
+  },
+  {
+    "id": "weather",
+    "top": "#47bdff",
+    "bottom": "#076bcd"
+  },
+  {
+    "id": "screen-saver",
+    "top": "#a4e3d9",
+    "bottom": "#2d857e"
+  },
+  {
+    "id": "netflix",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "youtube",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "prime-video",
+    "top": "#11a9f4",
+    "bottom": "#0063c9"
+  },
+  {
+    "id": "spotify",
+    "top": "#202322",
+    "bottom": "#080a09"
+  },
+  {
+    "id": "plex",
+    "top": "#252628",
+    "bottom": "#08090b"
+  },
+  {
+    "id": "vlc",
+    "top": "#ffb43c",
+    "bottom": "#f1760a"
+  },
+  {
+    "id": "kodi",
+    "top": "#21b7e6",
+    "bottom": "#087aab"
+  },
+  {
+    "id": "jellyfin",
+    "top": "#27223f",
+    "bottom": "#101324"
+  },
+  {
+    "id": "twitch",
+    "top": "#a270ff",
+    "bottom": "#7137c8"
+  },
+  {
+    "id": "paramount",
+    "top": "#1687ff",
+    "bottom": "#0750bc"
+  },
+  {
+    "id": "crunchyroll",
+    "top": "#ff9b35",
+    "bottom": "#ed5b0c"
+  },
+  {
+    "id": "tidal",
+    "top": "#2c3036",
+    "bottom": "#080b0f"
+  },
+  {
+    "id": "amazon-music",
+    "top": "#3c72de",
+    "bottom": "#2544a5"
+  },
+  {
+    "id": "dazn",
+    "top": "#252525",
+    "bottom": "#080808"
+  },
+  {
+    "id": "hbo",
+    "top": "#3b286c",
+    "bottom": "#131020"
+  },
+  {
+    "id": "ted",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "nvidia",
+    "top": "#334923",
+    "bottom": "#101a0b"
+  },
+  {
+    "id": "steam",
+    "top": "#1c4b73",
+    "bottom": "#0b1829"
+  },
+  {
+    "id": "xbox",
+    "top": "#35b33b",
+    "bottom": "#107c10"
+  },
+  {
+    "id": "playstation",
+    "top": "#318aff",
+    "bottom": "#00439c"
+  },
+  {
+    "id": "emby",
+    "top": "#273326",
+    "bottom": "#101910"
+  },
+  {
+    "id": "google-play",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "google-photos",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "google-drive",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "firefox",
+    "top": "#5423a8",
+    "bottom": "#25134b"
+  },
+  {
+    "id": "chrome",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "brave",
+    "top": "#ff7b37",
+    "bottom": "#e63d18"
+  },
+  {
+    "id": "opera",
+    "top": "#fb566c",
+    "bottom": "#cf1737"
+  },
+  {
+    "id": "vimeo",
+    "top": "#35c2ee",
+    "bottom": "#1479af"
+  },
+  {
+    "id": "dailymotion",
+    "top": "#3b7aff",
+    "bottom": "#1545aa"
+  },
+  {
+    "id": "soundcloud",
+    "top": "#ffaf55",
+    "bottom": "#f36a17"
+  },
+  {
+    "id": "tunein",
+    "top": "#25c7c9",
+    "bottom": "#05888d"
+  },
+  {
+    "id": "bandcamp",
+    "top": "#46bed1",
+    "bottom": "#197f97"
+  },
+  {
+    "id": "nordvpn",
+    "top": "#4f8cff",
+    "bottom": "#274ca8"
+  },
+  {
+    "id": "protonvpn",
+    "top": "#9d80f5",
+    "bottom": "#6249bb"
+  },
+  {
+    "id": "wireguard",
+    "top": "#b52c30",
+    "bottom": "#731317"
+  },
+  {
+    "id": "tailscale",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "openvpn",
+    "top": "#2268aa",
+    "bottom": "#123657"
+  },
+  {
+    "id": "synology",
+    "top": "#fafaf8",
+    "bottom": "#e8e8e5"
+  },
+  {
+    "id": "home-assistant",
+    "top": "#41c7fa",
+    "bottom": "#1384bd"
+  },
+  {
+    "id": "trybox",
+    "top": "#272327",
+    "bottom": "#0a090c"
+  },
+  {
+    "id": "everycine",
+    "top": "#10bec1",
+    "bottom": "#078fc5"
+  },
+  {
+    "id": "disney-plus",
+    "top": "#073e66",
+    "bottom": "#00192e"
+  },
+  {
+    "id": "hulu",
+    "top": "#19382c",
+    "bottom": "#071710"
+  },
+  {
+    "id": "stremio",
+    "top": "#a17bf9",
+    "bottom": "#6243bc"
+  },
+  {
+    "id": "max",
+    "top": "#2355f8",
+    "bottom": "#0c208c"
+  },
+  {
+    "id": "hayu",
+    "top": "#ff7083",
+    "bottom": "#f32658"
+  },
+  {
+    "id": "crave",
+    "top": "#092947",
+    "bottom": "#000d2d"
+  },
+  {
+    "id": "cnn",
+    "top": "#fa5f49",
+    "bottom": "#b7191c"
+  },
+  {
+    "id": "citytv",
+    "top": "#ffbd4b",
+    "bottom": "#f48b16"
+  },
+  {
+    "id": "tsn",
+    "top": "#fafaf7",
+    "bottom": "#dfe4e5"
+  },
+  {
+    "id": "fxnow",
+    "top": "#27394b",
+    "bottom": "#080e19"
+  },
+  {
+    "id": "speedtest",
+    "top": "#212e51",
+    "bottom": "#0b142d"
+  },
+  {
+    "id": "peacock",
+    "top": "#25272c",
+    "bottom": "#060609"
+  },
+  {
+    "id": "pluto-tv",
+    "top": "#24252b",
+    "bottom": "#09090e"
+  },
+  {
+    "id": "tubi",
+    "top": "#ffe36a",
+    "bottom": "#efc928"
+  },
+  {
+    "id": "discovery-plus",
+    "top": "#ef8852",
+    "bottom": "#a3316a"
+  },
+  {
+    "id": "rakuten-tv",
+    "top": "#fb626a",
+    "bottom": "#d81745"
+  },
+  {
+    "id": "viki",
+    "top": "#36caf4",
+    "bottom": "#1679be"
+  },
+  {
+    "id": "globoplay",
+    "top": "#fb7a3a",
+    "bottom": "#ef1745"
+  },
+  {
+    "id": "rtp-play",
+    "top": "#398dde",
+    "bottom": "#164489"
+  },
+  {
+    "id": "sport-tv",
+    "top": "#ffeb62",
+    "bottom": "#e9c72d"
+  },
+  {
+    "id": "nos-tv",
+    "top": "#f8fafb",
+    "bottom": "#dfe5eb"
+  },
+  {
+    "id": "meo",
+    "top": "#242831",
+    "bottom": "#080b12"
+  },
+  {
+    "id": "vodafone-tv",
+    "top": "#f4584d",
+    "bottom": "#c21f19"
+  },
+  {
+    "id": "bbc-iplayer",
+    "top": "#ff658a",
+    "bottom": "#b81855"
+  },
+  {
+    "id": "deezer",
+    "top": "#a27ff6",
+    "bottom": "#5234b1"
+  }
+]

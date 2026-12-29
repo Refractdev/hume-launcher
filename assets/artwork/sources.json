@@ -76,5 +76,137 @@
     "id": "sza",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/62/93/13/6293132e-20ff-67ab-3d1f-96bb6797a6ba/196589564955.jpg/1200x1200bb.jpg",
     "source": "https://music.apple.com/us/album/sos/1658650093?uo=4"
+  },
+  {
+    "id": "andor-official",
+    "url": "https://lumiere-a.akamaihd.net/v1/images/andor-season2-poster-featured-v2_16ea54c5.jpeg?region=0%2C0%2C1920%2C1080",
+    "source": "https://www.starwars.com/news/andor-season-2-teaser-trailer-key-art-reveal",
+    "width": 1920,
+    "height": 1080,
+    "publisher": "Original service website"
+  },
+  {
+    "id": "andor-yavin",
+    "url": "https://lumiere-a.akamaihd.net/v1/images/andor-s2-yavin-camp-a_a612290e.jpeg?region=0%2C0%2C1920%2C768",
+    "source": "https://www.starwars.com/news/andor-season-2-teaser-trailer-key-art-reveal",
+    "width": 1920,
+    "height": 768,
+    "publisher": "Original service website"
+  },
+  {
+    "id": "trybox",
+    "url": "https://trybox.app/__l5e/assets-v1/94705046-a37e-4f2b-a5ea-1443dc29d05a/profiles-bg.png",
+    "source": "https://trybox.app",
+    "width": 1920,
+    "height": 1080,
+    "publisher": "Original service website"
+  },
+  {
+    "id": "everycine-brand",
+    "url": "https://everycine.com/wp-content/themes/everycine/assets/images/home/everycine.png",
+    "source": "https://everycine.com",
+    "width": 550,
+    "height": 595,
+    "publisher": "Original service website"
+  },
+  {
+    "id": "severance-crew",
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/tTG7v0-mSFQ0eAWhOPSxLA/3840x2160.jpg",
+    "source": "https://tv.apple.com/show/severance/umc.cmc.1srk2goyh2q2zdxcx605w8vtx",
+    "width": 3840,
+    "height": 2160,
+    "evidence": "Page serialized metadata reports native 3840x2160 coverArt"
+  },
+  {
+    "id": "severance-logo.png",
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/EoWjlf9EmMs5QpTaeSw0lQ/1200x199.png",
+    "source": "https://tv.apple.com/show/severance/umc.cmc.1srk2goyh2q2zdxcx605w8vtx",
+    "width": 1200,
+    "height": 199,
+    "evidence": "Separate contentLogo descriptor in official page metadata"
+  },
+  {
+    "id": "trainer-Jenn-Lau",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/trainer/trainers_gallery_jenn__b00alg8ahwvm_large.jpg",
+    "width": 340,
+    "height": 190
+  },
+  {
+    "id": "trainer-Brian-Cochrane",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/trainer/trainers_gallery_brian__b85mwooxgtrm_large.jpg",
+    "width": 340,
+    "height": 190
+  },
+  {
+    "id": "trainer-Nez-Dally",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/trainer/trainers_gallery_nez__gjs4x5dwauye_large.jpg",
+    "width": 340,
+    "height": 190
+  },
+  {
+    "id": "trainer-sam-sanchez",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/trainer/trainers_gallery_sam__cdzu9qksfaeu_large.jpg",
+    "width": 340,
+    "height": 190
+  },
+  {
+    "id": "trainer-jamie-ray-hartshorne",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/trainer/trainers_gallery_jamieray__sx8fr13zn9ui_large.jpg",
+    "width": 340,
+    "height": 190
+  },
+  {
+    "id": "trainer-christian-howard",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/trainer/trainers_gallery_christian__6ri3ekbtcv6m_large.jpg",
+    "width": 340,
+    "height": 190
+  },
+  {
+    "id": "activity-strength",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/activity/activities_gallery_strength__chcx105ay7v6_large_2x.jpg",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "activity-yoga",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/activity/activities_gallery_yoga__bl7mcu8pgjw2_large_2x.jpg",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "activity-hiit",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/activity/activities_gallery_hiit__cisagezhqbde_large_2x.jpg",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "activity-meditation",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/activity/activities_gallery_meditation__q2zw8qblbfmi_large_2x.jpg",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "activity-dance",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/activity/activities_gallery_dance__d1oamal63pg2_large_2x.jpg",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "activity-pilates",
+    "url": "https://www.apple.com/v/apple-fitness-plus/ae/images/overview/activity/activities_gallery_pilates__fv7kq6bqhuy6_large_2x.jpg",
+    "source": "https://www.apple.com/apple-fitness-plus/",
+    "width": 400,
+    "height": 400
   }
 ]

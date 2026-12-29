@@ -1,0 +1,32 @@
+[
+  {
+    "id": "activity-strength",
+    "name": "Strength",
+    "art": "activity-strength"
+  },
+  {
+    "id": "activity-yoga",
+    "name": "Yoga",
+    "art": "activity-yoga"
+  },
+  {
+    "id": "activity-hiit",
+    "name": "HIIT",
+    "art": "activity-hiit"
+  },
+  {
+    "id": "activity-meditation",
+    "name": "Mindfulness",
+    "art": "activity-meditation"
+  },
+  {
+    "id": "activity-dance",
+    "name": "Dance",
+    "art": "activity-dance"
+  },
+  {
+    "id": "activity-pilates",
+    "name": "Pilates",
+    "art": "activity-pilates"
+  }
+]

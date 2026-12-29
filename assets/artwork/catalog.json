@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "collections": [
     {
       "owners": [
@@ -9,15 +9,62 @@
       "items": [
         {
           "title": "Severance",
-          "art": "severance",
-          "wordmark": true,
-          "link": "https://tv.apple.com/show/umc.cmc.1srk2goyh2q2zdxcx605w8vtx"
+          "art": "severance-crew",
+          "wordmark": false,
+          "link": "https://tv.apple.com/show/umc.cmc.1srk2goyh2q2zdxcx605w8vtx",
+          "variants": [
+            {
+              "art": "severance-crew",
+              "width": 3840,
+              "height": 2160
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.42,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          },
+          "logo": "asset:severance-logo.png"
         },
         {
           "title": "Silo",
           "art": "silo",
           "wordmark": true,
-          "link": "https://tv.apple.com/show/umc.cmc.3yksgc857px0k0rqe5zd4jice"
+          "link": "https://tv.apple.com/show/umc.cmc.3yksgc857px0k0rqe5zd4jice",
+          "variants": [
+            {
+              "art": "silo",
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         }
       ]
     },
@@ -31,7 +78,30 @@
         {
           "title": "Wednesday",
           "art": "wednesday",
-          "link": "https://www.netflix.com/title/81231974"
+          "link": "https://www.netflix.com/title/81231974",
+          "variants": [
+            {
+              "art": "wednesday",
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         }
       ]
     },
@@ -43,7 +113,43 @@
       "items": [
         {
           "title": "Andor",
-          "art": "andor"
+          "art": "andor-official",
+          "variants": [
+            {
+              "art": "andor-official",
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "title": "Andor",
+          "art": "andor-yavin",
+          "variants": [
+            {
+              "art": "andor-yavin",
+              "width": 1920,
+              "height": 768
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.5
         }
       ]
     },
@@ -56,7 +162,30 @@
       "items": [
         {
           "title": "The Rings of Power",
-          "art": "rings"
+          "art": "rings",
+          "variants": [
+            {
+              "art": "rings",
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         }
       ]
     },
@@ -71,13 +200,59 @@
           "title": "HIT ME HARD AND SOFT",
           "artist": "Billie Eilish",
           "art": "billie",
-          "link": "https://music.apple.com/album/1739659134"
+          "link": "https://music.apple.com/album/1739659134",
+          "variants": [
+            {
+              "art": "billie",
+              "width": 1200,
+              "height": 1200
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         },
         {
           "title": "Dawn FM",
           "artist": "The Weeknd",
           "art": "weeknd",
-          "link": "https://music.apple.com/album/1603164027"
+          "link": "https://music.apple.com/album/1603164027",
+          "variants": [
+            {
+              "art": "weeknd",
+              "width": 1200,
+              "height": 1200
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         }
       ]
     },
@@ -89,11 +264,57 @@
       "items": [
         {
           "title": "Places worth remembering",
-          "art": "landscape-0"
+          "art": "landscape-0",
+          "variants": [
+            {
+              "art": "landscape-0",
+              "width": 1920,
+              "height": 1280
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         },
         {
           "title": "A different perspective",
-          "art": "landscape-1"
+          "art": "landscape-1",
+          "variants": [
+            {
+              "art": "landscape-1",
+              "width": 1920,
+              "height": 1281
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         }
       ]
     },
@@ -105,7 +326,30 @@
       "items": [
         {
           "title": "Oceanhorn 2",
-          "art": "arcade"
+          "art": "arcade",
+          "variants": [
+            {
+              "art": "arcade",
+              "width": 2000,
+              "height": 1000
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
         }
       ]
     },
@@ -117,7 +361,71 @@
       "items": [
         {
           "title": "Fitness",
-          "art": "fitness"
+          "art": "fitness",
+          "variants": [
+            {
+              "art": "fitness",
+              "width": 2300,
+              "height": 1533
+            }
+          ],
+          "focalX": 0.5,
+          "focalY": 0.45,
+          "safeAreas": {
+            "status": [
+              0.74,
+              0,
+              1,
+              0.14
+            ],
+            "dock": [
+              0,
+              0.72,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "owners": [],
+      "labels": [
+        "TryBox",
+        "TryBox TV"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "title": "TryBox",
+          "art": "trybox",
+          "variants": [
+            {
+              "art": "trybox",
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owners": [
+        "com.android.everycine.tv",
+        "com.android.everycine.mob"
+      ],
+      "layout": "brand",
+      "items": [
+        {
+          "title": "EveryCine",
+          "art": "everycine-brand",
+          "variants": [
+            {
+              "art": "everycine-brand",
+              "width": 550,
+              "height": 595
+            }
+          ]
         }
       ]
     }

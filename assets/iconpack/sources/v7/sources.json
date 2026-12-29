@@ -1,0 +1,166 @@
+{
+  "hayu": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Hayu_Logo_Coral_svg.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Hayu_Logo_Coral_svg.svg",
+    "file": "hayu.svg"
+  },
+  "crave": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Crave_2018_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Crave_2018_logo.svg",
+    "file": "crave.svg"
+  },
+  "citytv": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Citytv_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Citytv_logo.svg",
+    "file": "citytv.svg"
+  },
+  "rtp-play": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:RTP_Play_2026.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/RTP_Play_2026.svg",
+    "file": "rtp-play.svg"
+  },
+  "meo": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Meo_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Meo_logo.svg",
+    "file": "meo.svg"
+  },
+  "pluto-tv": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Pluto_TV_logo_2024_black.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Pluto_TV_logo_2024_black.svg",
+    "file": "pluto-tv.svg"
+  },
+  "chrome": {
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Chrome_icon_(February_2022).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg",
+    "file": "chrome.svg",
+    "status": "downloaded"
+  },
+  "firefox": {
+    "source": "https://commons.wikimedia.org/wiki/File:Firefox_logo,_2019.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg",
+    "file": "firefox.svg",
+    "status": "downloaded"
+  },
+  "stremio": {
+    "status": "downloaded",
+    "source": "https://github.com/Stremio/stremio-brand",
+    "url": "https://raw.githubusercontent.com/Stremio/stremio-brand/master/logos/SVG/stremio-logo-horizontal-white.svg",
+    "file": "stremio.svg"
+  },
+  "plex": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Plex_logo_2022_full-color-on-black.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Plex_logo_2022_full-color-on-black.svg",
+    "file": "plex.svg"
+  },
+  "peacock": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:NBCUniversal_Peacock_Logo_(2020%E2%80%932026).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/NBCUniversal_Peacock_Logo_%282020%E2%80%932026%29.svg",
+    "file": "peacock.svg"
+  },
+  "discovery-plus": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Discovery_Plus_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Discovery_Plus_logo.svg",
+    "file": "discovery-plus.svg"
+  },
+  "nos-tv": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:NOS_Portugal_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/NOS_Portugal_logo.svg",
+    "file": "nos-tv.svg"
+  },
+  "rakuten-tv": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Rakuten_TV_logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Rakuten_TV_logo.svg",
+    "file": "rakuten-tv.svg"
+  },
+  "viki": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Rakuten_Viki_2022.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Rakuten_Viki_2022.svg",
+    "file": "viki.svg"
+  },
+  "bbc-iplayer": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:BBC_iPlayer_(2021).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/BBC_iPlayer_%282021%29.svg",
+    "file": "bbc-iplayer.svg"
+  },
+  "tsn": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:TSN_Logo.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/TSN_Logo.svg",
+    "file": "tsn.svg"
+  },
+  "sport-tv": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Sport_TV_2023.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Sport_TV_2023.svg",
+    "file": "sport-tv.svg"
+  },
+  "max": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:HBO_Max_May_2025_(Horizontal).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/HBO_Max_May_2025_%28Horizontal%29.svg",
+    "file": "max.svg"
+  },
+  "globoplay": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Globoplay2020_red.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Globoplay2020_red.svg",
+    "file": "globoplay.svg"
+  },
+  "google-photos": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Photos_(2025,_no_background).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Google_Photos_%282025%2C_no_background%29.svg",
+    "file": "google-photos.svg"
+  },
+  "google-play": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Play_2022_icon.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_Play_2022_icon.svg",
+    "file": "google-play.svg"
+  },
+  "google-drive": {
+    "status": "downloaded",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Drive_icon_(2020).svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg",
+    "file": "google-drive.svg"
+  },
+  "fxnow": {
+    "file": "fxnow.svg",
+    "source": "https://iconlogovector.com/logo/fxnow",
+    "url": "https://static.wikia.nocookie.net/logopedia/images/5/55/FXNOW.svg/revision/latest?cb=20210604114428",
+    "status": "downloaded"
+  },
+  "disney-plus": {
+    "source": "https://rebrandlog.com/rebrand/disney-plus-2024",
+    "url": "https://rebrandlog.com/dl/disney-new-logo-2024.svg",
+    "file": "disney-plus.svg",
+    "status": "downloaded",
+    "upstream": "Official Disney+ CDN white 2024 variant, identified by source page"
+  },
+  "deezer": {
+    "source": "https://commons.wikimedia.org/wiki/File:Deezer_logo,_2023.svg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Deezer_logo%2C_2023.svg",
+    "file": "deezer.svg",
+    "status": "downloaded"
+  },
+  "tunein": {
+    "source": "https://tunein.com",
+    "url": "https://tunein.com",
+    "file": "tunein.svg",
+    "status": "downloaded",
+    "description": "Inline official website header vector"
+  }
+}

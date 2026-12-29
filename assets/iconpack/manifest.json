@@ -1,9 +1,9 @@
 {
-  "version": 5,
-  "width": 800,
-  "height": 480,
-  "cornerRadiusRatio": 0.1,
-  "target": "tvOS 18 inspired",
+  "version": 7,
+  "width": 1600,
+  "height": 960,
+  "cornerRadiusRatio": 0.125,
+  "target": "tvOS26 proportions / classic satin materials; original tvappOS compositions around identified marks",
   "icons": [
     {
       "id": "apple-tv",
@@ -11,13 +11,21 @@
       "packages": [
         "com.apple.atve.androidtv.appletv"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
       "logo": "appletv",
-      "collection": "native"
+      "collection": "native",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/apple-tv-background.png",
+      "foreground": "layers/apple-tv-foreground.png",
+      "role": "tvos-native",
+      "title": "Apple TV"
     },
     {
       "id": "photos",
-      "title": "Photos / Galeria",
+      "title": "Galeria / Photos",
       "file": "photos.png",
       "packages": [
         "com.android.gallery3d",
@@ -26,14 +34,19 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "https://trace-logos.ru/en/logos/cloud/applephotos",
+      "revision": "classic-v7",
       "background": "layers/photos-background.png",
-      "foreground": "layers/photos-foreground.png"
+      "foreground": "layers/photos-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "identity": "Apple Photos mark, adapted to TV proportions; not an extracted tvOS icon",
+      "role": "tvos-native"
     },
     {
       "id": "apple-music",
-      "title": "Music",
+      "title": "Música",
       "file": "apple-music.png",
       "packages": [
         "com.apple.android.music",
@@ -41,10 +54,14 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/apple-music-background.png",
-      "foreground": "layers/apple-music-foreground.png"
+      "foreground": "layers/apple-music-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "facetime",
@@ -53,10 +70,14 @@
       "packages": [],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/facetime-background.png",
-      "foreground": "layers/facetime-foreground.png"
+      "foreground": "layers/facetime-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "arcade",
@@ -65,10 +86,14 @@
       "packages": [],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/arcade-background.png",
-      "foreground": "layers/arcade-foreground.png"
+      "foreground": "layers/arcade-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "fitness",
@@ -77,10 +102,14 @@
       "packages": [],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/fitness-background.png",
-      "foreground": "layers/fitness-foreground.png"
+      "foreground": "layers/fitness-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "app-store",
@@ -91,10 +120,14 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/app-store-background.png",
-      "foreground": "layers/app-store-foreground.png"
+      "foreground": "layers/app-store-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "settings",
@@ -106,10 +139,14 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/settings-background.png",
-      "foreground": "layers/settings-foreground.png"
+      "foreground": "layers/settings-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "podcasts",
@@ -121,10 +158,14 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/podcasts-background.png",
-      "foreground": "layers/podcasts-foreground.png"
+      "foreground": "layers/podcasts-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "search",
@@ -133,10 +174,14 @@
       "packages": [],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/search-background.png",
-      "foreground": "layers/search-foreground.png"
+      "foreground": "layers/search-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "computers",
@@ -145,10 +190,14 @@
       "packages": [],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/computers-background.png",
-      "foreground": "layers/computers-foreground.png"
+      "foreground": "layers/computers-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "tvos-native"
     },
     {
       "id": "home",
@@ -159,14 +208,18 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/home-background.png",
-      "foreground": "layers/home-foreground.png"
+      "foreground": "layers/home-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "companion"
     },
     {
       "id": "files",
-      "title": "Files",
+      "title": "Ficheiros",
       "file": "files.png",
       "packages": [
         "com.google.android.documentsui",
@@ -174,10 +227,14 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/files-background.png",
-      "foreground": "layers/files-foreground.png"
+      "foreground": "layers/files-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "companion"
     },
     {
       "id": "downloads",
@@ -188,14 +245,18 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/downloads-background.png",
-      "foreground": "layers/downloads-foreground.png"
+      "foreground": "layers/downloads-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "companion"
     },
     {
       "id": "clock",
-      "title": "Clock",
+      "title": "Relógio",
       "file": "clock.png",
       "packages": [
         "com.google.android.deskclock",
@@ -203,14 +264,18 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/clock-background.png",
-      "foreground": "layers/clock-foreground.png"
+      "foreground": "layers/clock-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "companion"
     },
     {
       "id": "calendar",
-      "title": "Calendar",
+      "title": "Calendário",
       "file": "calendar.png",
       "packages": [
         "com.google.android.calendar",
@@ -218,22 +283,30 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/calendar-background.png",
-      "foreground": "layers/calendar-foreground.png"
+      "foreground": "layers/calendar-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "companion"
     },
     {
       "id": "weather",
-      "title": "Weather",
+      "title": "Meteorologia",
       "file": "weather.png",
       "packages": [],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/weather-background.png",
-      "foreground": "layers/weather-foreground.png"
+      "foreground": "layers/weather-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "companion"
     },
     {
       "id": "screen-saver",
@@ -244,10 +317,14 @@
       ],
       "labels": [],
       "collection": "native",
-      "source": "Original Hume tvOS 18-inspired vector; shape refined against supplied references, not extracted Apple artwork",
-      "revision": "tvos18-v4",
+      "source": "Authored tvappOS classic-material vector, calibrated against Apple HIG/tvOS26 reference",
+      "revision": "classic-v7",
       "background": "layers/screen-saver-background.png",
-      "foreground": "layers/screen-saver-foreground.png"
+      "foreground": "layers/screen-saver-foreground.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "role": "companion"
     },
     {
       "id": "netflix",
@@ -256,8 +333,16 @@
         "com.netflix.ninja",
         "com.netflix.mediaclient"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "netflix"
+      "source": "https://commons.wikimedia.org/wiki/File:Netflix_2015_logo.svg",
+      "logo": "netflix",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/netflix-background.png",
+      "foreground": "layers/netflix-foreground.png",
+      "role": "third-party",
+      "title": "Netflix"
     },
     {
       "id": "youtube",
@@ -268,8 +353,16 @@
         "org.smarttube.stable",
         "org.smarttube.beta"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "youtube"
+      "source": "https://commons.wikimedia.org/wiki/File:YouTube_Logo_2017.svg",
+      "logo": "youtube",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/youtube-background.png",
+      "foreground": "layers/youtube-foreground.png",
+      "role": "third-party",
+      "title": "Youtube"
     },
     {
       "id": "prime-video",
@@ -278,8 +371,16 @@
         "com.amazon.amazonvideo.livingroom",
         "com.amazon.avod.thirdpartyclient"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "primevideo"
+      "source": "https://commons.wikimedia.org/wiki/File:Prime_Video_logo_(2024).svg",
+      "logo": "primevideo",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/prime-video-background.png",
+      "foreground": "layers/prime-video-foreground.png",
+      "role": "third-party",
+      "title": "Prime Video"
     },
     {
       "id": "spotify",
@@ -289,7 +390,15 @@
         "com.spotify.music"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "spotify"
+      "logo": "spotify",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/spotify-background.png",
+      "foreground": "layers/spotify-foreground.png",
+      "role": "third-party",
+      "title": "Spotify"
     },
     {
       "id": "plex",
@@ -297,8 +406,16 @@
       "packages": [
         "com.plexapp.android"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "plex"
+      "source": "https://commons.wikimedia.org/wiki/File:Plex_logo_2022_full-color-on-black.svg",
+      "logo": "plex",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/plex-background.png",
+      "foreground": "layers/plex-foreground.png",
+      "role": "third-party",
+      "title": "Plex"
     },
     {
       "id": "vlc",
@@ -307,7 +424,15 @@
         "org.videolan.vlc"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "vlcmediaplayer"
+      "logo": "vlcmediaplayer",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/vlc-background.png",
+      "foreground": "layers/vlc-foreground.png",
+      "role": "third-party",
+      "title": "VLC"
     },
     {
       "id": "kodi",
@@ -316,7 +441,15 @@
         "org.xbmc.kodi"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "kodi"
+      "logo": "kodi",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/kodi-background.png",
+      "foreground": "layers/kodi-foreground.png",
+      "role": "third-party",
+      "title": "Kodi"
     },
     {
       "id": "jellyfin",
@@ -325,7 +458,15 @@
         "org.jellyfin.androidtv"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "jellyfin"
+      "logo": "jellyfin",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/jellyfin-background.png",
+      "foreground": "layers/jellyfin-foreground.png",
+      "role": "third-party",
+      "title": "Jellyfin"
     },
     {
       "id": "twitch",
@@ -334,7 +475,15 @@
         "tv.twitch.android.app"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "twitch"
+      "logo": "twitch",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/twitch-background.png",
+      "foreground": "layers/twitch-foreground.png",
+      "role": "third-party",
+      "title": "Twitch"
     },
     {
       "id": "paramount",
@@ -343,7 +492,15 @@
         "com.cbs.ott"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "paramountplus"
+      "logo": "paramountplus",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/paramount-background.png",
+      "foreground": "layers/paramount-foreground.png",
+      "role": "third-party",
+      "title": "Paramount+"
     },
     {
       "id": "crunchyroll",
@@ -352,7 +509,15 @@
         "com.crunchyroll.crunchyroid"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "crunchyroll"
+      "logo": "crunchyroll",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/crunchyroll-background.png",
+      "foreground": "layers/crunchyroll-foreground.png",
+      "role": "third-party",
+      "title": "Crunchyroll"
     },
     {
       "id": "tidal",
@@ -361,7 +526,15 @@
         "com.aspiro.tidal"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "tidal"
+      "logo": "tidal",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/tidal-background.png",
+      "foreground": "layers/tidal-foreground.png",
+      "role": "third-party",
+      "title": "TIDAL"
     },
     {
       "id": "amazon-music",
@@ -370,7 +543,15 @@
         "com.amazon.mp3"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "amazonmusic"
+      "logo": "amazonmusic",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/amazon-music-background.png",
+      "foreground": "layers/amazon-music-foreground.png",
+      "role": "third-party",
+      "title": "Amazon Music"
     },
     {
       "id": "dazn",
@@ -379,7 +560,15 @@
         "com.dazn"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "dazn"
+      "logo": "dazn",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/dazn-background.png",
+      "foreground": "layers/dazn-foreground.png",
+      "role": "third-party",
+      "title": "DAZN"
     },
     {
       "id": "hbo",
@@ -389,7 +578,15 @@
         "com.hbo.hbogo"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "hbo"
+      "logo": "hbo",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/hbo-background.png",
+      "foreground": "layers/hbo-foreground.png",
+      "role": "third-party",
+      "title": "HBO"
     },
     {
       "id": "ted",
@@ -398,7 +595,15 @@
         "com.ted.android"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "ted"
+      "logo": "ted",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/ted-background.png",
+      "foreground": "layers/ted-foreground.png",
+      "role": "third-party",
+      "title": "TED"
     },
     {
       "id": "nvidia",
@@ -407,7 +612,15 @@
         "com.nvidia.geforcenow"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "nvidia"
+      "logo": "nvidia",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/nvidia-background.png",
+      "foreground": "layers/nvidia-foreground.png",
+      "role": "third-party",
+      "title": "NVIDIA"
     },
     {
       "id": "steam",
@@ -416,7 +629,15 @@
         "com.valvesoftware.steamlink"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "steam"
+      "logo": "steam",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/steam-background.png",
+      "foreground": "layers/steam-foreground.png",
+      "role": "third-party",
+      "title": "Steam"
     },
     {
       "id": "xbox",
@@ -425,7 +646,15 @@
         "com.microsoft.xboxone.smartglass"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "xbox"
+      "logo": "xbox",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/xbox-background.png",
+      "foreground": "layers/xbox-foreground.png",
+      "role": "third-party",
+      "title": "Xbox"
     },
     {
       "id": "playstation",
@@ -434,7 +663,15 @@
         "com.playstation.remoteplay"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "playstation"
+      "logo": "playstation",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/playstation-background.png",
+      "foreground": "layers/playstation-foreground.png",
+      "role": "third-party",
+      "title": "PlayStation"
     },
     {
       "id": "emby",
@@ -443,14 +680,30 @@
         "tv.emby.embyatv"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "emby"
+      "logo": "emby",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/emby-background.png",
+      "foreground": "layers/emby-foreground.png",
+      "role": "third-party",
+      "title": "Emby"
     },
     {
       "id": "google-play",
       "file": "google-play.png",
       "packages": [],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "googleplay"
+      "source": "https://commons.wikimedia.org/wiki/File:Google_Play_2022_icon.svg",
+      "logo": "googleplay",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/google-play-background.png",
+      "foreground": "layers/google-play-foreground.png",
+      "role": "third-party",
+      "title": "Google Play"
     },
     {
       "id": "google-photos",
@@ -458,8 +711,16 @@
       "packages": [
         "com.google.android.apps.photos"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "googlephotos"
+      "source": "https://commons.wikimedia.org/wiki/File:Google_Photos_(2025,_no_background).svg",
+      "logo": "googlephotos",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/google-photos-background.png",
+      "foreground": "layers/google-photos-foreground.png",
+      "role": "third-party",
+      "title": "Google Photos"
     },
     {
       "id": "google-drive",
@@ -467,8 +728,16 @@
       "packages": [
         "com.google.android.apps.docs"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "googledrive"
+      "source": "https://commons.wikimedia.org/wiki/File:Google_Drive_icon_(2020).svg",
+      "logo": "googledrive",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/google-drive-background.png",
+      "foreground": "layers/google-drive-foreground.png",
+      "role": "third-party",
+      "title": "Google Drive"
     },
     {
       "id": "firefox",
@@ -477,8 +746,16 @@
         "org.mozilla.tv.firefox",
         "org.mozilla.firefox"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "firefoxbrowser"
+      "source": "https://commons.wikimedia.org/wiki/File:Firefox_logo,_2019.svg",
+      "logo": "firefoxbrowser",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/firefox-background.png",
+      "foreground": "layers/firefox-foreground.png",
+      "role": "third-party",
+      "title": "Firefox"
     },
     {
       "id": "chrome",
@@ -486,8 +763,16 @@
       "packages": [
         "com.android.chrome"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "googlechrome"
+      "source": "https://commons.wikimedia.org/wiki/File:Google_Chrome_icon_(February_2022).svg",
+      "logo": "googlechrome",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/chrome-background.png",
+      "foreground": "layers/chrome-foreground.png",
+      "role": "third-party",
+      "title": "Chrome"
     },
     {
       "id": "brave",
@@ -496,7 +781,15 @@
         "com.brave.browser"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "brave"
+      "logo": "brave",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/brave-background.png",
+      "foreground": "layers/brave-foreground.png",
+      "role": "third-party",
+      "title": "Brave"
     },
     {
       "id": "opera",
@@ -505,7 +798,15 @@
         "com.opera.browser"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "opera"
+      "logo": "opera",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/opera-background.png",
+      "foreground": "layers/opera-foreground.png",
+      "role": "third-party",
+      "title": "Opera"
     },
     {
       "id": "vimeo",
@@ -514,7 +815,15 @@
         "com.vimeo.android.videoapp"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "vimeo"
+      "logo": "vimeo",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/vimeo-background.png",
+      "foreground": "layers/vimeo-foreground.png",
+      "role": "third-party",
+      "title": "Vimeo"
     },
     {
       "id": "dailymotion",
@@ -523,7 +832,15 @@
         "com.dailymotion.dailymotion"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "dailymotion"
+      "logo": "dailymotion",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/dailymotion-background.png",
+      "foreground": "layers/dailymotion-foreground.png",
+      "role": "third-party",
+      "title": "Dailymotion"
     },
     {
       "id": "soundcloud",
@@ -532,7 +849,15 @@
         "com.soundcloud.android"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "soundcloud"
+      "logo": "soundcloud",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/soundcloud-background.png",
+      "foreground": "layers/soundcloud-foreground.png",
+      "role": "third-party",
+      "title": "Soundcloud"
     },
     {
       "id": "tunein",
@@ -540,8 +865,16 @@
       "packages": [
         "tunein.player"
       ],
-      "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "tunein"
+      "source": "https://tunein.com",
+      "logo": "tunein",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/tunein-background.png",
+      "foreground": "layers/tunein-foreground.png",
+      "role": "third-party",
+      "title": "TuneIn"
     },
     {
       "id": "bandcamp",
@@ -550,7 +883,15 @@
         "com.bandcamp.android"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "bandcamp"
+      "logo": "bandcamp",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/bandcamp-background.png",
+      "foreground": "layers/bandcamp-foreground.png",
+      "role": "third-party",
+      "title": "Bandcamp"
     },
     {
       "id": "nordvpn",
@@ -560,7 +901,15 @@
         "com.nordvpn.android"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "nordvpn"
+      "logo": "nordvpn",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/nordvpn-background.png",
+      "foreground": "layers/nordvpn-foreground.png",
+      "role": "third-party",
+      "title": "NordVPN"
     },
     {
       "id": "protonvpn",
@@ -569,7 +918,15 @@
         "ch.protonvpn.android"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "protonvpn"
+      "logo": "protonvpn",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/protonvpn-background.png",
+      "foreground": "layers/protonvpn-foreground.png",
+      "role": "third-party",
+      "title": "Proton VPN"
     },
     {
       "id": "wireguard",
@@ -578,7 +935,15 @@
         "com.wireguard.android"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "wireguard"
+      "logo": "wireguard",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/wireguard-background.png",
+      "foreground": "layers/wireguard-foreground.png",
+      "role": "third-party",
+      "title": "WireGuard"
     },
     {
       "id": "tailscale",
@@ -587,7 +952,15 @@
         "com.tailscale.ipn"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "tailscale"
+      "logo": "tailscale",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/tailscale-background.png",
+      "foreground": "layers/tailscale-foreground.png",
+      "role": "third-party",
+      "title": "Tailscale"
     },
     {
       "id": "openvpn",
@@ -596,7 +969,15 @@
         "net.openvpn.openvpn"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "openvpn"
+      "logo": "openvpn",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/openvpn-background.png",
+      "foreground": "layers/openvpn-foreground.png",
+      "role": "third-party",
+      "title": "OpenVPN"
     },
     {
       "id": "synology",
@@ -605,7 +986,15 @@
         "com.synology.dsvideo"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "synology"
+      "logo": "synology",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/synology-background.png",
+      "foreground": "layers/synology-foreground.png",
+      "role": "third-party",
+      "title": "Synology"
     },
     {
       "id": "home-assistant",
@@ -614,7 +1003,15 @@
         "io.homeassistant.companion.android"
       ],
       "source": "https://github.com/simple-icons/simple-icons/tree/11.15.0",
-      "logo": "homeassistant"
+      "logo": "homeassistant",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/home-assistant-background.png",
+      "foreground": "layers/home-assistant-foreground.png",
+      "role": "third-party",
+      "title": "Home Assistant"
     },
     {
       "id": "trybox",
@@ -625,7 +1022,16 @@
         "TryBox TV"
       ],
       "source": "https://trybox.app",
-      "logo": "trybox"
+      "logo": "trybox",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/trybox-background.png",
+      "foreground": "layers/trybox-foreground.png",
+      "role": "third-party",
+      "title": "TryBox",
+      "identity": "Published 1920px raster retained at sufficient native resolution"
     },
     {
       "id": "everycine",
@@ -635,8 +1041,17 @@
         "com.android.everycine.mob"
       ],
       "labels": [],
-      "source": "https://everycine.com/download",
-      "logo": "everycine"
+      "source": "https://everycine.com/wp-content/themes/everycine/assets/images/home/logo.png",
+      "logo": "everycine",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/everycine-background.png",
+      "foreground": "layers/everycine-foreground.png",
+      "role": "third-party",
+      "title": "EveryCine",
+      "identity": "Outline reconstructed from published EC mark; source raster retained for comparison"
     },
     {
       "id": "disney-plus",
@@ -646,8 +1061,15 @@
         "com.disney.disneyplus"
       ],
       "labels": [],
-      "source": "https://commons.wikimedia.org/wiki/File:Disney%2B_logo.svg",
-      "collection": "entertainment"
+      "source": "https://rebrandlog.com/rebrand/disney-plus-2024",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/disney-plus-background.png",
+      "foreground": "layers/disney-plus-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "hulu",
@@ -657,8 +1079,16 @@
         "com.hulu.livingroomplus"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Hulu_logo_(2018).svg",
+      "collection": "entertainment",
+      "logo": "hulu",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/hulu-background.png",
+      "foreground": "layers/hulu-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "stremio",
@@ -669,42 +1099,70 @@
         "com.stremio.two"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://github.com/Stremio/stremio-brand",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/stremio-background.png",
+      "foreground": "layers/stremio-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "max",
-      "title": "max",
+      "title": "HBO Max",
       "file": "max.png",
       "packages": [
         "com.wbd.stream",
         "com.hbo.hbomax"
       ],
       "labels": [],
-      "source": "Simple Icons 11.15.0 vector",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:HBO_Max_May_2025_(Horizontal).svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/max-background.png",
+      "foreground": "layers/max-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "hayu",
-      "title": "hayu",
+      "title": "Hayu",
       "file": "hayu.png",
       "packages": [
         "com.nbcu.hayu"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Hayu_Logo_Coral_svg.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/hayu-background.png",
+      "foreground": "layers/hayu-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "crave",
-      "title": "crave",
+      "title": "Crave",
       "file": "crave.png",
       "packages": [
         "ca.bellmedia.cravetv"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Crave_2018_logo.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/crave-background.png",
+      "foreground": "layers/crave-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "cnn",
@@ -715,7 +1173,14 @@
       ],
       "labels": [],
       "source": "Simple Icons 11.15.0 vector",
-      "collection": "entertainment"
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/cnn-background.png",
+      "foreground": "layers/cnn-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "citytv",
@@ -725,8 +1190,15 @@
       "labels": [
         "Citytv"
       ],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Citytv_logo.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/citytv-background.png",
+      "foreground": "layers/citytv-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "tsn",
@@ -736,8 +1208,15 @@
         "ca.tsn.mobile.android"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:TSN_Logo.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/tsn-background.png",
+      "foreground": "layers/tsn-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "fxnow",
@@ -748,41 +1227,69 @@
         "FXNOW",
         "FXNOW Canada"
       ],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://iconlogovector.com/logo/fxnow",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/fxnow-background.png",
+      "foreground": "layers/fxnow-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "speedtest",
-      "title": "SPEEDTEST",
+      "title": "Speedtest",
       "file": "speedtest.png",
       "packages": [
         "org.zwanoo.android.speedtest"
       ],
       "labels": [],
       "source": "Simple Icons 11.15.0 vector",
-      "collection": "entertainment"
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/speedtest-background.png",
+      "foreground": "layers/speedtest-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "peacock",
-      "title": "peacock",
+      "title": "Peacock",
       "file": "peacock.png",
       "packages": [
         "com.peacocktv.peacockandroid"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:NBCUniversal_Peacock_Logo_(2020%E2%80%932026).svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/peacock-background.png",
+      "foreground": "layers/peacock-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "pluto-tv",
-      "title": "pluto tv",
+      "title": "Pluto TV",
       "file": "pluto-tv.png",
       "packages": [
         "tv.pluto.android"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Pluto_TV_logo_2024_black.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/pluto-tv-background.png",
+      "foreground": "layers/pluto-tv-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "tubi",
@@ -793,7 +1300,14 @@
       ],
       "labels": [],
       "source": "Simple Icons 11.15.0 vector",
-      "collection": "entertainment"
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/tubi-background.png",
+      "foreground": "layers/tubi-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "discovery-plus",
@@ -803,8 +1317,15 @@
         "com.discovery.discoveryplus.mobile"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Discovery_Plus_logo.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/discovery-plus-background.png",
+      "foreground": "layers/discovery-plus-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "rakuten-tv",
@@ -814,41 +1335,69 @@
         "tv.wuaki"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Rakuten_TV_logo.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/rakuten-tv-background.png",
+      "foreground": "layers/rakuten-tv-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "viki",
-      "title": "viki",
+      "title": "Rakuten Viki",
       "file": "viki.png",
       "packages": [
         "com.viki.android"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Rakuten_Viki_2022.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/viki-background.png",
+      "foreground": "layers/viki-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "globoplay",
-      "title": "globoplay",
+      "title": "Globoplay",
       "file": "globoplay.png",
       "packages": [
         "com.globo.globoplay"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Globoplay2020_red.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/globoplay-background.png",
+      "foreground": "layers/globoplay-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "rtp-play",
-      "title": "RTP play",
+      "title": "RTP Play",
       "file": "rtp-play.png",
       "packages": [
         "pt.rtp.play"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:RTP_Play_2026.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/rtp-play-background.png",
+      "foreground": "layers/rtp-play-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "sport-tv",
@@ -859,8 +1408,15 @@
         "SPORT TV",
         "Sport TV"
       ],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Sport_TV_2023.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/sport-tv-background.png",
+      "foreground": "layers/sport-tv-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "nos-tv",
@@ -870,8 +1426,15 @@
       "labels": [
         "NOS TV"
       ],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:NOS_Portugal_logo.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/nos-tv-background.png",
+      "foreground": "layers/nos-tv-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "meo",
@@ -881,19 +1444,34 @@
       "labels": [
         "MEO"
       ],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Meo_logo.svg",
+      "collection": "entertainment",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "revision": "classic-v7",
+      "background": "layers/meo-background.png",
+      "foreground": "layers/meo-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "vodafone-tv",
-      "title": "vodafone tv",
+      "title": "Vodafone TV",
       "file": "vodafone-tv.png",
       "packages": [],
       "labels": [
         "Vodafone TV"
       ],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@8.0.0/icons/vodafone.svg",
+      "collection": "entertainment",
+      "logo": "vodafone",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/vodafone-tv-background.png",
+      "foreground": "layers/vodafone-tv-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "bbc-iplayer",
@@ -903,20 +1481,38 @@
         "bbc.iplayer.android"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:BBC_iPlayer_(2021).svg",
+      "collection": "entertainment",
+      "logo": "bbciplayer",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/bbc-iplayer-background.png",
+      "foreground": "layers/bbc-iplayer-foreground.png",
+      "role": "third-party"
     },
     {
       "id": "deezer",
-      "title": "DEEZER",
+      "title": "Deezer",
       "file": "deezer.png",
       "packages": [
         "deezer.android.tv",
         "deezer.android.app"
       ],
       "labels": [],
-      "source": "Original Hume typographic variant; not official brand artwork",
-      "collection": "entertainment"
+      "source": "https://commons.wikimedia.org/wiki/File:Deezer_logo,_2023.svg",
+      "collection": "entertainment",
+      "logo": "deezer",
+      "pixelWidth": 1600,
+      "pixelHeight": 960,
+      "revision": "classic-v7",
+      "review": "Authored optical calibration; see v7 contact sheets and review notes; not Apple original artwork",
+      "background": "layers/deezer-background.png",
+      "foreground": "layers/deezer-foreground.png",
+      "role": "third-party"
     }
-  ]
+  ],
+  "style": "Classic Satin",
+  "layerCount": 2
 }

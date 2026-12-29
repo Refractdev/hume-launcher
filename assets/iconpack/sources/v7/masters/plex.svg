@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="960" viewBox="0 0 800 480"><defs>
+<linearGradient id="porcelain" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FCFEFF"/><stop offset="1" stop-color="#DCE4EC"/></linearGradient>
+<linearGradient id="pinkMetal" gradientUnits="userSpaceOnUse" x1="300" y1="100" x2="480" y2="380"><stop stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFF7FA"/><stop offset="1" stop-color="#FFD6E3"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".3" stop-color="#F3F5F8"/><stop offset=".68" stop-color="#D5D9E0"/><stop offset="1" stop-color="#AEB6C2"/></linearGradient>
+<linearGradient id="recess" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#737C88"/><stop offset="1" stop-color="#8F98A4"/></linearGradient>
+<linearGradient id="jelly" x2=".8" y2="1"><stop stop-color="#C793FF"/><stop offset="1" stop-color="#40BCED"/></linearGradient>
+<radialGradient id="ball" cx=".32" cy=".2" r=".85"><stop stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFF3F8"/><stop offset="1" stop-color="#FFB9D1"/></radialGradient>
+<filter id="symbolShadow" x="-.3" y="-.3" width="1.6" height="1.7" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#080E18" flood-opacity=".18"/></filter>
+<filter id="brandShadow" x="-.2" y="-.3" width="1.4" height="1.6" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity=".11"/></filter>
+</defs><defs><linearGradient id="plate" x1=".18" y1="0" x2=".7" y2="1"><stop stop-color="#27272B"/><stop offset="1" stop-color="#0A0A0E"/></linearGradient><radialGradient id="ambient" cx=".25" cy="0" r="1"><stop stop-color="#FFFFFF" stop-opacity=".075"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><rect width="800" height="480" fill="url(#plate)"/><rect width="800" height="480" fill="url(#ambient)"/><g filter="url(#brandShadow)"><g fill="#000000" color="#FFFFFF" transform="translate(142.50000 120.38591) scale(0.53092784)"><style xmlns="http://www.w3.org/2000/svg" type="text/css">
+	.st0{fill:#FFFBF8;}
+	.st1{fill:#EBAF00;}
+</style>
+<path xmlns="http://www.w3.org/2000/svg" class="st0" d="M159.4,83C121,83,96,94.2,74.6,120.3V91.5H0v355c0,0,1.5,0.7,5.1,1.5c5.5,1.2,32.8,7.5,53.2-10  C75.9,422.9,80,405.5,80,385.4V334c21.3,22.9,45.8,32.5,80,32.5c73.6,0,130.1-59.7,130.1-139.1C290,142.7,235.6,83,159.4,83  L159.4,83z M144.8,299.7c-41,0-73.9-34-73.9-75.6c0-41.6,38.4-73.3,73.9-73.3c41.6,0,73.9,32.2,73.9,73.9  C218.7,266.3,186.5,299.7,144.8,299.7z" />
+<path xmlns="http://www.w3.org/2000/svg" class="st0" d="M396.1,219.7c0,30.7,3.4,68,33.7,108.8c0.6,0.8,2.2,2.8,2.2,2.8c-12.3,21-27.7,35.2-47.9,35.2  c-16,0-31.5-8.4-44.5-23.1c-13.9-15.7-20.5-36.3-20.5-57.6V0.5h77L396.1,219.7L396.1,219.7z" />
+<path xmlns="http://www.w3.org/2000/svg" class="st1" d="M775.1,358h-92.6l89.9-133.2L682.6,91.5h92.6L865,224.8L775.1,358z" />
+<path xmlns="http://www.w3.org/2000/svg" class="st0" d="M889.7,209.7L970,91.5h-92.9l-33.9,49.3L889.7,209.7z" />
+<path xmlns="http://www.w3.org/2000/svg" class="st0" d="M843.2,309.4c0,0.1,15.8,21.9,15.8,21.9c15.2,23.8,34.7,35.1,57.9,35.2c24.1-0.4,41.2-21.8,47.5-29.3  c0,0-11.9-10.5-26.6-28c-20.1-23.8-47.1-67.1-48.1-69L843.2,309.4L843.2,309.4z" />
+<path xmlns="http://www.w3.org/2000/svg" class="st0" d="M613.4,281.4c-15.5,14.3-26,22.5-48,22.5c-39,0-60.8-27.2-64-57.6h205.3c1.3-4.2,2.1-9.3,2.1-17.9  C708.7,145.3,648,83,568,83s-138.6,63.4-138.6,142.9s62.4,140.7,140.2,140.7c54.3,0,101.3-31.1,127.1-85.2L613.4,281.4L613.4,281.4z   M568.5,145.9c34,0,59.4,22.4,65.3,51.7h-130C510.8,166.6,534.5,145.9,568.5,145.9L568.5,145.9z" />
+</g></g></svg>
