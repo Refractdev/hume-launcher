@@ -6,3 +6,6 @@ keystore-password.txt
 
 # Imagens de referência, não distribuir
 referencias/
+
+# Private local signing credentials
+.tvappos-signing/

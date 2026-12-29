@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.petrobot.hume">
+    package="com.tvappos.launcher">
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -52,7 +52,7 @@
     </queries>
 
     <application
-        android:label="Hume Launcher"
+        android:label="tvappOS"
         android:icon="@drawable/ic_launcher"
         android:banner="@drawable/banner"
         android:theme="@style/HomeTheme"
@@ -78,8 +78,9 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ScreenSaverPickerActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity android:name=".ScreenSaverActivity" android:exported="false" android:screenOrientation="landscape" />
-        <service android:name=".ScreenSaverService" android:exported="true" android:label="Hume Landscapes" android:permission="android.permission.BIND_DREAM_SERVICE">
+        <service android:name=".ScreenSaverService" android:exported="true" android:label="tvappOS Landscapes" android:permission="android.permission.BIND_DREAM_SERVICE">
             <intent-filter><action android:name="android.service.dreams.DreamService" /></intent-filter>
         </service>
 
@@ -92,7 +93,7 @@
         <receiver
             android:name=".SleepReceiver$Admin"
             android:exported="true"
-            android:label="Hume Launcher sleep"
+            android:label="tvappOS Launcher sleep"
             android:permission="android.permission.BIND_DEVICE_ADMIN">
             <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />
             <intent-filter>
@@ -103,7 +104,7 @@
         <service
             android:name=".PowerService"
             android:exported="true"
-            android:label="Hume Launcher"
+            android:label="tvappOS"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -115,7 +116,7 @@
         <service
             android:name=".MediaWatchService"
             android:exported="true"
-            android:label="Hume Launcher – Do Not Disturb"
+            android:label="tvappOS Launcher – Do Not Disturb"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
