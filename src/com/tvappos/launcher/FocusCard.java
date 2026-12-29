@@ -9,6 +9,7 @@ import android.widget.FrameLayout;
 /** Retargetable damped focus spring. There is no idle animation or per-frame allocation. */
 final class FocusCard extends FrameLayout {
     View foreground, illumination;float focusScale=1.15f;
+    private final boolean staticShellFocus;
     private float progress, velocity, target, tiltX, tiltY;
     private final MotionValue focusMotion=new MotionValue(0,v->{progress=v;apply();});
     private final MotionValue pitch=new MotionValue(0,v->{tiltX=v;apply();});
@@ -18,7 +19,7 @@ final class FocusCard extends FrameLayout {
     private static int direction;
     private static long lastInput;
     private static boolean fast;
-    FocusCard(Context c){super(c);setCameraDistance(Ui.px(c,4500));}
+    FocusCard(Context c){super(c);staticShellFocus=!(c instanceof NativeUiActivity);setCameraDistance(Ui.px(c,4500));}
     static void navigation(int key){
         long now=SystemClock.uptimeMillis();fast=now-lastInput<120;lastInput=now;direction=key;
     }
@@ -34,7 +35,7 @@ final class FocusCard extends FrameLayout {
     }
     void lean(float x,float y){if(Motion.level()!=Motion.FULL)return;pitch.to(Math.max(-1,Math.min(1,y))*1.5f);yaw.to(-Math.max(-1,Math.min(1,x))*2.2f);}
     private void apply(){
-        float p=Math.max(0,Math.min(1.04f,progress)),scale=Motion.level()==Motion.FULL?1+(focusScale-1)*p:1;
+        float p=Math.max(0,Math.min(1.04f,progress)),scale=Motion.level()==Motion.FULL||staticShellFocus?1+(focusScale-1)*p:1;
         setScaleX(scale);setScaleY(scale);setTranslationZ(Ui.px(getContext(),15)*p);
         setRotationX(tiltX);setRotationY(tiltY);
         if(foreground!=null){foreground.setScaleX(1+.025f*p);foreground.setScaleY(1+.025f*p);foreground.setTranslationX(-tiltY*Ui.unit(getContext())*1.2f);foreground.setTranslationY(tiltX*Ui.unit(getContext()));}
