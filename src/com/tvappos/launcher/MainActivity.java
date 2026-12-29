@@ -106,6 +106,7 @@ public class MainActivity extends Activity {
         if(key==KeyEvent.KEYCODE_APP_SWITCH&&event.getAction()==KeyEvent.ACTION_DOWN){overlays.switcher();return true;}
         if(key==KeyEvent.KEYCODE_SEARCH&&event.getAction()==KeyEvent.ACTION_DOWN){showSearch("");return true;}
         if(search!=null&&search.dispatch(event))return true;
+        if(overlays.handleKey(event))return true;
         if(search==null&&!overlays.opened()&&home.keys(event))return true;
         return super.dispatchKeyEvent(event)||Clicks.moveFocus(getWindow(),event);
     }
