@@ -124,7 +124,7 @@ final class ShellOverlays {
         tile(body,132,52,122,44,"moon","Do Not\nDisturb "+(dnd?"On":"Off"),dnd,this::dnd);
         tile(body,0,105,122,48,"audio","Audio\n"+volume(),()->controls("Audio"));
         int minutes=SleepReceiver.timerLeft(a);tile(body,132,105,122,48,"timer",minutes>0?minutes+" min":"Sleep Timer",minutes>0,this::timer);
-        tile(body,0,164,53,53,"search","",()->{close();a.showSearch("");});tile(body,65,164,53,53,"gear","",()->{close();a.startSafe(new Intent(a,SettingsActivity.class));});tile(body,130,164,53,53,"present","",()->{close();a.startSafe(new Intent(a,ScreenSaverActivity.class));});tile(body,195,164,53,53,"controls","",this::switcher);
+        tile(body,0,164,53,53,"search","",()->{close();a.showSearch("");});tile(body,65,164,53,53,"gear","",()->{close();a.startSafe(new Intent(a,SettingsActivity.class));});tile(body,130,164,53,53,"display","",()->{close();a.startSafe(new Intent(a,ScreenSaverActivity.class));});tile(body,195,164,53,53,"controls","",this::switcher);
         first.setNextFocusUpId(toolbar.getChildAt(1).getId());View remembered=body.findViewWithTag(lastControl);if(remembered!=null)remembered.requestFocus();else first.requestFocus();
     }
     String volume(){AudioManager manager=a.getSystemService(AudioManager.class);return manager==null?"Unavailable":Math.round(manager.getStreamVolume(AudioManager.STREAM_MUSIC)*100f/Math.max(1,manager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)))+"%";}

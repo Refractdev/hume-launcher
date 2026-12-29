@@ -510,7 +510,7 @@ final class SearchPanel {
         l.add(new Object[]{"Wi-Fi", "wifi network internet", "wifi", settings(Settings.ACTION_WIFI_SETTINGS)});
         l.add(new Object[]{"Bluetooth", "bluetooth remote controller headphones speaker pair", "gamepad", settings(Settings.ACTION_BLUETOOTH_SETTINGS)});
         l.add(new Object[]{"Sound", "sound audio volume speaker", "audio", settings("android.settings.SOUND_SETTINGS")});
-        l.add(new Object[]{"Display", "display resolution screen picture", "present", settings(Settings.ACTION_DISPLAY_SETTINGS)});
+        l.add(new Object[]{"Display", "display resolution screen picture", "display", settings(Settings.ACTION_DISPLAY_SETTINGS)});
         l.add(new Object[]{"Screen Saver", "screensaver dream ambient", "moon", settings("android.settings.DREAM_SETTINGS")});
         l.add(new Object[]{"Date & Time", "date time clock", "timer", settings(Settings.ACTION_DATE_SETTINGS)});
         l.add(new Object[]{"Accessibility", "accessibility captions", "accessibility", settings(Settings.ACTION_ACCESSIBILITY_SETTINGS)});
@@ -880,7 +880,7 @@ final class SearchPanel {
         llp.rightMargin = a.dp(10);
         b.addView(logo, llp);
         if (!o.icon.isEmpty()) load(logo, o.icon, a.dp(26), null);
-        else logo.setImageBitmap(Glyphs.get("present", a.dp(26), Color.WHITE));
+        else logo.setImageBitmap(Glyphs.get("display", a.dp(26), Color.WHITE));
         TextView name = a.text(15, Ui.font(a, "semibold"), 1f);
         name.setShadowLayer(0, 0, 0, 0);
         name.setSingleLine(true);

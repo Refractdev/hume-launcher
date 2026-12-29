@@ -328,7 +328,7 @@ final class Glyphs {
                 c.drawArc(r, 0, 180, false, p);
                 c.drawLine(m, s * 0.72f, m, s * 0.88f, p);
                 break;
-            case "present":  // Presentation: screen with a play triangle
+            case "display":  // Display / video screen
                 r.set(s * 0.1f, s * 0.2f, s * 0.9f, s * 0.74f);
                 c.drawRoundRect(r, s * 0.08f, s * 0.08f, p);
                 c.drawLine(s * 0.36f, s * 0.86f, s * 0.64f, s * 0.86f, p);
