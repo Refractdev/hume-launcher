@@ -56,15 +56,24 @@ final class ShellStyle {
 
     static final class PreferenceRow extends LinearLayout {
         final TextView value;
+        final TvStyle.Focus focusMotion;
 
-        PreferenceRow(Context context, String title, String detail) {
+        PreferenceRow(Context context, String title, String detail, boolean navigable) {
             super(context);
             setTag(title);
             setFocusable(true);
             setClickable(true);
             setGravity(Gravity.CENTER_VERTICAL);
-            setPadding(Ui.px(context,16),0,Ui.px(context,14),0);
-            setBackground(control(context,20));
+            setClipChildren(false);
+            focusMotion=new TvStyle.Focus(this,ShellMotion.BUTTON_FOCUS_SCALE);
+            super.setOnFocusChangeListener((view,on)->focusMotion.set(on));
+            setPadding(Ui.px(context,20),0,Ui.px(context,18),0);
+            StateListDrawable rowState=new StateListDrawable();
+            rowState.addState(new int[]{android.R.attr.state_pressed},TvStyle.rounded(context,0xFFD8D9DC,17));
+            rowState.addState(new int[]{android.R.attr.state_focused},TvStyle.rounded(context,0xFFF1F1F3,17));
+            rowState.addState(new int[]{android.R.attr.state_activated},TvStyle.rounded(context,0x403A3C42,17));
+            rowState.addState(new int[]{},TvStyle.rounded(context,0xA03A3B40,17));
+            setBackground(rowState);
 
             TextView label=TvStyle.text(context,title,17,"medium");
             label.setMaxLines(2);
@@ -79,6 +88,20 @@ final class ShellStyle {
             value.setMaxWidth(Ui.px(context,145));
             value.setEllipsize(TextUtils.TruncateAt.END);
             addView(value,new LayoutParams(-2,-2));
+
+            if (navigable) {
+                TextView chevron=TvStyle.text(context,"›",15,"regular");
+                chevron.setPadding(Ui.px(context,10),0,Ui.px(context,2),0);
+                chevron.setDuplicateParentStateEnabled(true);
+                chevron.setTextColor(new ColorStateList(new int[][]{
+                        {android.R.attr.state_focused},{}
+                },new int[]{INK,0xFF9A9BA1}));
+                addView(chevron,new LayoutParams(-2,-2));
+            }
+        }
+
+        void setFocusObserver(android.view.View.OnFocusChangeListener observer){
+            super.setOnFocusChangeListener((view,on)->{focusMotion.set(on);if(observer!=null)observer.onFocusChange(view,on);});
         }
     }
 }

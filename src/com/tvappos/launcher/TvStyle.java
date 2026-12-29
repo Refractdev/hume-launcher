@@ -44,7 +44,12 @@ final class TvStyle {
     /** Consistent 5:3 rounded app tile for folder previews and compact app lists. */
     static FrameLayout iconTile(Context c,android.graphics.drawable.Drawable art,float widthUnits,float heightUnits){
         FrameLayout tile=frame(c);tile.setBackground(rounded(c,0xFF25272B,Math.min(widthUnits,heightUnits)*.14f));tile.setClipToOutline(true);
-        ImageView image=new ImageView(c);image.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);image.setImageDrawable(art);tile.addView(image,new android.widget.FrameLayout.LayoutParams(-1,-1));return tile;
+        ImageView image=new ImageView(c);image.setScaleType(artworkScale(art));image.setImageDrawable(art);tile.addView(image,new android.widget.FrameLayout.LayoutParams(-1,-1));return tile;
+    }
+    static ImageView.ScaleType artworkScale(android.graphics.drawable.Drawable art){
+        return art!=null&&art.getIntrinsicWidth()>0&&art.getIntrinsicHeight()>0
+                &&art.getIntrinsicWidth()/(float)art.getIntrinsicHeight()>=1.3f
+                ?ImageView.ScaleType.CENTER_CROP:ImageView.ScaleType.FIT_CENTER;
     }
     static void selected(TextView button,boolean selected){button.setActivated(selected);if(!button.hasFocus())button.setBackground(material(button.getContext(),selected?0x66FFFFFF:0x343E4147,26));}
     static final class Row extends android.widget.LinearLayout {

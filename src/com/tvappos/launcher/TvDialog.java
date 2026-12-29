@@ -17,7 +17,7 @@ final class TvDialog {
     }
     static LinearLayout content(Activity a,Dialog d,String title,String note){
         LinearLayout p=new LinearLayout(a);p.setOrientation(1);p.setPadding(Ui.px(a,30),Ui.px(a,28),Ui.px(a,30),Ui.px(a,25));p.setClipChildren(false);
-        p.setBackground(a instanceof NativeUiActivity?TvStyle.material(a,0xDE202225,22):ShellStyle.panel(a,0xF0192B36,14));TextView heading=TvStyle.text(a,title,28,"semibold");heading.setGravity(Gravity.CENTER);heading.setPadding(0,0,0,Ui.px(a,18));p.addView(heading);
+        p.setBackground(a instanceof NativeUiActivity?TvStyle.material(a,0xDE202225,22):TvStyle.material(a,0xD62A2C31,25));TextView heading=TvStyle.text(a,title,28,"semibold");heading.setGravity(Gravity.CENTER);heading.setPadding(0,0,0,Ui.px(a,18));p.addView(heading);
         if(!note.isEmpty()){TextView sub=TvStyle.text(a,note,17,"regular");sub.setGravity(Gravity.CENTER);sub.setTextColor(TvStyle.SECONDARY);sub.setLineSpacing(0,1.15f);sub.setPadding(0,0,0,Ui.px(a,22));p.addView(sub);}
         return p;
     }

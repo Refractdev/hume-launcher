@@ -42,7 +42,7 @@ final class ShellOverlays {
     }
     void dispose(){releaseMedia();if(layer!=null)a.root.removeView(layer);layer=null;returnTo=null;}
     LinearLayout panel(String title,int width){
-        LinearLayout p=new LinearLayout(a);p.setOrientation(1);p.setClipChildren(false);p.setPadding(a.dp(25),a.dp(24),a.dp(25),a.dp(24));p.setBackground(ShellStyle.panel(a,0xF02C2C30,20));
+        LinearLayout p=new LinearLayout(a);p.setOrientation(1);p.setClipChildren(false);p.setPadding(a.dp(25),a.dp(24),a.dp(25),a.dp(24));p.setBackground(TvStyle.material(a,0xC62A2C31,25));
         TextView heading=TvStyle.text(a,title,24,"semibold");heading.setGravity(Gravity.CENTER);heading.setPadding(0,0,0,a.dp(21));p.addView(heading);
         FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(a.dp(width),-2,Gravity.CENTER);layer.addView(p,lp);return p;
     }
@@ -50,7 +50,7 @@ final class ShellOverlays {
     void appMenu(MainActivity.AppEntry entry){
         if(a.layout==null)return;
         View anchor=a.getCurrentFocus();
-        begin(0x96101014,false);
+        begin(0x96101014,true);
         LinearLayout p=panel(entry.label,365);
         if(anchor!=null&&anchor.isAttachedToWindow())p.post(()->anchorMenu(p,anchor));
         action(p,"Edit Home Screen",()->a.home.startMove(entry.key));
@@ -106,25 +106,25 @@ final class ShellOverlays {
     }
     List<MediaController> sessions(){try{MediaSessionManager manager=a.getSystemService(MediaSessionManager.class);if(manager!=null&&MediaWatchService.granted(a))return manager.getActiveSessions(new ComponentName(a,MediaWatchService.class));}catch(SecurityException ignored){}return Collections.emptyList();}
     void controls(String tab){
-        begin(0x40101014,false);controlsTab=tab;a.home.status.setVisibility(View.INVISIBLE);
+        begin(0x40101014,true);controlsTab=tab;a.home.status.setVisibility(View.INVISIBLE);
         LinearLayout toolbar=new LinearLayout(a);toolbar.setGravity(Gravity.CENTER_VERTICAL);toolbar.setClipChildren(false);toolbar.setPadding(a.dp(7),a.dp(5),a.dp(7),a.dp(5));toolbar.setBackground(ShellStyle.panel(a,0x94303236,18));
         TextView clock=TvStyle.text(a,android.text.format.DateFormat.getTimeFormat(a).format(new Date()),12,"medium");clock.setPadding(0,0,a.dp(9),0);toolbar.addView(clock);
         String[][] categories=sessions().isEmpty()?new String[][]{{"General","controls"},{"Profiles","profile"},{"Audio","audio"}}:new String[][]{{"General","controls"},{"Playing","play"},{"Audio","audio"},{"Profiles","profile"}};
         for(String[] category:categories){String name=category[0];FrameLayout icon=new FrameLayout(a);icon.setId(View.generateViewId());icon.setFocusable(true);icon.setClickable(true);icon.setContentDescription(name);boolean chosen=name.equals(tab)||(tab.equals("Timer")&&name.equals("General"));icon.setBackground(TvStyle.rounded(a,chosen?0xFFF4F4F5:0x30232629,16));ImageView glyph=new ImageView(a);if(name.equals("Profiles"))glyph.setImageBitmap(Profiles.avatar(a,Profiles.current(a),a.dp(24)));else glyph.setImageBitmap(Glyphs.get(category[1],a.dp(19),chosen?0xFF17181A:Color.WHITE));FrameLayout.LayoutParams gp=new FrameLayout.LayoutParams(a.dp(24),a.dp(24),Gravity.CENTER);icon.addView(glyph,gp);TvStyle.Focus iconFocus=new TvStyle.Focus(icon,1.08f);icon.setOnFocusChangeListener((v,on)->{iconFocus.set(on);boolean active=name.equals(tab)||(tab.equals("Timer")&&name.equals("General"));icon.setBackground(on&&!active?TvStyle.material(a,0x554B4D50,16):TvStyle.rounded(a,active?0xFFF4F4F5:0x30232629,16));});icon.setOnClickListener(v->controls(name));LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(a.dp(33),a.dp(33));ip.leftMargin=a.dp(5);toolbar.addView(icon,ip);}
         FrameLayout.LayoutParams tp=new FrameLayout.LayoutParams(-2,a.dp(32),Gravity.TOP|Gravity.RIGHT);tp.rightMargin=a.dp(32);tp.topMargin=a.dp(22);layer.addView(toolbar,tp);
-        FrameLayout body=new FrameLayout(a);body.setClipChildren(false);FrameLayout.LayoutParams bp=new FrameLayout.LayoutParams(a.dp(254),a.dp(tab.equals("Playing")?350:tab.equals("Timer")?325:tab.equals("Audio")?340:255),Gravity.TOP|Gravity.RIGHT);bp.rightMargin=a.dp(34);bp.topMargin=a.dp(68);layer.addView(body,bp);
+        FrameLayout body=new FrameLayout(a);body.setClipChildren(false);FrameLayout.LayoutParams bp=new FrameLayout.LayoutParams(a.dp(218),a.dp(tab.equals("Playing")?350:tab.equals("Timer")?325:tab.equals("Audio")?340:255),Gravity.TOP|Gravity.RIGHT);bp.rightMargin=a.dp(34);bp.topMargin=a.dp(68);layer.addView(body,bp);
         if(tab.equals("Profiles")){LinearLayout list=new LinearLayout(a);list.setOrientation(1);for(Profiles.Profile profile:Profiles.list(a)){TextView t=ShellStyle.button(a,profile.name+(profile.id.equals(Profiles.current(a).id)?"  ✓":""),()->a.switchProfile(profile.id));t.setCompoundDrawablePadding(a.dp(9));android.graphics.drawable.BitmapDrawable avatar=new android.graphics.drawable.BitmapDrawable(a.getResources(),Profiles.avatar(a,profile,a.dp(26)));avatar.setBounds(0,0,a.dp(26),a.dp(26));t.setCompoundDrawables(avatar,null,null,null);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,a.dp(44));lp.bottomMargin=a.dp(7);list.addView(t,lp);}body.addView(list);list.getChildAt(0).requestFocus();return;}
         if(tab.equals("Playing")){playing(body);return;}
         if(tab.equals("Audio")){audioBody(body);return;}if(tab.equals("Timer")){timerBody(body);return;}
-        View first=tile(body,0,0,122,96,"power","Sleep",()->{close();if(!SleepReceiver.sleepNow(a))Perms.requestAdmin(a);});
+        View first=tile(body,0,0,104,104,"power","Power Off",()->{close();if(!SleepReceiver.sleepNow(a))Perms.requestAdmin(a);});
         String network="Offline";boolean wired=false;try{android.net.ConnectivityManager cm=a.getSystemService(android.net.ConnectivityManager.class);android.net.NetworkCapabilities caps=cm.getNetworkCapabilities(cm.getActiveNetwork());if(caps!=null){wired=caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET);network="Online";}}catch(Exception ignored){}
         final boolean ethernet=wired;
-        tile(body,132,0,122,44,ethernet?"ethernet":"wifi",(ethernet?"Ethernet":"Wi-Fi")+"\n"+network,()->a.startSafe(new Intent(ethernet?Settings.ACTION_WIRELESS_SETTINGS:Settings.ACTION_WIFI_SETTINGS)));
+        tile(body,113,0,105,48,ethernet?"ethernet":"wifi",(ethernet?"Ethernet":"Wi-Fi")+"\n"+network,()->a.startSafe(new Intent(ethernet?Settings.ACTION_WIRELESS_SETTINGS:Settings.ACTION_WIFI_SETTINGS)));
         NotificationManager nm=a.getSystemService(NotificationManager.class);boolean dnd=nm!=null&&nm.getCurrentInterruptionFilter()!=NotificationManager.INTERRUPTION_FILTER_ALL;
-        tile(body,132,52,122,44,"moon","Do Not\nDisturb "+(dnd?"On":"Off"),dnd,this::dnd);
-        tile(body,0,105,122,48,"audio","Audio\n"+volume(),()->controls("Audio"));
-        int minutes=SleepReceiver.timerLeft(a);tile(body,132,105,122,48,"timer",minutes>0?minutes+" min":"Sleep Timer",minutes>0,this::timer);
-        tile(body,0,164,53,53,"search","",()->{close();a.showSearch("");});tile(body,65,164,53,53,"gear","",()->{close();a.startSafe(new Intent(a,SettingsActivity.class));});tile(body,130,164,53,53,"display","",()->{close();a.startSafe(new Intent(a,ScreenSaverActivity.class));});tile(body,195,164,53,53,"controls","",this::switcher);
+        tile(body,113,55,105,48,"moon","Do Not\nDisturb "+(dnd?"On":"Off"),dnd,this::dnd);
+        tile(body,0,112,104,48,"audio","Audio\n"+volume(),()->controls("Audio"));
+        int minutes=SleepReceiver.timerLeft(a);tile(body,113,112,105,48,"timer",minutes>0?minutes+" min":"Sleep Timer",minutes>0,this::timer);
+        tile(body,0,164,47,47,"search","",()->{close();a.showSearch("");});tile(body,57,164,47,47,"gear","",()->{close();a.startSafe(new Intent(a,SettingsActivity.class));});tile(body,114,164,47,47,"display","",()->{close();a.startSafe(new Intent(a,ScreenSaverActivity.class));});tile(body,171,164,47,47,"controls","",this::switcher);
         first.setNextFocusUpId(toolbar.getChildAt(1).getId());View remembered=body.findViewWithTag(lastControl);if(remembered!=null)remembered.requestFocus();else first.requestFocus();
     }
     String volume(){AudioManager manager=a.getSystemService(AudioManager.class);return manager==null?"Unavailable":Math.round(manager.getStreamVolume(AudioManager.STREAM_MUSIC)*100f/Math.max(1,manager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)))+"%";}
@@ -132,7 +132,7 @@ final class ShellOverlays {
     View tile(FrameLayout parent,int x,int y,int w,int h,String glyph,String text,boolean active,Runnable action){
         float radius=h>90?22f:Math.min(w,h)/2f;
         FocusCard tile=new FocusCard(a);tile.focusScale=ShellMotion.CONTROL_FOCUS_SCALE;tile.setTag(glyph);tile.setId(View.generateViewId());tile.setFocusable(true);tile.setClickable(true);tile.setContentDescription(text.isEmpty()?glyph:text);tile.addView(new ClassicMaterial(a,active?0xAA44464C:0x99303338,radius),new FrameLayout.LayoutParams(-1,-1));tile.setBackground(TvStyle.rounded(a,Color.TRANSPARENT,radius));tile.setClipToOutline(true);
-        ImageView icon=new ImageView(a);int size=h>90?44:text.isEmpty()?23:23;int glyphColor=active?(glyph.equals("moon")?0xFFD5B8FF:0xFFFFD07C):(glyph.equals("wifi")||glyph.equals("ethernet"))?0xFF5BAEF2:glyph.equals("audio")?0xFF9DBFFF:Color.WHITE;icon.setImageBitmap(Glyphs.get(glyph,a.dp(size),glyphColor));FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(a.dp(size),a.dp(size),h>90?Gravity.TOP|Gravity.CENTER_HORIZONTAL:text.isEmpty()?Gravity.CENTER:Gravity.LEFT|Gravity.CENTER_VERTICAL);ip.topMargin=a.dp(h>90?18:0);ip.leftMargin=text.isEmpty()||h>90?0:a.dp(11);tile.addView(icon,ip);
+        ImageView icon=new ImageView(a);int size=h>90?44:text.isEmpty()?23:23;int glyphColor=(glyph.equals("wifi")||glyph.equals("ethernet"))?0xFF5BAEF2:glyph.equals("audio")?0xFF9DBFFF:Color.WHITE;icon.setImageBitmap(Glyphs.get(glyph,a.dp(size),glyphColor));FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(a.dp(size),a.dp(size),h>90?Gravity.TOP|Gravity.CENTER_HORIZONTAL:text.isEmpty()?Gravity.CENTER:Gravity.LEFT|Gravity.CENTER_VERTICAL);ip.topMargin=a.dp(h>90?18:0);ip.leftMargin=text.isEmpty()||h>90?0:a.dp(11);tile.addView(icon,ip);
         TextView label=TvStyle.text(a,text,h>90?12:9,"medium");label.setMaxLines(h>90?1:2);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setGravity(h>90?Gravity.CENTER:Gravity.CENTER_VERTICAL);FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(h>90?-1:a.dp(w-34),h>90?a.dp(25):-1,h>90?Gravity.BOTTOM:Gravity.RIGHT);lp.bottomMargin=a.dp(h>90?9:0);lp.rightMargin=a.dp(h>90?0:4);tile.addView(label,lp);FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(a.dp(w),a.dp(h));p.leftMargin=a.dp(x);p.topMargin=a.dp(y);parent.addView(tile,p);
         View light=new View(a);light.setBackgroundColor(ShellStyle.ACCENT);light.setAlpha(0);tile.addView(light,new FrameLayout.LayoutParams(-1,-1));tile.illumination=light;
         tile.setOnFocusChangeListener((v,on)->{tile.focused(on);label.setTextColor(on?Color.WHITE:0xFFE7ECF2);if(on)lastControl=glyph;});tile.setOnClickListener(v->action.run());return tile;
@@ -192,10 +192,6 @@ final class ShellOverlays {
         begin(0xE0101014,false);
         recentAppsOpen=true;
         FrameLayout owner=layer;
-        TextView title=TvStyle.text(a,"Recent apps",32,"display");
-        title.setTextColor(ShellStyle.ACCENT);
-        FrameLayout.LayoutParams titleBox=new FrameLayout.LayoutParams(-2,-2);
-        titleBox.leftMargin=a.dp(48);titleBox.topMargin=a.dp(76);layer.addView(title,titleBox);
         HorizontalScrollView scroll=new HorizontalScrollView(a);
         scroll.setHorizontalScrollBarEnabled(false);
         scroll.setClipChildren(false);
@@ -210,9 +206,33 @@ final class ShellOverlays {
             public void onViewAttachedToWindow(View v){}
             public void onViewDetachedFromWindow(View v){position.stop();}
         });
-        for(String key:keys){MainActivity.AppEntry entry=a.all.get(key);if(entry==null)continue;FrameLayout card=TvStyle.frame(a);card.setFocusable(true);card.setClickable(true);card.setContentDescription(entry.label);card.setTag(entry);card.setId(View.generateViewId());FrameLayout window=new FrameLayout(a);window.setBackground(ShellStyle.panel(a,ShellStyle.SURFACE,13));window.setClipToOutline(true);card.addView(window,new FrameLayout.LayoutParams(-1,a.dp(207)));ImageView art=new ImageView(a);art.setImageDrawable(entry.banner!=null?entry.banner:entry.icon);art.setScaleType(ImageView.ScaleType.FIT_CENTER);FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(a.dp(190),a.dp(114),Gravity.CENTER);window.addView(art,ip);
-            a.worker.execute(()->{android.graphics.Bitmap snapshot=key.startsWith("native:")?RecentSnapshots.read(a,key,a.dp(480)):null;android.graphics.drawable.Drawable branded=key.startsWith("native:")?IconPack.artwork(a,key.substring(7),a.dp(190)):IconPack.load(a,entry.pkg,entry.label,a.dp(190));a.handler.post(()->{if(layer!=owner)return;if(snapshot!=null){art.setImageBitmap(snapshot);art.setScaleType(ImageView.ScaleType.FIT_XY);art.setLayoutParams(new FrameLayout.LayoutParams(-1,-1));}else if(branded!=null)art.setImageDrawable(branded);});});
-            TextView name=TvStyle.text(a,entry.label,18,"medium");name.setGravity(Gravity.CENTER);FrameLayout.LayoutParams np=new FrameLayout.LayoutParams(-1,a.dp(36));np.topMargin=a.dp(220);card.addView(name,np);MotionValue scale=new MotionValue(ShellMotion.RECENT_REST_SCALE,v->{card.setScaleX(v);card.setScaleY(v);});scale.snap(ShellMotion.RECENT_REST_SCALE);card.setOnFocusChangeListener((v,on)->{scale.to(on?1:ShellMotion.RECENT_REST_SCALE);window.setBackground(ShellStyle.panel(a,on?0xFF4A4B50:ShellStyle.SURFACE,13));name.setTextColor(on?ShellStyle.ACCENT:Color.WHITE);if(on)scroll.post(()->position.to(card.getLeft()));});card.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener(){public void onViewAttachedToWindow(View v){}public void onViewDetachedFromWindow(View v){scale.stop();}});card.setOnClickListener(v->{close();a.launchAnimated(null,entry);});LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(a.dp(368),a.dp(268));cp.rightMargin=a.dp(22);row.addView(card,cp);
+        for(String key:keys){
+            MainActivity.AppEntry entry=a.all.get(key);if(entry==null)continue;
+            FrameLayout card=TvStyle.frame(a);card.setFocusable(true);card.setClickable(true);
+            card.setContentDescription(entry.label);card.setTag(entry);card.setId(View.generateViewId());
+            FrameLayout window=new FrameLayout(a);window.setBackground(ShellStyle.panel(a,ShellStyle.SURFACE,20));window.setClipToOutline(true);
+            card.addView(window,new FrameLayout.LayoutParams(-1,a.dp(154)));
+            ImageView art=new ImageView(a);art.setImageDrawable(entry.banner!=null?entry.banner:entry.icon);
+            art.setScaleType(TvStyle.artworkScale(entry.banner!=null?entry.banner:entry.icon));
+            window.addView(art,new FrameLayout.LayoutParams(-1,-1));
+            a.worker.execute(()->{
+                android.graphics.Bitmap snapshot=key.startsWith("native:")?RecentSnapshots.read(a,key,a.dp(480)):null;
+                android.graphics.drawable.Drawable branded=key.startsWith("native:")?IconPack.artwork(a,key.substring(7),a.dp(270)):IconPack.load(a,entry.pkg,entry.label,a.dp(270));
+                a.handler.post(()->{if(layer!=owner)return;if(snapshot!=null){art.setImageBitmap(snapshot);art.setScaleType(ImageView.ScaleType.CENTER_CROP);}else if(branded!=null){art.setImageDrawable(branded);art.setScaleType(TvStyle.artworkScale(branded));}});
+            });
+            TextView name=TvStyle.text(a,entry.label,18,"medium");name.setGravity(Gravity.CENTER);
+            FrameLayout.LayoutParams np=new FrameLayout.LayoutParams(-1,a.dp(36));np.topMargin=a.dp(164);card.addView(name,np);
+            MotionValue scale=new MotionValue(ShellMotion.RECENT_REST_SCALE,v->{card.setScaleX(v);card.setScaleY(v);});
+            scale.snap(ShellMotion.RECENT_REST_SCALE);
+            card.setOnFocusChangeListener((v,on)->{
+                scale.to(on?ShellMotion.RECENT_FOCUS_SCALE:ShellMotion.RECENT_REST_SCALE);
+                window.setBackground(TvStyle.material(a,on?0xFF595B61:ShellStyle.SURFACE,20));
+                name.setTextColor(on?ShellStyle.ACCENT:Color.WHITE);
+                if(on)scroll.post(()->position.to(Math.max(0,card.getLeft()-(scroll.getWidth()-card.getWidth())/2)));
+            });
+            card.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener(){public void onViewAttachedToWindow(View v){}public void onViewDetachedFromWindow(View v){scale.stop();}});
+            card.setOnClickListener(v->{close();a.launchAnimated(null,entry);});
+            LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(a.dp(270),a.dp(212));cp.rightMargin=a.dp(16);row.addView(card,cp);
         }
         if(row.getChildCount()==0){TextView empty=ShellStyle.button(a,"No recent apps · Back to Home",this::close);row.addView(empty,new LinearLayout.LayoutParams(a.dp(400),a.dp(70)));}scroll.addView(row);FrameLayout.LayoutParams sp=new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER_VERTICAL);layer.addView(scroll,sp);row.getChildAt(Math.min(selected,row.getChildCount()-1)).requestFocus();
     }

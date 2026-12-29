@@ -38,6 +38,13 @@ public final class Ui {
         return Math.round(units * unit(c));
     }
 
+    /** Resolution of the pre-blurred shell backdrop, bounded for low-memory TV boxes. */
+    static int blurWidth(Context c) {
+        long memory = Runtime.getRuntime().maxMemory();
+        return Math.min(screen(c).x, memory < 256L * 1024 * 1024 ? 640
+                : memory < 512L * 1024 * 1024 ? 960 : 1280);
+    }
+
     private static final java.util.Map<String, android.graphics.Typeface> FONTS = new java.util.HashMap<>();
 
     /**
