@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
     String loadedProfile="",artTarget="";
     BroadcastReceiver packages,wake;
     boolean menuPending,backHeld;
-    final Runnable menuTap=()->showControlCenter();
+    final Runnable menuTap=()->{menuPending=false;showControlCenter();};
     final Runnable menuHold=()->{menuHeld=true;menuPending=false;handler.removeCallbacks(menuTap);showControlCenter();};
     final Runnable clockTick=new Runnable(){public void run(){if(home!=null)home.updateStatus();if(active)handler.postDelayed(this,30000);}};
     final Runnable idleSaver=()->{if(active&&search==null&&!overlays.opened()&&!home.moving)startSafe(new Intent(this,ScreenSaverActivity.class));else resetIdle();};
@@ -102,7 +102,7 @@ public class MainActivity extends Activity {
             }
             if(backHeld){if(event.getAction()==KeyEvent.ACTION_UP)backHeld=false;return true;}
         }
-        if(key==KeyEvent.KEYCODE_MENU){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){menuHeld=false;handler.postDelayed(menuHold,600);}else if(event.getAction()==KeyEvent.ACTION_UP){handler.removeCallbacks(menuHold);if(!menuHeld){if(menuPending){handler.removeCallbacks(menuTap);menuPending=false;overlays.switcher();}else{menuPending=true;handler.postDelayed(()->menuPending=false,350);handler.postDelayed(menuTap,350);}}}return true;}
+        if(key==KeyEvent.KEYCODE_MENU){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){if(menuPending)handler.removeCallbacks(menuTap);menuHeld=false;handler.postDelayed(menuHold,600);}else if(event.getAction()==KeyEvent.ACTION_UP){handler.removeCallbacks(menuHold);if(!menuHeld){if(menuPending){handler.removeCallbacks(menuTap);menuPending=false;overlays.switcher();}else{menuPending=true;handler.postDelayed(menuTap,350);}}}return true;}
         if(key==KeyEvent.KEYCODE_APP_SWITCH&&event.getAction()==KeyEvent.ACTION_DOWN){overlays.switcher();return true;}
         if(key==KeyEvent.KEYCODE_SEARCH&&event.getAction()==KeyEvent.ACTION_DOWN){showSearch("");return true;}
         if(search!=null&&search.dispatch(event))return true;
