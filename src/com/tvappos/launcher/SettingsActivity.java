@@ -48,6 +48,7 @@ public class SettingsActivity extends Activity {
         if(!explanation.isEmpty()){
             TextView note=TvStyle.text(this,explanation,15,"regular");
             note.setTextColor(ShellStyle.SECONDARY);
+            note.setGravity(Gravity.CENTER);
             FrameLayout.LayoutParams noteBox=new FrameLayout.LayoutParams(u(350),-2);
             noteBox.leftMargin=u(60);noteBox.topMargin=u(418);root.addView(note,noteBox);
         }
