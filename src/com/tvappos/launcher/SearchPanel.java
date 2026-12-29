@@ -98,7 +98,7 @@ final class SearchPanel {
         layer = new FrameLayout(a);
         layer.setClickable(true);
         layer.setClipChildren(false);
-        a.addBlurredBackdrop(layer, 0xB51D1F24);
+        a.addBlurredBackdrop(layer, 0xE10E1922);
 
         LinearLayout col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -132,6 +132,8 @@ final class SearchPanel {
         }
         queryView = a.text(26, Ui.font(a, "display"), 1f);
         queryView.setSingleLine(true);
+        queryView.setPadding(a.dp(16),a.dp(9),a.dp(16),a.dp(9));
+        queryView.setBackground(ShellStyle.panel(a,0xE01B2D39,10));
         queryView.setEllipsize(TextUtils.TruncateAt.START);
         head.addView(queryView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         col.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -172,7 +174,7 @@ final class SearchPanel {
     /** The one-row keyboard for the current mode, then space, delete, mode switches and the mic. */
     void buildKeys(String focusLabel) {
         keys.removeAllViews();
-        String chars = mode == 1 ? DIGITS : mode == 2 ? ACCENTS : LATIN;
+        String chars = mode == 1 ? DIGITS : mode == 2 ? ACCENTS : mode == 3 ? LATIN.toUpperCase(java.util.Locale.ROOT) : LATIN;
         List<View> made = new ArrayList<>();
         for (int i = 0; i < chars.length(); i++) {
             String ch = String.valueOf(chars.charAt(i));
@@ -180,6 +182,7 @@ final class SearchPanel {
         }
         made.add(key("space", a.dp(64), () -> type(" ")));
         made.add(key("⌫", a.dp(40), this::backspace));
+        made.add(key("⇧", a.dp(34), () -> {mode=mode==3?0:3;buildKeys("⇧");}));
         made.add(key(mode == 1 ? "abc" : "123", a.dp(48), () -> switchMode(mode == 1 ? 0 : 1)));
         made.add(key(mode == 2 ? "abc" : "áé", a.dp(48), () -> switchMode(mode == 2 ? 0 : 2)));
         made.add(key("clear", a.dp(56), this::clear));
@@ -201,24 +204,20 @@ final class SearchPanel {
         k.setTag(label);
         k.setFocusable(true);
         k.setClickable(true);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(a.dp(17));
-        bg.setColor(0x00FFFFFF);
-        k.setBackground(bg);
+        k.setBackground(ShellStyle.control(a,7));
         TextView face = a.text(label.length() > 2 ? 13 : 17, Ui.font(a, "medium"), 1f);
         face.setText(Texts.get(a,label.equals("space")?"Space":label.equals("clear")?"Clear":label));
         face.setGravity(Gravity.CENTER);
         face.setShadowLayer(0, 0, 0, 0);
+        face.setDuplicateParentStateEnabled(true);
+        face.setTextColor(ShellStyle.controlText());
         k.addView(face, a.match());
-        TvStyle.Focus keyFocus=new TvStyle.Focus(k,1.10f);
-        k.setOnFocusChangeListener((v, has) -> {
-            bg.setColor(has ? Color.WHITE : 0x00FFFFFF);
-            face.setTextColor(has ? 0xFF111114 : Color.WHITE);
-            keyFocus.set(has);
-        });
+        TvStyle.Focus keyFocus=new TvStyle.Focus(k,ShellMotion.BUTTON_FOCUS_SCALE);
+        k.setOnFocusChangeListener((v, has) -> keyFocus.set(has));
         k.setOnClickListener(v -> click.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(w, a.dp(34));
         lp.gravity = Gravity.CENTER_VERTICAL;
+        lp.rightMargin = a.dp(3);
         k.setLayoutParams(lp);
         return k;
     }
@@ -436,7 +435,7 @@ final class SearchPanel {
                 List<Search.Title> hit = cache.get(q.toLowerCase());
                 if (hit != null) fillTitles(hit);
                 else titleStatus(q.equals(failed) ? "Can’t reach the internet" : "Searching…");
-                if (Search.hasStremioApp(a)) {
+                if (Tmdb.token(a).isEmpty() && Search.hasStremioApp(a)) {
                     List<Search.Title> sh = stremioCache.get(q.toLowerCase());
                     if (sh != null) fillStremio(sh);
                 }
@@ -601,12 +600,13 @@ final class SearchPanel {
         if (q.length() < 2 || closed) return;
         int g = gen;
         String key = q.toLowerCase();
+        String tmdbToken=Tmdb.token(a);
         net.execute(() -> {
             List<Search.Title> r = null;
             try {
-                r = Search.titles(a, q, apps);
+                r = tmdbToken.isEmpty()?Search.titles(a, q, apps):Tmdb.search(tmdbToken,q,java.util.Locale.getDefault().toLanguageTag());
             } catch (Exception e) {
-                android.util.Log.w("TvHome", "search: " + e);
+                android.util.Log.w("TvHome", "Title search unavailable");
             }
             List<Search.Title> res = r;
             a.handler.post(() -> {
@@ -615,10 +615,10 @@ final class SearchPanel {
                 else failed = q;
                 if (g != gen) return;
                 if (res != null) fillTitles(res);
-                else titleStatus("Can’t reach the internet");
+                else titleStatus(tmdbToken.isEmpty()?"Can’t reach the internet":"Movie Database is unavailable");
             });
         });
-        if (Search.hasStremioApp(a) && !stremioCache.containsKey(key)) {
+        if (tmdbToken.isEmpty() && Search.hasStremioApp(a) && !stremioCache.containsKey(key)) {
             net.execute(() -> {
                 List<Search.Title> r;
                 try {
@@ -646,7 +646,7 @@ final class SearchPanel {
         setItems(titleRow, cards);
         // Stremio-only titles may have arrived first; drop the ones JustWatch now lists.
         List<Search.Title> sh = stremioCache.get(q().toLowerCase());
-        if (sh != null) fillStremio(sh);
+        if (Tmdb.token(a).isEmpty() && sh != null) fillStremio(sh);
     }
 
     /** Titles only Stremio's catalogue has (JustWatch lists the rest with their services). */
@@ -790,7 +790,8 @@ final class SearchPanel {
     /** Decodes an image at the size it is shown, off the UI thread, newest request wins per view. */
     void load(ImageView iv, String url, int width, View hideWhenLoaded) {
         iv.setTag(url);
-        Bitmap mem = ImageBudget.get("search:"+url);
+        String cacheKey="search:"+width+":"+url;
+        Bitmap mem = ImageBudget.get(cacheKey);
         if (mem != null) {
             iv.setImageBitmap(mem);
             if (hideWhenLoaded != null) hideWhenLoaded.setVisibility(View.GONE);
@@ -799,10 +800,10 @@ final class SearchPanel {
         img.execute(() -> {
             if (closed || !url.equals(iv.getTag())) return;
             Bitmap b = Suggestions.image(a, url, "", Math.max(64, width));
-            if (b == null) return;
+            if (b == null || (url.startsWith("https://image.tmdb.org/") && b.getWidth()<width)) return;
             a.handler.post(() -> {
                 if (closed) return;
-                ImageBudget.put("search:"+url, b);
+                ImageBudget.put(cacheKey, b);
                 if (url.equals(iv.getTag())) {
                     iv.setImageBitmap(b);
                     iv.setAlpha(0f);
@@ -848,7 +849,7 @@ final class SearchPanel {
         if (!t.year.isEmpty()) meta.add(t.year);
         meta.add(t.type.equals("tv") ? "Series" : "Movie");
         if (!t.genres.isEmpty()) meta.add(t.genres);
-        if (t.rating > 0) meta.add(String.format(java.util.Locale.US, "IMDb %.1f", t.rating));
+        if (t.rating > 0) meta.add(String.format(java.util.Locale.US, "%s %.1f", t.ratingSource, t.rating));
         TextView m = a.text(13, Ui.font(a, "medium"), 0.75f);
         m.setText(String.join("  ·  ", meta));
         LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -973,6 +974,10 @@ final class SearchPanel {
             if (down) backspace();
             return true;
         }
+        if (k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE && a.getCurrentFocus()!=null && a.getCurrentFocus().getParent()==keys) {
+            if(down&&ev.getRepeatCount()==0){mode=mode==0?3:mode==3?1:0;buildKeys("⇧");}
+            return true;
+        }
         if (k == KeyEvent.KEYCODE_SEARCH || k == KeyEvent.KEYCODE_VOICE_ASSIST) {
             if (!down && ev.getRepeatCount() == 0) {
                 if (mic != null) mic.requestFocus();
@@ -983,7 +988,7 @@ final class SearchPanel {
         if (down && k != KeyEvent.KEYCODE_DPAD_CENTER && k != KeyEvent.KEYCODE_ENTER) {
             int ch = ev.getUnicodeChar();
             if (ch > 0 && !Character.isISOControl(ch)) {  // a hardware keyboard, or the remote's digits
-                type(String.valueOf((char) ch).toLowerCase());
+                type(new String(Character.toChars(ch)));
                 return true;
             }
         }

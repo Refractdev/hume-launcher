@@ -5,6 +5,10 @@ final class ShellMotion {
     private ShellMotion() { }
     // Approximation from the focused and neighbouring icons in the same tvOS 26 Home image.
     static final float HOME_FOCUS_SCALE = 1.23f;
+    static final float BUTTON_FOCUS_SCALE = 1.035f;
+    static final float CONTROL_FOCUS_SCALE = 1.045f;
+    static final float SHELF_TRAVEL = 80f;
+    static final float RECENT_REST_SCALE = 0.94f;
     static final long HOME_LABEL_MS = 160;
     static final long HOME_BLUR_MS = 300;
     static final long HOME_MOVE_MS = 220;

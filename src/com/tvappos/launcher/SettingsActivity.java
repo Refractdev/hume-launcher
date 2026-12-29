@@ -1,6 +1,7 @@
 package com.tvappos.launcher;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.*;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
@@ -14,7 +15,6 @@ import java.util.*;
 /** Launcher-owned settings hierarchy with TV typography, focus rows and clear OS hand-offs. */
 public class SettingsActivity extends Activity {
     FrameLayout root;
-    final java.util.concurrent.ExecutorService io=java.util.concurrent.Executors.newSingleThreadExecutor();int renderGeneration;
     LinearLayout list;
     String section="root",restore="";
     final ArrayDeque<String> stack=new ArrayDeque<>();
@@ -26,34 +26,30 @@ public class SettingsActivity extends Activity {
     void go(String page){focusedRows.put(section,restore);stack.push(section);section=page;restore=focusedRows.getOrDefault(page,"");render();TvStyle.enter(list,true);}
     String heading(){switch(section){case "root":return "Settings";case "profiles":return "Profiles and\nAccounts";case "general":return "General";case "appearance":return "Appearance";case "video":return "Video and Audio";case "screensaver":return "Screen Saver";case "landscapes":return "Choose\nLandscapes";case "remotes":return "Remotes and\nDevices";case "apps":return "Apps";case "shelf":return "Top Shelf";case "network":return "Network";case "system":return "System";case "launcher":return "tvappOS";case "permissions":return "Permissions";default:return section.startsWith("profile:")?"Profile":"Settings";}}
     void render(){
-        ++renderGeneration;
-        root=TvStyle.frame(this);root.setBackground(TvStyle.backdrop(this));
-        TextView title=TvStyle.text(this,heading().replace("\n"," "),27,"semibold");title.setGravity(Gravity.CENTER);
-        FrameLayout.LayoutParams hp=new FrameLayout.LayoutParams(-1,u(50),Gravity.TOP);hp.topMargin=u(24);root.addView(title,hp);
-        // The tvOS 26 Settings root uses a large square illustration beside the list.
-        // Its size is estimated from a published tvOS 26 beta capture; subpages remain separate.
-        FrameLayout illustration=TvStyle.frame(this);illustration.setBackground(TvStyle.rounded(this,0xFF46484A,section.equals("root")?66:38));
-        FrameLayout.LayoutParams ip=section.equals("root")?new FrameLayout.LayoutParams(u(270),u(270),Gravity.LEFT|Gravity.TOP):new FrameLayout.LayoutParams(u(240),u(180),Gravity.LEFT|Gravity.CENTER_VERTICAL);ip.leftMargin=u(section.equals("root")?128:125);if(section.equals("root"))ip.topMargin=u(119);root.addView(illustration,ip);
-        ImageView icon=new ImageView(this);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        String glyph=section.equals("network")?"wifi":section.equals("video")?"audio":section.equals("screensaver")?"present":section.equals("remotes")?"controls":null;
-        if(section.equals("profiles")||section.startsWith("profile:"))icon.setImageBitmap(Profiles.avatar(this,illustratedProfile(),u(150)));
-        else if(glyph!=null)icon.setImageBitmap(Glyphs.get(glyph,u(120),0xFFD9DADC));
-        else if(section.equals("root")){android.graphics.drawable.Drawable mark=IconPack.layer(this,"apple-tv",true,u(160));if(mark==null)mark=IconPack.artwork(this,"apple-tv",u(160));icon.setImageDrawable(mark);icon.setColorFilter(0xFF161719,android.graphics.PorterDuff.Mode.SRC_IN);}
-        else icon.setImageDrawable(IconPack.artwork(this,"settings",u(160)));
-        FrameLayout.LayoutParams picture=new FrameLayout.LayoutParams(u(160),u(96),Gravity.CENTER);illustration.addView(icon,picture);
-        String explanation=description();if(!explanation.isEmpty()){TextView note=TvStyle.text(this,explanation,14,"regular");note.setTextColor(TvStyle.SECONDARY);note.setGravity(Gravity.CENTER);FrameLayout.LayoutParams np=new FrameLayout.LayoutParams(u(360),-2,Gravity.LEFT|Gravity.BOTTOM);np.leftMargin=u(65);np.bottomMargin=u(48);root.addView(note,np);}
-        ScrollView scroll=new ScrollView(this);scroll.setVerticalScrollBarEnabled(false);scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);scroll.setClipChildren(false);scroll.setClipToPadding(false);scroll.setPadding(u(8),u(8),u(8),u(12));
-        FrameLayout.LayoutParams sp=new FrameLayout.LayoutParams(u(400),u(440),Gravity.RIGHT|Gravity.TOP);sp.rightMargin=u(40);sp.topMargin=u(78);root.addView(scroll,sp);
+        root=TvStyle.frame(this);root.setBackground(ShellStyle.background());
+        TextView title=TvStyle.text(this,heading().replace("\n"," "),36,"display");
+        title.setMaxLines(2);
+        title.setGravity(Gravity.CENTER);
+        FrameLayout.LayoutParams headingBox=new FrameLayout.LayoutParams(-1,-2);
+        headingBox.topMargin=u(30);root.addView(title,headingBox);
+
+        String explanation=description();
+        if(!explanation.isEmpty()){
+            TextView note=TvStyle.text(this,explanation,15,"regular");
+            note.setTextColor(ShellStyle.SECONDARY);
+            FrameLayout.LayoutParams noteBox=new FrameLayout.LayoutParams(u(275),-2);
+            noteBox.leftMargin=u(50);noteBox.topMargin=u(235);root.addView(note,noteBox);
+        }
+
+        ScrollView scroll=new ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        scroll.setClipToPadding(false);
+        scroll.setPadding(u(7),u(7),u(7),u(12));
+        FrameLayout.LayoutParams sp=new FrameLayout.LayoutParams(u(480),u(440),Gravity.RIGHT|Gravity.TOP);
+        sp.rightMargin=u(42);sp.topMargin=u(98);root.addView(scroll,sp);
         list=new LinearLayout(this);list.setOrientation(1);list.setClipChildren(false);scroll.addView(list);contents();TvStyle.showCanvas(this,root);Clicks.quiet(root);
         View found=restore.isEmpty()?null:list.findViewWithTag(restore);if(found!=null)found.requestFocus();else for(int i=0;i<list.getChildCount();i++)if(list.getChildAt(i).isFocusable()){list.getChildAt(i).requestFocus();break;}
-    }
-    String headingFor(String page){String prior=section;section=page;String title=heading();section=prior;return title;}
-    String descriptionFor(String page){String prior=section;section=page;String text=description();section=prior;return text;}
-    View navItem(String label,String target,String active){boolean selected=target.equals(active);TextView item=TvStyle.text(this,label,15,"medium");item.setGravity(Gravity.CENTER_VERTICAL);item.setPadding(u(15),0,u(8),0);item.setSingleLine(true);item.setEllipsize(android.text.TextUtils.TruncateAt.END);item.setFocusable(true);item.setClickable(true);item.setBackground(TvStyle.rounded(this,selected?0x42FFFFFF:Color.TRANSPARENT,13));TvStyle.Focus motion=new TvStyle.Focus(item,1.035f);item.setTextColor(selected?Color.WHITE:0xFFD4D5D8);item.setOnFocusChangeListener((v,on)->{item.setBackground(TvStyle.rounded(this,on?0xFFF6F6F7:selected?0x42FFFFFF:Color.TRANSPARENT,13));item.setTextColor(on?0xFF191A1D:0xFFD4D5D8);motion.set(on);});item.setOnClickListener(v->{focusedRows.put(section,restore);stack.clear();restore=focusedRows.getOrDefault(target,"");section=target;render();});return item;}
-    boolean onBackFromHeader(){onBackPressed();return true;}
-    Profiles.Profile illustratedProfile(){
-        if(section.startsWith("profile:")){String id=section.substring(8);for(Profiles.Profile profile:Profiles.list(this))if(profile.id.equals(id))return profile;}
-        return Profiles.current(this);
     }
     String description(){switch(section){case "root":return "";case "profiles":return "Each profile has its own Home Screen, favourites and photos.";case "apps":return "Choose what appears on Home and how apps open.";case "shelf":return "Artwork follows the app selected in the first row.";case "screensaver":return "Landscapes, local photos and optional downloaded NASA footage.";case "video":return "Display and sound controls use your TV’s actual capabilities.";case "permissions":return "Optional access is requested only for the feature you choose.";default:return "";}}
     void contents(){
@@ -69,7 +65,8 @@ public class SettingsActivity extends Activity {
                 row("Appearance","",()->go("appearance"));row("Navigation Sounds",Clicks.enabled(this)?"On":"Off",()->{Clicks.setEnabled(this,!Clicks.enabled(this));render();});row("Motion",Motion.NAMES[Motion.level()],()->{Motion.cycle(this);render();});break;
             case "launcher":
                 row("Home App",Perms.isDefaultHome(this)?"tvappOS":"Choose",()->Perms.requestDefaultHome(this));row("Home Button",PowerService.HomeButton.enabled(this)?"On":"Off",()->{boolean on=!PowerService.HomeButton.enabled(this);PowerService.HomeButton.setEnabled(this,on);if(on&&!Perms.hasAccessibility(this))Perms.requestAccessibility(this,"Return to tvappOS when you press Home.");render();});
-                row("Startup App",Startup.label(this),this::startup);row("Run Setup Again","",()->startActivity(new Intent(this,SetupActivity.class)));row("Permissions","",()->go("permissions"));break;
+                row("Startup App",Startup.label(this),this::startup);row("Run Setup Again","",()->startActivity(new Intent(this,SetupActivity.class)));row("Permissions","",()->go("permissions"));
+                row("Movie Database",Tmdb.token(this).isEmpty()?"Off":"On",this::movieDatabase);break;
             case "appearance":
                 toggle("Large Icons",prefs.getBoolean("large_icons",false),()->prefs.edit().putBoolean("large_icons",!prefs.getBoolean("large_icons",false)).apply());
                 toggle("Reduce Transparency",prefs.getBoolean("reduce_transparency",false),()->prefs.edit().putBoolean("reduce_transparency",!prefs.getBoolean("reduce_transparency",false)).apply());
@@ -111,10 +108,44 @@ public class SettingsActivity extends Activity {
     void startup(){List<String[]> apps=Startup.apps(this);List<String> names=new ArrayList<>();names.add("Home Screen");for(String[] entry:apps)names.add(entry[1]);TvDialog.choose(this,"Startup App",names.toArray(new String[0]),w->{if(w==0)Startup.set(this,"","Home Screen");else Startup.set(this,"app:"+apps.get(w-1)[0],apps.get(w-1)[1]);render();});}
     void group(String label){TextView t=TvStyle.text(this,label,12,"semibold");t.setTextColor(TvStyle.SECONDARY);t.setPadding(u(16),u(20),0,u(12));list.addView(t);}
     void row(String title,String value,Runnable action){
-        TvStyle.Row row=new TvStyle.Row(this,title,value,action);row.focused=()->restore=title;LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,u(37));lp.bottomMargin=u(4);list.addView(row,lp);
+        ShellStyle.PreferenceRow row=new ShellStyle.PreferenceRow(this,title,value);
+        row.setOnClickListener(view->action.run());
+        row.setOnFocusChangeListener((view,focused)->{if(focused)restore=title;});
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,u(40));
+        lp.bottomMargin=u(5);list.addView(row,lp);
     }
     void info(String title,String value){TextView t=TvStyle.text(this,title+"\n"+value,15,"regular");t.setTextColor(TvStyle.SECONDARY);t.setPadding(u(18),u(12),u(18),u(12));list.addView(t);}
     void toggle(String label,boolean enabled,Runnable toggle){row(label,enabled?"On":"Off",()->{toggle.run();render();});}
+    void movieDatabase(){
+        Dialog dialog=new TvDialog.SurfaceDialog(this);
+        LinearLayout content=TvDialog.content(this,dialog,"Movie Database",Tmdb.ATTRIBUTION);
+        ImageView logo=new ImageView(this);
+        logo.setImageResource(R.drawable.tmdb_attribution);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        logo.setContentDescription("TMDB");
+        content.addView(logo,new LinearLayout.LayoutParams(-1,u(38)));
+        EditText input=new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("TMDB API key or read access token");
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        input.setSaveEnabled(false);
+        input.setTextColor(Color.WHITE);
+        input.setHintTextColor(ShellStyle.SECONDARY);
+        content.addView(input,new LinearLayout.LayoutParams(-1,u(52)));
+        TvDialog.action(this,content,"Save",()->{
+            String value=input.getText().toString().trim();
+            if(!Tmdb.validCredential(value)){input.setError("Enter a TMDB API key or read access token");return;}
+            Tmdb.saveToken(this,value);
+            Search.prefs(this).edit().putBoolean(Search.K_TITLES,true).apply();
+            dialog.dismiss();render();
+        });
+        if(!Tmdb.token(this).isEmpty())TvDialog.action(this,content,"Disconnect",()->{Tmdb.saveToken(this,"");dialog.dismiss();render();});
+        TvDialog.action(this,content,"Cancel",dialog::dismiss);
+        TvDialog.show(this,dialog,content);
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        input.requestFocus();
+    }
     String network(){try{ConnectivityManager cm=getSystemService(ConnectivityManager.class);NetworkCapabilities caps=cm.getNetworkCapabilities(cm.getActiveNetwork());if(caps==null)return "Not Connected";return caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)?"Ethernet":caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)?"Wi-Fi":"Connected";}catch(Exception e){return "Unavailable";}}
     void name(String title,String value,java.util.function.Consumer<String> result){TvDialog.name(this,title,value,result);}
     void system(String action){open(new Intent(action));}
@@ -122,6 +153,5 @@ public class SettingsActivity extends Activity {
     void toast(String text){TvDialog.confirm(this,"Unavailable",text,"Done",()->{});}
     public void onBackPressed(){if(!stack.isEmpty()){section=stack.pop();restore=focusedRows.getOrDefault(section,"");render();}else if(!section.equals("root")){section="root";restore=focusedRows.getOrDefault(section,"");render();}else finish();}
     public boolean dispatchKeyEvent(KeyEvent e){MainActivity.navSound(this,e);return super.dispatchKeyEvent(e)||Clicks.moveFocus(getWindow(),e);}
-    protected void onDestroy(){renderGeneration++;io.shutdownNow();super.onDestroy();}
     protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("section",section);state.putString("focus",restore);state.putStringArray("stack",stack.toArray(new String[0]));Bundle rows=new Bundle();for(Map.Entry<String,String> item:focusedRows.entrySet())rows.putString(item.getKey(),item.getValue());state.putBundle("rows",rows);}
 }

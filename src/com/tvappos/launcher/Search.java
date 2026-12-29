@@ -73,6 +73,7 @@ final class Search {
     static final class Title {
         String title = "", type = "movie", year = "", overview = "", genres = "", poster = "", backdrop = "", imdb = "";
         double rating;
+        String ratingSource="IMDb";
         /** One offer per app, best first (installed apps, then subscription before rent/buy). */
         List<Offer> offers = new ArrayList<>();
     }
