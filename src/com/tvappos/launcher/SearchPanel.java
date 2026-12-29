@@ -578,7 +578,7 @@ final class SearchPanel {
         if (titleRow == null) return;
         titleRow.removeAllViews();
         titleStatus = a.text(14, Ui.font(a, "regular"), 0.6f);
-        titleStatus.setText(s);
+        titleStatus.setText(Texts.get(a,s));
         titleStatus.setShadowLayer(0, 0, 0, 0);
         titleRow.addView(titleStatus, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, a.dp(144)));
         titleStatus.setGravity(Gravity.CENTER_VERTICAL);
@@ -848,7 +848,7 @@ final class SearchPanel {
         }
         if (buttons.isEmpty()) {
             TextView none = a.text(14, Ui.font(a, "regular"), 0.7f);
-            none.setText("Playback availability is not provided by Movie Database.");
+            none.setText(Texts.get(a,"Playback availability is not provided by Movie Database."));
             col.addView(none);
         }
         s.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

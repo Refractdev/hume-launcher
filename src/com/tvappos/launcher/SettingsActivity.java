@@ -140,7 +140,7 @@ public class SettingsActivity extends Activity {
         content.addView(logo,new LinearLayout.LayoutParams(-1,u(38)));
         EditText input=new EditText(this);
         input.setSingleLine(true);
-        input.setHint("TMDB API key or read access token");
+        input.setHint(Texts.get(this,"TMDB API key or read access token"));
         input.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         input.setSaveEnabled(false);
         input.setTextColor(Color.WHITE);
@@ -148,7 +148,7 @@ public class SettingsActivity extends Activity {
         content.addView(input,new LinearLayout.LayoutParams(-1,u(52)));
         TvDialog.action(this,content,"Save",()->{
             String value=input.getText().toString().trim();
-            if(!Tmdb.validCredential(value)){input.setError("Enter a TMDB API key or read access token");return;}
+            if(!Tmdb.validCredential(value)){input.setError(Texts.get(this,"Enter a TMDB API key or read access token"));return;}
             Tmdb.saveToken(this,value);
             Search.prefs(this).edit().putBoolean(Search.K_TITLES,true).apply();
             dialog.dismiss();render();
