@@ -14,6 +14,7 @@ import java.util.*;
 
 /** Launcher-owned settings hierarchy with TV typography, focus rows and clear OS hand-offs. */
 public class SettingsActivity extends Activity {
+    private static final java.util.concurrent.ExecutorService ARTWORK = java.util.concurrent.Executors.newSingleThreadExecutor();
     FrameLayout root;
     LinearLayout list;
     String section="root",restore="";
@@ -32,6 +33,18 @@ public class SettingsActivity extends Activity {
         title.setGravity(Gravity.CENTER);
         FrameLayout.LayoutParams headingBox=new FrameLayout.LayoutParams(-1,-2);
         headingBox.topMargin=u(30);root.addView(title,headingBox);
+
+        if(section.equals("root")){
+            ImageView illustration=new ImageView(this);
+            illustration.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            illustration.setContentDescription(null);
+            FrameLayout.LayoutParams artBox=new FrameLayout.LayoutParams(u(240),u(144));
+            artBox.leftMargin=u(125);artBox.topMargin=u(160);root.addView(illustration,artBox);
+            ARTWORK.execute(()->{
+                android.graphics.drawable.Drawable image=IconPack.artwork(this,"settings",u(240));
+                runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())illustration.setImageDrawable(image);});
+            });
+        }
 
         String explanation=description();
         if(!explanation.isEmpty()){
@@ -108,6 +121,7 @@ public class SettingsActivity extends Activity {
     void startup(){List<String[]> apps=Startup.apps(this);List<String> names=new ArrayList<>();names.add("Home Screen");for(String[] entry:apps)names.add(entry[1]);TvDialog.choose(this,"Startup App",names.toArray(new String[0]),w->{if(w==0)Startup.set(this,"","Home Screen");else Startup.set(this,"app:"+apps.get(w-1)[0],apps.get(w-1)[1]);render();});}
     void group(String label){TextView t=TvStyle.text(this,label,12,"semibold");t.setTextColor(TvStyle.SECONDARY);t.setPadding(u(16),u(20),0,u(12));list.addView(t);}
     void row(String title,String value,Runnable action){
+        if(section.equals("root"))value=value.isEmpty()?"›":value+"  ›";
         ShellStyle.PreferenceRow row=new ShellStyle.PreferenceRow(this,title,value);
         row.setOnClickListener(view->action.run());
         row.setOnFocusChangeListener((view,focused)->{if(focused)restore=title;});

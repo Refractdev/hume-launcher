@@ -42,7 +42,7 @@ final class ShellOverlays {
     }
     void dispose(){releaseMedia();if(layer!=null)a.root.removeView(layer);layer=null;returnTo=null;}
     LinearLayout panel(String title,int width){
-        LinearLayout p=new LinearLayout(a);p.setOrientation(1);p.setClipChildren(false);p.setPadding(a.dp(25),a.dp(24),a.dp(25),a.dp(24));p.setBackground(ShellStyle.panel(a,0xF0192B36,14));
+        LinearLayout p=new LinearLayout(a);p.setOrientation(1);p.setClipChildren(false);p.setPadding(a.dp(25),a.dp(24),a.dp(25),a.dp(24));p.setBackground(ShellStyle.panel(a,0xF02C2C30,20));
         TextView heading=TvStyle.text(a,title,24,"semibold");heading.setGravity(Gravity.CENTER);heading.setPadding(0,0,0,a.dp(21));p.addView(heading);
         FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(a.dp(width),-2,Gravity.CENTER);layer.addView(p,lp);return p;
     }
@@ -50,7 +50,7 @@ final class ShellOverlays {
     void appMenu(MainActivity.AppEntry entry){
         if(a.layout==null)return;
         View anchor=a.getCurrentFocus();
-        begin(0x960F1C23,false);
+        begin(0x96101014,false);
         LinearLayout p=panel(entry.label,365);
         if(anchor!=null&&anchor.isAttachedToWindow())p.post(()->anchorMenu(p,anchor));
         action(p,"Edit Home Screen",()->a.home.startMove(entry.key));

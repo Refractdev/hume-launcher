@@ -64,7 +64,7 @@ final class ShellStyle {
             setClickable(true);
             setGravity(Gravity.CENTER_VERTICAL);
             setPadding(Ui.px(context,16),0,Ui.px(context,14),0);
-            setBackground(control(context,9));
+            setBackground(control(context,20));
 
             TextView label=TvStyle.text(context,title,17,"medium");
             label.setMaxLines(2);
