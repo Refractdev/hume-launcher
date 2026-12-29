@@ -10,7 +10,7 @@ final class ClassicMaterial extends View {
     final MainActivity host;
     final Paint paint=new Paint(Paint.FILTER_BITMAP_FLAG|Paint.DITHER_FLAG);
     final Paint edge=new Paint(Paint.ANTI_ALIAS_FLAG);
-    final RectF full=new RectF();
+    final RectF full=new RectF(),edgeRect=new RectF();
     final int[] here=new int[2],origin=new int[2];
     final int[] imageLocation=new int[2];
     final float[] matrixValues=new float[9];
@@ -37,6 +37,21 @@ final class ClassicMaterial extends View {
             edge.setStyle(Paint.Style.STROKE);edge.setStrokeWidth(Math.max(1,Ui.px(host,.6f)));edge.setColor(0x24FFFFFF);canvas.drawRoundRect(edgeBounds(),corner,corner,edge);
         }else canvas.drawColor(host.prefs.getBoolean("reduce_transparency",false)?0xFF202124:0xD926282B);
     }
-    private RectF edgeBounds(){return new RectF(Ui.px(host,.5f),Ui.px(host,.5f),getWidth()-Ui.px(host,.5f),getHeight()-Ui.px(host,.5f));}
+    private RectF edgeBounds(){float inset=Ui.px(host,.5f);edgeRect.set(inset,inset,getWidth()-inset,getHeight()-inset);return edgeRect;}
+    /** Match a full-screen, pre-blurred layer to the sharp image's cover crop. */
+    static void alignBackdrop(MainActivity host,android.widget.ImageView target){
+        Bitmap blur=host.prefs.getBoolean("reduce_transparency",false)?null:host.shelf.blurred;
+        target.setImageBitmap(blur);
+        android.widget.ImageView reference=host.shelf.front;
+        android.graphics.drawable.Drawable original=reference.getDrawable();
+        if(blur==null||original==null||original.getIntrinsicWidth()<=0||original.getIntrinsicHeight()<=0){
+            target.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);
+            return;
+        }
+        Matrix transform=new Matrix(reference.getImageMatrix());
+        transform.preScale(original.getIntrinsicWidth()/(float)blur.getWidth(),original.getIntrinsicHeight()/(float)blur.getHeight());
+        target.setScaleType(android.widget.ImageView.ScaleType.MATRIX);
+        target.setImageMatrix(transform);
+    }
     static void changed(){for(ClassicMaterial material:instances)material.invalidate();}
 }

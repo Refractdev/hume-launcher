@@ -81,9 +81,10 @@ final class TopShelf {
             a.handler.post(()->{
                 if(!alive||request!=generation)return;
                 if(result==null){if(full)collapse();items=Collections.emptyList();a.heroItems.clear();neutral();return;}
-                blurred=blur;ClassicMaterial.changed();if(a.home!=null)a.home.onBackdropChanged();
+                blurred=blur;
                 ImageView previous=front;front=back;back=previous;
                 front.animate().cancel();back.animate().cancel();front.setImageBitmap(result);((FocalImageView)front).focal(item.focalX,item.focalY);front.bringToFront();
+                ClassicMaterial.changed();if(a.home!=null)a.home.onBackdropChanged();
                 // Keep text/scrims above the crossfade buffers.
                 front.setAlpha(0f);front.animate().alpha(1).setDuration(Motion.d(ShellMotion.SHELF_CROSSFADE_MS)).setInterpolator(Motion.SETTLE).withEndAction(()->{if(request==generation)back.setImageDrawable(null);}).start();
                 shade.bringToFront();wordmark.setImageBitmap(logo);wordmark.bringToFront();boolean appTile=item.layout.equals("app-brand"),musical=item.layout.equals("album")||item.layout.equals("brand");albumCover.setVisibility(musical||appTile?View.VISIBLE:View.GONE);albumCover.setImageBitmap(musical||appTile?sharpCover:null);albumCover.setBackground(TvStyle.rounded(a,0xFF202124,appTile?18:12));albumCover.setClipToOutline(true);albumCover.setScaleType(appTile?ImageView.ScaleType.FIT_XY:ImageView.ScaleType.FIT_CENTER);FrameLayout.LayoutParams cover=(FrameLayout.LayoutParams)albumCover.getLayoutParams();if(appTile){cover.width=a.dp(420);cover.height=a.dp(252);cover.gravity=Gravity.TOP|Gravity.LEFT;cover.leftMargin=a.dp(48);cover.topMargin=a.dp(160);}else{cover.width=a.dp(280);cover.height=a.dp(280);cover.gravity=Gravity.TOP|Gravity.LEFT;cover.leftMargin=a.dp(615);cover.topMargin=a.dp(75);}albumCover.setLayoutParams(cover);albumTitle.setVisibility(musical?View.VISIBLE:View.GONE);albumArtist.setVisibility(musical?View.VISIBLE:View.GONE);albumTitle.setText(musical?item.title:"");albumArtist.setText(musical?item.overview:"");albumCover.bringToFront();albumTitle.bringToFront();albumArtist.bringToFront();expandIndicator.bringToFront();details.bringToFront();

@@ -92,9 +92,10 @@ final class HomeScreen {
         loadVisible();int row=index/columns;int target=folder!=null?Math.max(0,row*pitch-a.dp(80)):row==0?0:Math.max(0,a.dp(386)+row*pitch-a.dp(180));
         if(scrolling==null)scrolling=new MotionValue(scroll.getScrollY(),v->scroll.scrollTo(0,Math.round(v)));scrolling.to(target);
         if(folder==null&&row==0){a.shelf.select(shown.get(index));a.shelf.indicator(true);gridBlur.animate().alpha(0).setDuration(Motion.d(ShellMotion.HOME_BLUR_MS)).start();}
-        else{a.shelf.indicator(false);gridBlur.setImageBitmap(a.shelf.blurred);gridBlur.setBackgroundColor(0x2617191C);gridBlur.animate().alpha(1).setDuration(Motion.d(ShellMotion.HOME_BLUR_MS)).start();}
+        else{a.shelf.indicator(false);setGridBackdrop();gridBlur.animate().alpha(1).setDuration(Motion.d(ShellMotion.HOME_BLUR_MS)).start();}
     }
-    void onBackdropChanged(){if(gridBlur.getAlpha()>0f||folder!=null)gridBlur.setImageBitmap(a.shelf.blurred);}
+    void setGridBackdrop(){ClassicMaterial.alignBackdrop(a,gridBlur);gridBlur.setBackgroundColor(a.prefs.getBoolean("reduce_transparency",false)?0xFF202124:0x2617191C);}
+    void onBackdropChanged(){if(gridBlur.getAlpha()>0f||folder!=null)setGridBackdrop();}
     boolean keys(KeyEvent event){
         if(event.getAction()!=KeyEvent.ACTION_DOWN)return false;int key=event.getKeyCode();
         if(a.shelf.full){if(key==21||key==22){a.shelf.step(key==22?1:-1,true);return true;}if(key==20){a.shelf.collapse();return true;}return false;}
@@ -118,7 +119,7 @@ final class HomeScreen {
         for(int index:new int[]{from,to}){final int position=index;FocusCard card=(FocusCard)tiles.get(index);FrameLayout lockup=(FrameLayout)card.getParent();TextView label=(TextView)lockup.getChildAt(1);card.setOnFocusChangeListener((v,on)->{card.focused(on);label.setAlpha(on?1:0);if(on){focused=position;onFocus(position);}});}
         first.post(()->{int[] now=new int[2];first.getLocationInWindow(now);first.setTranslationX(oldFirst[0]-now[0]);first.setTranslationY(oldFirst[1]-now[1]);first.animate().translationX(0).translationY(0).setDuration(Motion.d(ShellMotion.HOME_MOVE_MS)).setInterpolator(Motion.SETTLE).start();second.getLocationInWindow(now);second.setTranslationX(oldSecond[0]-now[0]);second.setTranslationY(oldSecond[1]-now[1]);second.animate().translationX(0).translationY(0).setDuration(Motion.d(ShellMotion.HOME_MOVE_MS)).setInterpolator(Motion.SETTLE).start();tiles.get(to).requestFocus();});
     }
-    void enterFolder(String key){a.shelf.view.setVisibility(View.INVISIBLE);folderReturn=key;folder=key;scroll.scrollTo(0,0);render(null);gridBlur.setImageBitmap(a.shelf.blurred);gridBlur.setBackgroundColor(0x2817191C);gridBlur.setAlpha(1);TvStyle.enter(grid,true);}
+    void enterFolder(String key){a.shelf.view.setVisibility(View.INVISIBLE);folderReturn=key;folder=key;scroll.scrollTo(0,0);render(null);setGridBackdrop();gridBlur.setAlpha(1);TvStyle.enter(grid,true);}
     void closeFolder(){a.shelf.view.setVisibility(View.VISIBLE);folder=null;folderSurface.setVisibility(View.GONE);scroll.scrollTo(0,0);render(folderReturn);TvStyle.enter(grid,false);}
     void fullShelf(boolean on){scroll.setVisibility(View.VISIBLE);scroll.setDescendantFocusability(on?ViewGroup.FOCUS_BLOCK_DESCENDANTS:ViewGroup.FOCUS_AFTER_DESCENDANTS);}
     void fullProgress(float value){scroll.setAlpha(1-value);scroll.setTranslationY(Motion.dist(a.dp(ShellMotion.SHELF_TRAVEL))*value);}
