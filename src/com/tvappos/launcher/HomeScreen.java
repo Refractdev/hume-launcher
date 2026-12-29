@@ -34,7 +34,7 @@ final class HomeScreen {
         scroll=new ShelfScroll(a);scroll.setFillViewport(false);scroll.setVerticalScrollBarEnabled(false);scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);scroll.setClipChildren(false);scroll.setClipToPadding(false);view.addView(scroll,a.match());
         grid=new LinearLayout(a);grid.setOrientation(1);grid.setClipChildren(false);grid.setClipToPadding(false);scroll.addView(grid,new ScrollView.LayoutParams(-1,-2));
         folderTitle=TvStyle.text(a,"",36,"semibold");FrameLayout.LayoutParams title=new FrameLayout.LayoutParams(-2,-2);title.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;title.topMargin=a.dp(70);view.addView(folderTitle,title);folderTitle.setVisibility(View.GONE);
-        status=TvStyle.button(a,"",()->a.showControlCenter());status.setPadding(a.dp(12),0,a.dp(8),0);
+        status=ShellStyle.button(a,"",()->a.showControlCenter());status.setPadding(a.dp(12),0,a.dp(8),0);
         editHint=TvStyle.text(a,"",14,"medium");editHint.setGravity(Gravity.CENTER);editHint.setBackground(TvStyle.rounded(a,0xE0253041,18));FrameLayout.LayoutParams eh=new FrameLayout.LayoutParams(a.dp(420),a.dp(38),Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL);eh.bottomMargin=a.dp(20);view.addView(editHint,eh);editHint.setVisibility(View.GONE);
         FrameLayout.LayoutParams st=new FrameLayout.LayoutParams(-2,a.dp(32),Gravity.TOP|Gravity.RIGHT);st.rightMargin=a.dp(30);st.topMargin=a.dp(22);view.addView(status,st);updateStatus();
         status.setBackground(TvStyle.rounded(a,Color.TRANSPARENT,14));TvStyle.Focus statusFocus=new TvStyle.Focus(status,1.04f);status.setOnFocusChangeListener((v,on)->{status.setBackground(TvStyle.rounded(a,on?0xFFF7F7F8:Color.TRANSPARENT,14));status.setTextColor(on?0xFF191A1D:Color.WHITE);statusFocus.set(on);});
@@ -45,15 +45,15 @@ final class HomeScreen {
         a.shelf.view.setVisibility(folder==null?View.VISIBLE:View.INVISIBLE);renderGeneration++;visibleRow=-1;bindings.clear();columns=folder!=null?3:a.prefs.getBoolean("large_icons",false)?5:6;
         tileW=a.dp(folder!=null?180:(870f-(columns-1)*25)/columns);tileH=Math.round(tileW*.6f);pitch=tileH+a.dp(42);
         shown.clear();shown.addAll(a.layout.visible(a.all,folder));tiles.clear();grid.removeAllViews();
-        grid.setPadding(0,folder==null?a.dp(393):a.dp(162),0,a.dp(100));
+        grid.setPadding(0,folder==null?a.dp(386):a.dp(162),0,a.dp(100));
         folderTitle.setVisibility(folder==null?View.GONE:View.VISIBLE);folderSurface.setVisibility(folder==null?View.GONE:View.VISIBLE);if(folder!=null&&a.layout.folders.containsKey(folder))folderTitle.setText(a.layout.folders.get(folder).name);
         if(shown.isEmpty()){
-            TextView empty=TvStyle.button(a,"Choose Home Apps",()->a.startActivity(new android.content.Intent(a,AppVisibilityActivity.class)));
+            TextView empty=ShellStyle.button(a,"Choose Home Apps",()->a.startActivity(new android.content.Intent(a,AppVisibilityActivity.class)));
             LinearLayout.LayoutParams ep=new LinearLayout.LayoutParams(a.dp(260),a.dp(48));ep.gravity=Gravity.CENTER;grid.addView(empty,ep);empty.requestFocus();a.shelf.neutral();return;
         }
         for(int start=0;start<shown.size();start+=columns){
             boolean dock=folder==null&&start==0;FrameLayout row=TvStyle.frame(a);
-            if(dock){View material=new ClassicMaterial(a,0x30232629,27);FrameLayout.LayoutParams bg=new FrameLayout.LayoutParams(-1,tileH+a.dp(28));bg.setMargins(a.dp(24),0,a.dp(24),0);row.addView(material,bg);}
+            if(dock){View material=new ClassicMaterial(a,0x40303339,27);FrameLayout.LayoutParams bg=new FrameLayout.LayoutParams(-1,tileH+a.dp(28));bg.setMargins(a.dp(24),0,a.dp(24),0);row.addView(material,bg);}
             int left=folder!=null?(a.screenW-(columns*tileW+(columns-1)*a.dp(35)))/2:a.dp(45);int horizontalGap=a.dp(folder!=null?35:25);
             for(int i=start;i<Math.min(start+columns,shown.size());i++){
                 final int index=i;MainActivity.AppEntry app=shown.get(i);
@@ -62,7 +62,7 @@ final class HomeScreen {
                 TextView label=TvStyle.text(a,app.label,14,"medium");label.setGravity(Gravity.CENTER);label.setSingleLine(true);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setAlpha(0f);FrameLayout.LayoutParams labelLp=new FrameLayout.LayoutParams(tileW+a.dp(30),a.dp(23));labelLp.leftMargin=-a.dp(15);labelLp.topMargin=tileH+a.dp(9);lockup.addView(label,labelLp);
                 card.setOnFocusChangeListener((v,on)->{card.focused(on);label.animate().cancel();label.animate().alpha(on?1:0).setDuration(Motion.d(ShellMotion.HOME_LABEL_MS)).start();if(on){focused=index;onFocus(index);}});
                 card.setOnClickListener(v->{if(moving){finishMove(true);return;}if(app.key.startsWith("folder:")){enterFolder(app.key);return;}a.launchAnimated(v,app);});
-                card.setOnLongClickListener(v->{a.overlays.appMenu(app);return true;});
+                card.setOnLongClickListener(v->{if(!moving)a.overlays.appMenu(app);return true;});
             }
             grid.addView(row,new LinearLayout.LayoutParams(-1,pitch));
         }
@@ -89,7 +89,7 @@ final class HomeScreen {
         }
     }
     void onFocus(int index){
-        loadVisible();int row=index/columns;int target=folder!=null?Math.max(0,row*pitch-a.dp(80)):row==0?0:Math.max(0,a.dp(393)+row*pitch-a.dp(180));
+        loadVisible();int row=index/columns;int target=folder!=null?Math.max(0,row*pitch-a.dp(80)):row==0?0:Math.max(0,a.dp(386)+row*pitch-a.dp(180));
         if(scrolling==null)scrolling=new MotionValue(scroll.getScrollY(),v->scroll.scrollTo(0,Math.round(v)));scrolling.to(target);
         if(folder==null&&row==0){a.shelf.select(shown.get(index));a.shelf.indicator(true);gridBlur.animate().alpha(0).setDuration(Motion.d(ShellMotion.HOME_BLUR_MS)).start();}
         else{a.shelf.indicator(false);gridBlur.setImageBitmap(a.shelf.blurred);gridBlur.setBackgroundColor(0x2617191C);gridBlur.animate().alpha(1).setDuration(Motion.d(ShellMotion.HOME_BLUR_MS)).start();}
@@ -121,7 +121,7 @@ final class HomeScreen {
     void enterFolder(String key){a.shelf.view.setVisibility(View.INVISIBLE);folderReturn=key;folder=key;scroll.scrollTo(0,0);render(null);gridBlur.setImageBitmap(a.shelf.blurred);gridBlur.setBackgroundColor(0x2817191C);gridBlur.setAlpha(1);TvStyle.enter(grid,true);}
     void closeFolder(){a.shelf.view.setVisibility(View.VISIBLE);folder=null;folderSurface.setVisibility(View.GONE);scroll.scrollTo(0,0);render(folderReturn);TvStyle.enter(grid,false);}
     void fullShelf(boolean on){scroll.setVisibility(View.VISIBLE);scroll.setDescendantFocusability(on?ViewGroup.FOCUS_BLOCK_DESCENDANTS:ViewGroup.FOCUS_AFTER_DESCENDANTS);}
-    void fullProgress(float value){scroll.setAlpha(1-value);scroll.setTranslationY(Motion.dist(a.dp(100))*value);}
+    void fullProgress(float value){scroll.setAlpha(1-value);scroll.setTranslationY(Motion.dist(a.dp(ShellMotion.SHELF_TRAVEL))*value);}
     String current(){return focused<shown.size()?shown.get(focused).key:null;}
     void restoreFocus(){if(!tiles.isEmpty())tiles.get(Math.min(focused,tiles.size()-1)).requestFocus();else status.requestFocus();}
     void startMove(String key){moving=true;moveKey=key;moveOrder.clear();moveOrder.addAll(a.layout.order);moveMembers.clear();for(HomeLayout.Folder f:a.layout.folders.values())moveMembers.put(f.key,new ArrayList<>(f.members));editHint.setVisibility(View.GONE);render(key);for(View tile:tiles)((FocusCard)tile).editing(true);}

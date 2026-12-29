@@ -27,7 +27,7 @@ final class TopShelf {
     TopShelf(MainActivity a){
         this.a=a;view=new FrameLayout(a);front=image();back=image();view.addView(back,a.match());view.addView(front,a.match());
         shade=new View(a);shade.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0x080B0C0E,0,0xB3101114}));view.addView(shade,a.match());
-        wordmark=new ImageView(a);wordmark.setScaleType(ImageView.ScaleType.FIT_START);FrameLayout.LayoutParams wm=new FrameLayout.LayoutParams(a.dp(310),a.dp(55));wm.leftMargin=a.dp(48);wm.topMargin=a.dp(55);view.addView(wordmark,wm);
+        wordmark=new ImageView(a);wordmark.setScaleType(ImageView.ScaleType.FIT_START);FrameLayout.LayoutParams wm=new FrameLayout.LayoutParams(a.dp(282),a.dp(76));wm.leftMargin=a.dp(48);wm.topMargin=a.dp(86);view.addView(wordmark,wm);
         albumCover=new ImageView(a);albumCover.setScaleType(ImageView.ScaleType.FIT_CENTER);FrameLayout.LayoutParams cover=new FrameLayout.LayoutParams(a.dp(280),a.dp(280));cover.leftMargin=a.dp(615);cover.topMargin=a.dp(75);view.addView(albumCover,cover);albumCover.setVisibility(View.GONE);
         albumTitle=TvStyle.text(a,"",31,"display");FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(a.dp(480),-2);at.leftMargin=a.dp(48);at.topMargin=a.dp(140);view.addView(albumTitle,at);
         albumArtist=TvStyle.text(a,"",19,"medium");FrameLayout.LayoutParams aa=new FrameLayout.LayoutParams(a.dp(480),-2);aa.leftMargin=a.dp(48);aa.topMargin=a.dp(240);view.addView(albumArtist,aa);
@@ -37,7 +37,7 @@ final class TopShelf {
         details=new FrameLayout(a);view.addView(details,a.match());
         provider=TvStyle.text(a,"",14,"semibold");FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(-2,-2);p.leftMargin=a.dp(48);p.topMargin=a.dp(345);details.addView(provider,p);
         title=TvStyle.text(a,"",35,"display");title.setMaxWidth(a.dp(450));title.setMaxLines(2);title.setEllipsize(android.text.TextUtils.TruncateAt.END);FrameLayout.LayoutParams t=new FrameLayout.LayoutParams(-2,-2);t.leftMargin=a.dp(48);t.topMargin=a.dp(373);details.addView(title,t);
-        open=TvStyle.button(a,"Open",this::open);FrameLayout.LayoutParams b=new FrameLayout.LayoutParams(a.dp(190),a.dp(46));b.leftMargin=a.dp(48);b.topMargin=a.dp(452);details.addView(open,b);details.setVisibility(View.GONE);
+        open=ShellStyle.button(a,"Open",this::open);FrameLayout.LayoutParams b=new FrameLayout.LayoutParams(a.dp(190),a.dp(46));b.leftMargin=a.dp(48);b.topMargin=a.dp(452);details.addView(open,b);details.setVisibility(View.GONE);
         expansion=new MotionValue(0,v->{if(a.home!=null)a.home.fullProgress(v);details.setAlpha(v);details.setVisibility(v<=0?View.GONE:View.VISIBLE);albumTitle.setAlpha(1-v);albumArtist.setAlpha(1-v);});
     }
     ImageView image(){return new FocalImageView(a);}
@@ -64,7 +64,7 @@ final class TopShelf {
     void neutral(){
         indicator(false);wordmark.setImageDrawable(null);albumCover.setImageDrawable(null);albumTitle.setText("");albumArtist.setText("");front.animate().cancel();back.animate().cancel();
         String wallpaper=a.prefs.getString("wallpaper","landscape-0");neutralWallpaper=wallpaper;int request=++generation;
-        Bitmap fallback=MainActivity.makeWallpaperBase(wallpaper);front.setImageBitmap(fallback);front.setAlpha(1f);back.setImageDrawable(null);blurred=null;ClassicMaterial.changed();title.setText("");
+        Bitmap fallback=MainActivity.makeWallpaperBase(wallpaper);front.setImageBitmap(fallback);((FocalImageView)front).focal(.5f,.5f);front.setAlpha(1f);back.setImageDrawable(null);blurred=null;ClassicMaterial.changed();title.setText("");
         if(wallpaper.startsWith("landscape-"))worker.execute(()->{Bitmap image=ShelfArtwork.image(a,wallpaper,a.screenW);if(image==null)image=fallback;Bitmap diffuse=Ui.blur(image,480,270,10,3);Bitmap finalImage=image,finalBlur=diffuse;a.handler.post(()->{if(!alive||request!=generation)return;front.setImageBitmap(finalImage);blurred=finalBlur;ClassicMaterial.changed();if(a.home!=null)a.home.onBackdropChanged();});});
     }
     void display(int request){
@@ -80,7 +80,7 @@ final class TopShelf {
             Bitmap blur=frame==null?null:Ui.blur((raw!=null&&(item.layout.equals("album")||item.layout.equals("brand")))?raw:frame,480,270,7,2);final Bitmap result=frame;final Bitmap sharpCover=raw;
             a.handler.post(()->{
                 if(!alive||request!=generation)return;
-                if(result==null){neutral();return;}
+                if(result==null){if(full)collapse();items=Collections.emptyList();a.heroItems.clear();neutral();return;}
                 blurred=blur;ClassicMaterial.changed();if(a.home!=null)a.home.onBackdropChanged();
                 ImageView previous=front;front=back;back=previous;
                 front.animate().cancel();back.animate().cancel();front.setImageBitmap(result);((FocalImageView)front).focal(item.focalX,item.focalY);front.bringToFront();
@@ -95,12 +95,30 @@ final class TopShelf {
     }
     void step(int direction,boolean user){if(items.isEmpty())return;index=(index+direction+items.size())%items.size();display(++generation);}
     void indicator(boolean show){boolean top=a.home!=null&&a.home.folder==null&&a.home.focused<a.home.columns;expandIndicator.setVisibility(show&&top&&!full&&!items.isEmpty()?View.VISIBLE:View.GONE);}
-    void expand(){if(items.isEmpty())return;full=true;indicator(false);a.handler.removeCallbacks(rotate);a.home.fullShelf(true);expansion.to(1);open.requestFocus();}
-    void collapse(){full=false;a.home.fullShelf(false);expansion.to(0);indicator(true);a.home.restoreFocus();}
+    void expand(){
+        if(items.isEmpty())return;
+        full=true;
+        indicator(false);
+        a.handler.removeCallbacks(rotate);
+        a.home.fullShelf(true);
+        // A GONE ancestor cannot accept focus before the spring's first frame.
+        details.setVisibility(View.VISIBLE);
+        details.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        open.requestFocus();
+        expansion.to(1);
+    }
+    void collapse(){
+        full=false;
+        details.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        a.home.fullShelf(false);
+        expansion.to(0);
+        indicator(true);
+        a.home.restoreFocus();
+    }
     void open(){if(owner==null||items.isEmpty())return;Suggestions.Item it=items.get(index);
         if(it.link!=null&&!it.link.isEmpty()&&!owner.pkg.isEmpty()){
             android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(it.link)).setPackage(owner.pkg).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-            if(i.resolveActivity(a.getPackageManager())!=null){a.noteLaunched(owner.pkg);a.startSafe(i);return;}}
+            if(i.resolveActivity(a.getPackageManager())!=null){a.noteLaunched(owner.pkg);a.noteRecent(owner.key);a.startSafe(i);return;}}
         a.launchAnimated(open,owner);
     }
     void pause(){a.handler.removeCallbacks(rotate);}
