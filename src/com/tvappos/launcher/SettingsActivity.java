@@ -26,7 +26,8 @@ public class SettingsActivity extends Activity {
     void go(String page){focusedRows.put(section,restore);stack.push(section);section=page;restore=focusedRows.getOrDefault(page,"");render();TvStyle.enter(list,true);}
     String heading(){switch(section){case "root":return "Settings";case "profiles":return "Profiles and\nAccounts";case "general":return "General";case "appearance":return "Appearance";case "video":return "Video and Audio";case "screensaver":return "Screen Saver";case "landscapes":return "Choose\nLandscapes";case "airplay":return "AirPlay and Apple Home";case "remotes":return "Remotes and\nDevices";case "apps":return "Apps";case "shelf":return "Top Shelf";case "network":return "Network";case "system":return "System";case "launcher":return "tvappOS";case "permissions":return "Permissions";default:return section.startsWith("profile:")?"Profile":"Settings";}}
     void render(){
-        root=TvStyle.frame(this);root.setBackground(TvStyle.backdrop(this));
+        root=TvStyle.frame(this);root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{0xFF202022,0xFF1C1C1E,0xFF19191B}));
         TextView title=TvStyle.text(this,heading().replace("\n"," "),30,"display");
         title.setMaxLines(2);
         title.setGravity(Gravity.CENTER);
