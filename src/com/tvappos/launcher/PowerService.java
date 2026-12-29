@@ -49,7 +49,7 @@ public class PowerService extends AccessibilityService {
         };
         registerReceiver(screenOn, new IntentFilter(Intent.ACTION_SCREEN_ON));
         // Bound early after boot, and allowed to open screens: a reliable boot trigger too.
-        if (com.tvappos.launcher.present.Presenter.justBooted()) Startup.onBoot(this);
+        if (android.os.SystemClock.elapsedRealtime() < 5 * 60_000L) Startup.onBoot(this);
         // The stock launcher may already be on screen (just booted, or the switch was turned on
         // over it): no window change will be reported for it, so look once now.
         handler.postDelayed(this::homeIfStockShowing, 800);

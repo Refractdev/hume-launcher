@@ -21,8 +21,7 @@ import java.util.Set;
  * profile. Fired once per boot (boot broadcast or Home starting just after boot, whichever comes
  * first) and on SCREEN_ON. Android lets an app open a screen from the background only in a few
  * cases; tvappOS's accessibility switch is one, so waking into an app is reliable only with it on
- * (at boot tvappOS is usually on screen anyway, as the home app). Presentation's own "Start on boot"
- * takes precedence at boot.
+ * (at boot tvappOS is usually on screen anyway, as the home app).
  */
 final class Startup {
     static final String K_TARGET = "target", K_LABEL = "label", K_WAKE = "on_wake";
@@ -71,7 +70,6 @@ final class Startup {
         if (bootHandled) return;
         bootHandled = true;
         if (target(c).isEmpty()) return;
-        if (com.tvappos.launcher.present.Presenter.enabled(c) && com.tvappos.launcher.present.Presenter.startOnBoot(c)) return;
         later(c, BOOT_DELAY_MS);
     }
 
