@@ -3,6 +3,13 @@ package com.tvappos.launcher;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import org.json.JSONArray;
@@ -87,6 +94,20 @@ final class IconPack {
     static Drawable layer(Context c,String id,boolean front,int width) {
         if(id.isEmpty())return null;
         return decode(c,"layers/"+id+(front?"-foreground.png":"-background.png"),Math.round(width*1.2f));
+    }
+
+    /** Wrap an unbranded Android launcher glyph in a landscape TV tile without stretching it. */
+    static Drawable horizontalTile(Context context,Drawable icon,int width){
+        if(icon==null)return null;
+        int w=Math.max(2,width),h=Math.max(2,Math.round(w*3f/5f));
+        Bitmap bitmap=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);Canvas canvas=new Canvas(bitmap);
+        float radius=h*.13f;RectF bounds=new RectF(0,0,w,h);Paint background=new Paint(Paint.ANTI_ALIAS_FLAG);
+        background.setShader(new LinearGradient(0,0,w,h,new int[]{0xFF31363D,0xFF1C2026,0xFF292D34},null,Shader.TileMode.CLAMP));
+        canvas.drawRoundRect(bounds,radius,radius,background);background.setShader(null);background.setStyle(Paint.Style.STROKE);background.setStrokeWidth(Math.max(1,w/360f));background.setColor(0x27FFFFFF);canvas.drawRoundRect(new RectF(.5f,.5f,w-.5f,h-.5f),radius,radius,background);
+        Drawable tileIcon=icon.getConstantState()==null?icon:icon.getConstantState().newDrawable(context.getResources()).mutate();
+        Rect oldBounds=new Rect(tileIcon.getBounds());int side=Math.round(h*.63f),left=(w-side)/2,top=(h-side)/2;
+        tileIcon.setBounds(left,top,left+side,top+side);tileIcon.draw(canvas);tileIcon.setBounds(oldBounds);
+        BitmapDrawable result=new BitmapDrawable(context.getResources(),bitmap);result.setFilterBitmap(true);result.setDither(true);return result;
     }
 
     private static Drawable decode(Context context, String file, int width) {

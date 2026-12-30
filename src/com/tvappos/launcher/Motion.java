@@ -89,7 +89,7 @@ final class Motion {
             if(!(v instanceof FocusCard)) {
                 v.setScaleX(.97f);v.setScaleY(.97f);animation.scaleX(1).scaleY(1);
             }
-            animation.setDuration(d(320)).setInterpolator(SETTLE).withLayer().start();
+            animation.setDuration(d(ShellMotion.ITEM_CASCADE_MS)).setInterpolator(SETTLE).withLayer().start();
         }
     }
 

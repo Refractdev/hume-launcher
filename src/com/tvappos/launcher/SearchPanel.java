@@ -94,7 +94,7 @@ final class SearchPanel {
         layer = new FrameLayout(a);
         layer.setClickable(true);
         layer.setClipChildren(false);
-        a.addBlurredBackdrop(layer, 0xE10E1922);
+        a.addBlurredBackdrop(layer, 0xB90E1922);
 
         LinearLayout col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -719,7 +719,7 @@ final class SearchPanel {
         cell.setOnFocusChangeListener((v, has) -> {
             TvStyle.focusMotion(art,has,1.1f);
             l.setAlpha(has ? 1f : 0.6f);
-            l.animate().translationY(has ? a.dp(5) : 0).setDuration(Motion.d(ShellMotion.SEARCH_ITEM_MS)).start();
+            l.animate().translationY(has ? a.dp(5) : 0).setDuration(Motion.d(ShellMotion.SEARCH_ITEM_MS)).setInterpolator(Motion.SETTLE).start();
         });
         art.setPivotY(h);
         art.setPivotX(w / 2f);
@@ -778,7 +778,7 @@ final class SearchPanel {
                 if (url.equals(iv.getTag())) {
                     iv.setImageBitmap(b);
                     iv.setAlpha(0f);
-                    iv.animate().alpha(1f).setDuration(Motion.d(ShellMotion.SEARCH_IMAGE_MS)).start();
+                    iv.animate().alpha(1f).setDuration(Motion.d(ShellMotion.SEARCH_IMAGE_MS)).setInterpolator(Motion.SETTLE).start();
                     if (hideWhenLoaded != null) hideWhenLoaded.setVisibility(View.GONE);
                 }
             });
@@ -861,7 +861,7 @@ final class SearchPanel {
         layer.addView(s, a.match());
         sheet = s;
         s.setAlpha(0f);
-        s.animate().alpha(1f).setDuration(Motion.d(ShellMotion.SEARCH_DETAIL_ENTER_MS)).start();
+        s.animate().alpha(1f).setDuration(Motion.d(ShellMotion.SEARCH_DETAIL_ENTER_MS)).setInterpolator(Motion.SETTLE).start();
         if (!buttons.isEmpty()) buttons.get(0).requestFocus();
         else s.setFocusable(true);
         if (buttons.isEmpty()) s.requestFocus();
@@ -920,7 +920,7 @@ final class SearchPanel {
         FrameLayout s = sheet;
         sheet = null;
         if (s == null) return;
-        s.animate().alpha(0f).setDuration(Motion.d(ShellMotion.SEARCH_DETAIL_EXIT_MS)).withEndAction(() -> layer.removeView(s)).start();
+        s.animate().alpha(0f).setDuration(Motion.d(ShellMotion.SEARCH_DETAIL_EXIT_MS)).setInterpolator(Motion.SETTLE).withEndAction(() -> layer.removeView(s)).start();
         if (sheetReturn != null && sheetReturn.isAttachedToWindow()) sheetReturn.requestFocus();
         else firstKey().requestFocus();
     }

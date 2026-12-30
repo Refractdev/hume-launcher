@@ -26,8 +26,7 @@ public class SettingsActivity extends Activity {
     void go(String page){focusedRows.put(section,restore);stack.push(section);section=page;restore=focusedRows.getOrDefault(page,"");render();TvStyle.enter(list,true);}
     String heading(){switch(section){case "root":return "Settings";case "profiles":return "Profiles and\nAccounts";case "general":return "General";case "appearance":return "Appearance";case "video":return "Video and Audio";case "screensaver":return "Screen Saver";case "landscapes":return "Choose\nLandscapes";case "airplay":return "AirPlay and Apple Home";case "remotes":return "Remotes and\nDevices";case "apps":return "Apps";case "shelf":return "Top Shelf";case "network":return "Network";case "system":return "System";case "launcher":return "tvappOS";case "permissions":return "Permissions";default:return section.startsWith("profile:")?"Profile":"Settings";}}
     void render(){
-        root=TvStyle.frame(this);root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{0xFF202022,0xFF1C1C1E,0xFF19191B}));
+        root=TvStyle.frame(this);ShellBackdrop.apply(this,root,0x6C15191F);
         TextView title=TvStyle.text(this,heading().replace("\n"," "),30,"display");
         title.setMaxLines(2);
         title.setGravity(Gravity.CENTER);
@@ -57,6 +56,7 @@ public class SettingsActivity extends Activity {
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
         scroll.setClipToPadding(false);
+        scroll.setClipChildren(false);
         scroll.setPadding(u(7),u(7),u(7),u(12));
         FrameLayout.LayoutParams sp=new FrameLayout.LayoutParams(u(390),u(440),Gravity.RIGHT|Gravity.TOP);
         sp.rightMargin=u(42);sp.topMargin=u(92);root.addView(scroll,sp);
@@ -68,21 +68,39 @@ public class SettingsActivity extends Activity {
         if(section.startsWith("profile:")){profile(section.substring(8));return;}
         switch(section){
             case "root":
-                row("General","",()->go("general"));row("Users and Accounts",Profiles.current(this).name,()->go("profiles"));row("Video and Audio","",()->go("video"));row("Screen Saver","",()->go("screensaver"));row("Notifications","",()->open(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName())));row("AirPlay and Apple Home","",()->go("airplay"));row("Remotes and Devices","",()->go("remotes"));row("Accessibility","",()->system(Settings.ACTION_ACCESSIBILITY_SETTINGS));row("Apps","",()->go("apps"));row("Network",network(),()->go("network"));row("System","",()->go("system"));break;
+                row("General","",()->go("general"));row("Users and Accounts",Profiles.current(this).name,()->go("profiles"));row("Video and Audio","",()->go("video"));row("Screen Saver","",()->go("screensaver"));row("AirPlay and Apple Home","",()->go("airplay"));row("Remotes and Devices","",()->go("remotes"));row("Accessibility","",()->system(Settings.ACTION_ACCESSIBILITY_SETTINGS));row("Apps","",()->go("apps"));row("Network",network(),()->go("network"));row("System","",()->go("system"));break;
             case "profiles":
                 group("PROFILES");for(Profiles.Profile p:Profiles.list(this))row(Profiles.initials(p.name)+"  "+p.name,p.id.equals(Profiles.current(this).id)?"Current":"",()->go("profile:"+p.id));
                 if(Profiles.canAdd(this))row("Add Profile","",()->name("New Profile","",value->{Profiles.add(this,value);render();}));
                 toggle("Who’s Watching on Wake",Profiles.askOnWake(this),()->Profiles.setAskOnWake(this,!Profiles.askOnWake(this)));break;
             case "general":
-                row("Appearance","",()->go("appearance"));row("Navigation Sounds",Clicks.enabled(this)?"On":"Off",()->{Clicks.setEnabled(this,!Clicks.enabled(this));render();});row("Motion",Motion.NAMES[Motion.level()],()->{Motion.cycle(this);render();});break;
+                row("About","",()->system(Settings.ACTION_DEVICE_INFO_SETTINGS));
+                row("Appearance","",()->go("appearance"));
+                row("Sleep After",sleepAfterLabel(),this::sleepAfter);
+                row("Restrictions","",this::restrictions);
+                row("Privacy & Security","",()->open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:"+getPackageName()))));
+                row("Legal & Regulatory","",()->system("android.settings.SHOW_REGULATORY_INFO"));
+                group("LANGUAGE & REGION");
+                row("Language",java.util.Locale.getDefault().getDisplayLanguage(java.util.Locale.getDefault()),()->system(Settings.ACTION_LOCALE_SETTINGS));
+                row("Keyboard Layout","System",()->system(Settings.ACTION_INPUT_METHOD_SETTINGS));
+                row("Dictation",getPackageManager().hasSystemFeature("android.hardware.microphone")?"Available":"Unavailable",()->system("android.settings.VOICE_INPUT_SETTINGS"));
+                row("Region",region(),()->system(Settings.ACTION_LOCALE_SETTINGS));
+                group("USAGE");
+                row("Manage Storage","",()->system(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
+                row("Background App Activity","Android Settings",()->open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:"+getPackageName()))));
+                group("DATE & TIME");
+                row("Set Automatically",automaticTime()?"On":"Off",()->system(Settings.ACTION_DATE_SETTINGS));
+                row("Time Zone",java.util.TimeZone.getDefault().getID(),()->system(Settings.ACTION_DATE_SETTINGS));
+                row("Time Format",android.text.format.DateFormat.is24HourFormat(this)?"24 Hour":"12 Hour",()->system(Settings.ACTION_DATE_SETTINGS));
+                break;
             case "launcher":
                 row("Home App",Perms.isDefaultHome(this)?"tvappOS":"Choose",()->Perms.requestDefaultHome(this));row("Home Button",PowerService.HomeButton.enabled(this)?"On":"Off",()->{boolean on=!PowerService.HomeButton.enabled(this);PowerService.HomeButton.setEnabled(this,on);if(on&&!Perms.hasAccessibility(this))Perms.requestAccessibility(this,"Return to tvappOS when you press Home.");render();});
-                row("Startup App",Startup.label(this),this::startup);row("Run Setup Again","",()->startActivity(new Intent(this,SetupActivity.class)));row("Permissions","",()->go("permissions"));
+                row("Startup App",Startup.label(this),this::startup);row("Motion",Motion.NAMES[Motion.level()],()->{Motion.cycle(this);render();});row("Navigation Sounds",Clicks.enabled(this)?"On":"Off",()->{Clicks.setEnabled(this,!Clicks.enabled(this));render();});row("Run Setup Again","",()->startActivity(new Intent(this,SetupActivity.class)));row("Permissions","",()->go("permissions"));
                 row("Movie Database",Tmdb.token(this).isEmpty()?"Off":"On",this::movieDatabase);break;
             case "appearance":
                 toggle("Large Icons",prefs.getBoolean("large_icons",false),()->prefs.edit().putBoolean("large_icons",!prefs.getBoolean("large_icons",false)).apply());
                 toggle("Reduce Transparency",prefs.getBoolean("reduce_transparency",false),()->prefs.edit().putBoolean("reduce_transparency",!prefs.getBoolean("reduce_transparency",false)).apply());
-                String wallpaper=prefs.getString("wallpaper","landscape-0");row("Wallpaper",wallpaperLabel(wallpaper),()->TvDialog.choose(this,"Choose Wallpaper",new String[]{"Aerial 1","Aerial 2","Aerial 3","Aerial 4","Aerial 5","Dark","Light"},which->{prefs.edit().putString("wallpaper",which<5?"landscape-"+which:which==5?"dark":"light").apply();render();}));break;
+                String wallpaper=prefs.getString("wallpaper","landscape-0");row("Wallpaper",wallpaperLabel(wallpaper),()->TvDialog.choose(this,"Choose Wallpaper",new String[]{"Landscape 1","Landscape 2","Landscape 3","Landscape 4","Landscape 5","Mountain at Sunset","Dark","Light"},which->{String selected=which<5?"landscape-"+which:which==5?"fiery-mountain-reflections-at-sunset-ol-3840x2400.jpg":which==6?"dark":"light";prefs.edit().putString("wallpaper",selected).apply();render();}));break;
             case "video":
                 android.graphics.Point screen=Ui.screen(this);row("Resolution",screen.x+" × "+screen.y,()->system(Settings.ACTION_DISPLAY_SETTINGS));row("Audio Output","Configure",()->system(Settings.ACTION_SOUND_SETTINGS));row("Subtitles and Captioning","",()->system(Settings.ACTION_CAPTIONING_SETTINGS));break;
             case "airplay":
@@ -94,7 +112,7 @@ public class SettingsActivity extends Activity {
                 toggle("Show Clock",getSharedPreferences("screensaver",0).getBoolean("clock",true),()->getSharedPreferences("screensaver",0).edit().putBoolean("clock",!getSharedPreferences("screensaver",0).getBoolean("clock",true)).apply());
                 row("Source",getSharedPreferences("screensaver",0).getBoolean("photos",false)?"Your Photos":"Landscapes",()->{boolean next=!getSharedPreferences("screensaver",0).getBoolean("photos",false);getSharedPreferences("screensaver",0).edit().putBoolean("photos",next).apply();render();});row("System Screen Saver","Configure",()->system("android.settings.DREAM_SETTINGS"));break;
             case "landscapes":
-                String[] names={"Northern Light","Blue Horizons","Into the Mountains","A Different Perspective","Quiet Places"};for(int i=0;i<5;i++){final int n=i;row(names[i],getSharedPreferences("screensaver",0).getInt("landscape",0)==n?"✓":"",()->{getSharedPreferences("screensaver",0).edit().putInt("landscape",n).apply();render();});}break;
+                for(int i=0;i<ScreenSaverMedia.LANDSCAPE_NAMES.length;i++){final int n=i;row(ScreenSaverMedia.LANDSCAPE_NAMES[i],getSharedPreferences("screensaver",0).getInt("landscape",0)==n?"✓":"",()->{getSharedPreferences("screensaver",0).edit().putInt("landscape",n).apply();render();});}break;
             case "remotes":
                 row("Bluetooth","Pair or Configure",()->system(Settings.ACTION_BLUETOOTH_SETTINGS));row("Keyboard Settings","",()->system(Settings.ACTION_INPUT_METHOD_SETTINGS));group("CONNECTED DEVICES");for(int id:InputDevice.getDeviceIds()){InputDevice d=InputDevice.getDevice(id);if(d!=null&&!d.isVirtual())info(d.getName(),"");}break;
             case "apps":
@@ -119,11 +137,25 @@ public class SettingsActivity extends Activity {
         row("Avatar",Profiles.COLOR_NAMES[Math.floorMod(p.color,Profiles.COLORS.length)],()->TvDialog.choose(this,"Choose Avatar",Profiles.COLOR_NAMES,which->{p.color=which;Profiles.update(this,p);render();}));
         if(Profiles.list(this).size()>1)row("Remove Profile","",()->TvDialog.confirm(this,"Remove "+p.name+"?","This removes this profile’s launcher layout and photo list.","Remove",()->{Profiles.delete(this,id);section="profiles";render();}));
     }
-    String wallpaperLabel(String value){if(value.startsWith("landscape-")){try{return "Aerial "+(Integer.parseInt(value.substring(10))+1);}catch(Exception ignored){}}return value.equals("light")?"Light":"Dark";}
+    String wallpaperLabel(String value){if(value.startsWith("landscape-")){try{return "Landscape "+(Integer.parseInt(value.substring(10))+1);}catch(Exception ignored){}}if(value.endsWith(".jpg"))return "Mountain at Sunset";return value.equals("light")?"Light":"Dark";}
+    String sleepAfterLabel(){int minutes=SleepReceiver.timerLeft(this);return minutes>0?minutes+" min":"Never";}
+    void sleepAfter(){String[] labels={"Never","15 minutes","30 minutes","1 hour","2 hours"};int[] minutes={0,15,30,60,120};TvDialog.choose(this,"Sleep After",labels,which->{if(minutes[which]>0&&!SleepReceiver.canSleep(this)){Perms.requestAdmin(this);return;}SleepReceiver.setTimer(this,minutes[which]);render();});}
+    void restrictions(){TvDialog.confirm(this,"Restrictions Unavailable","Android TV does not expose tvOS Restrictions controls to launcher apps. Use the parental controls provided by this TV.","Done",()->{});}
+    String region(){String country=java.util.Locale.getDefault().getDisplayCountry(java.util.Locale.getDefault());return country.isEmpty()?"System":country;}
+    boolean automaticTime(){try{return android.provider.Settings.Global.getInt(getContentResolver(),android.provider.Settings.Global.AUTO_TIME,0)==1;}catch(Exception ignored){return false;}}
     void startup(){List<String[]> apps=Startup.apps(this);List<String> names=new ArrayList<>();names.add("Home Screen");for(String[] entry:apps)names.add(entry[1]);TvDialog.choose(this,"Startup App",names.toArray(new String[0]),w->{if(w==0)Startup.set(this,"","Home Screen");else Startup.set(this,"app:"+apps.get(w-1)[0],apps.get(w-1)[1]);render();});}
     void group(String label){TextView t=TvStyle.text(this,label,12,"semibold");t.setTextColor(TvStyle.SECONDARY);t.setPadding(u(16),u(20),0,u(12));list.addView(t);}
     void row(String title,String value,Runnable action){
-        boolean navigable=section.equals("root")||value.isEmpty()||value.equals("Configure")||value.equals("Choose")||value.equals("Pair or Configure")||title.equals("Startup App")||title.equals("Wallpaper")||title.equals("Start After")||title.equals("Source")||title.equals("Avatar")||title.equals("Name");
+        boolean navigable=section.equals("root")||value.isEmpty()||value.equals("Configure")||value.equals("Choose")||value.equals("Pair or Configure")
+                ||title.equals("Startup App")||title.equals("Wallpaper")||title.equals("Start After")||title.equals("Sleep After")
+                ||title.equals("Source")||title.equals("Avatar")||title.equals("Name")||title.equals("Language")
+                ||title.equals("Keyboard Layout")||title.equals("Dictation")||title.equals("Region")
+                ||title.equals("Background App Activity")||title.equals("Set Automatically")||title.equals("Time Zone")
+                ||title.equals("Time Format")||title.equals("Manage Storage")||title.equals("Apps on Home")
+                ||title.equals("Home App")||title.equals("Movie Database")
+                ||title.equals("System Screen Saver")||title.equals("Resolution")||title.equals("Audio Output")
+                ||title.equals("Subtitles and Captioning")||title.equals("Wi-Fi")||title.equals("System Update")
+                ||title.equals("Sleep and Power")||title.equals("TV App Artwork")||title.equals("Do Not Disturb and Media");
         ShellStyle.PreferenceRow row=new ShellStyle.PreferenceRow(this,title,value,navigable);
         row.setOnClickListener(view->action.run());
         row.setFocusObserver((view,focused)->{if(focused)restore=title;});

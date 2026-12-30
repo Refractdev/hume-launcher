@@ -9,6 +9,8 @@ import java.util.*;
 /** Optional downloadable NASA footage. No video payload is included in the APK. */
 final class ScreenSaverMedia {
     static final String ID="orbit-2025";
+    static final String[] LANDSCAPE_IDS={"landscape-0","landscape-1","landscape-2","landscape-3","landscape-4","fiery-mountain-reflections-at-sunset-ol-3840x2400.jpg"};
+    static final String[] LANDSCAPE_NAMES={"Landscape 1","Landscape 2","Landscape 3","Landscape 4","Landscape 5","Mountain at Sunset"};
     static final String URL="https://upload.wikimedia.org/wikipedia/commons/5/53/Five_Minutes_in_Orbit_%28154728%29.webm";
     static final String SOURCE="https://commons.wikimedia.org/wiki/File:Five_Minutes_in_Orbit_%28154728%29.webm";
     static final long LIMIT=128L*1024*1024;

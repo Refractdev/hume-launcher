@@ -17,7 +17,7 @@ public class SetupActivity extends Activity {
     protected void onCreate(Bundle state){super.onCreate(state);Clicks.init(this);Motion.init(this);if(state!=null)step=state.getInt("step");}
     protected void onResume(){super.onResume();render();}
     void render(){
-        root=TvStyle.frame(this);root.setBackground(ShellStyle.background());
+        root=TvStyle.frame(this);ShellBackdrop.apply(this,root,0x6813181F);
         FrameLayout page=TvStyle.frame(this);root.addView(page,new FrameLayout.LayoutParams(-1,-1));
         String[] titles={"Hello","Make Yourself at Home","Your Home Screen","Make It Yours","Ready for Your TV","Welcome Home"};
         String[] notes={"A new home for your TV.","Choose the name for your local profile.","Choose which apps appear. Hidden apps stay installed.","Choose the size and feel that work for you.","Set tvappOS as your Home app. Extra permissions are optional.","Your apps, your layout, your screen."};

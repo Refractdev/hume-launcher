@@ -65,7 +65,7 @@ final class TopShelf {
         indicator(false);wordmark.setImageDrawable(null);albumCover.setImageDrawable(null);albumTitle.setText("");albumArtist.setText("");front.animate().cancel();back.animate().cancel();
         String wallpaper=a.prefs.getString("wallpaper","landscape-0");neutralWallpaper=wallpaper;int request=++generation;
         Bitmap fallback=MainActivity.makeWallpaperBase(wallpaper);front.setImageBitmap(fallback);((FocalImageView)front).focal(.5f,.5f);front.setAlpha(1f);back.setImageDrawable(null);blurred=null;ClassicMaterial.changed();title.setText("");
-        if(wallpaper.startsWith("landscape-"))worker.execute(()->{Bitmap image=ShelfArtwork.image(a,wallpaper,a.screenW);if(image==null)image=fallback;int width=Ui.blurWidth(a);Bitmap diffuse=Ui.blur(image,width,Math.round(width*9f/16f),Math.max(8,width/64),3);Bitmap finalImage=image,finalBlur=diffuse;a.handler.post(()->{if(!alive||request!=generation)return;front.setImageBitmap(finalImage);blurred=finalBlur;ClassicMaterial.changed();if(a.home!=null)a.home.onBackdropChanged();});});
+        if(wallpaper.startsWith("landscape-")||wallpaper.endsWith(".jpg"))worker.execute(()->{Bitmap image=ShelfArtwork.image(a,wallpaper,a.screenW);if(image==null)image=fallback;int width=Ui.blurWidth(a);Bitmap diffuse=Ui.blur(image,width,Math.round(width*9f/16f),Math.max(8,width/64),3);Bitmap finalImage=image,finalBlur=diffuse;a.handler.post(()->{if(!alive||request!=generation)return;front.setImageBitmap(finalImage);blurred=finalBlur;ClassicMaterial.changed();if(a.home!=null)a.home.onBackdropChanged();});});
     }
     void display(int request){
         if(items.isEmpty())return;Suggestions.Item item=items.get(index);MainActivity.AppEntry selected=owner;
@@ -74,7 +74,7 @@ final class TopShelf {
             boolean appBrand=item.layout.equals("app-brand");Bitmap raw;
             if(appBrand){android.graphics.drawable.Drawable art=IconPack.artwork(a,item.backdrop.substring("icon:".length()),a.dp(420));raw=art instanceof android.graphics.drawable.BitmapDrawable?((android.graphics.drawable.BitmapDrawable)art).getBitmap():null;}else raw=Suggestions.image(a,item.backdrop,"original",ImageBudget.artworkWidth(a.screenW));
             Bitmap frame=raw;
-            if(appBrand){String wallpaper=a.prefs.getString("wallpaper","landscape-0");Bitmap scene=wallpaper.startsWith("landscape-")?ShelfArtwork.image(a,wallpaper,a.screenW):null;frame=scene==null?MainActivity.makeWallpaperBase(wallpaper):scene;}
+            if(appBrand){String wallpaper=a.prefs.getString("wallpaper","landscape-0");Bitmap scene=wallpaper.startsWith("landscape-")||wallpaper.endsWith(".jpg")?ShelfArtwork.image(a,wallpaper,a.screenW):null;frame=scene==null?MainActivity.makeWallpaperBase(wallpaper):scene;}
             if(raw!=null&&(item.layout.equals("album")||item.layout.equals("brand")))frame=Ui.blur(raw,320,180,6,3);
             Bitmap logo=item.logo==null||item.logo.isEmpty()?null:Suggestions.image(a,item.logo,"",a.dp(620));
             int blurWidth=Ui.blurWidth(a);Bitmap blur=frame==null?null:Ui.blur((raw!=null&&(item.layout.equals("album")||item.layout.equals("brand")))?raw:frame,blurWidth,Math.round(blurWidth*9f/16f),Math.max(8,blurWidth/68),3);final Bitmap result=frame;final Bitmap sharpCover=raw;

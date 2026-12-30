@@ -65,6 +65,18 @@
               1
             ]
           }
+        },
+        {
+          "art": "brad-pitt-as-sonny-hayes-in-f1-movie-xh-3840x2400.jpg",
+          "title": "F1",
+          "focalX": 0.58,
+          "focalY": 0.48
+        },
+        {
+          "art": "the-odyssey-movie-ly-5120x2880.jpg",
+          "title": "The Odyssey",
+          "focalX": 0.5,
+          "focalY": 0.48
         }
       ]
     },
@@ -102,6 +114,12 @@
               1
             ]
           }
+        },
+        {
+          "art": "spiderman-into-the-spider-verse-2018-movie-ey-3840x2400.jpg",
+          "title": "Spider-Man: Into the Spider-Verse",
+          "focalX": 0.5,
+          "focalY": 0.5
         }
       ]
     },
@@ -150,6 +168,18 @@
           ],
           "focalX": 0.5,
           "focalY": 0.5
+        },
+        {
+          "art": "captain-america-avengers-doomsday-4k-3840x2160.jpg",
+          "title": "Avengers: Doomsday",
+          "focalX": 0.5,
+          "focalY": 0.48
+        },
+        {
+          "art": "doctor-doom-mask-under-green-hood-marvel-avengers-doomsday-movies-2026-ly-3840x2400.jpg",
+          "title": "Avengers: Doomsday",
+          "focalX": 0.49,
+          "focalY": 0.47
         }
       ]
     },
@@ -186,6 +216,12 @@
               1
             ]
           }
+        },
+        {
+          "art": "robert-pattinson-is-james-bond-2027-0v-3840x2400.jpg",
+          "title": "James Bond",
+          "focalX": 0.65,
+          "focalY": 0.45
         }
       ]
     },
@@ -315,6 +351,12 @@
               1
             ]
           }
+        },
+        {
+          "art": "fiery-mountain-reflections-at-sunset-ol-3840x2400.jpg",
+          "title": "Mountain at Sunset",
+          "focalX": 0.5,
+          "focalY": 0.4
         }
       ]
     },
@@ -350,6 +392,12 @@
               1
             ]
           }
+        },
+        {
+          "art": "lucia-caminos-x-jason-duval-in-gta-6-gc-3840x2400.jpg",
+          "title": "Grand Theft Auto VI",
+          "focalX": 0.52,
+          "focalY": 0.48
         }
       ]
     },
@@ -426,6 +474,28 @@
               "height": 595
             }
           ]
+        }
+      ]
+    },
+    {
+      "owners": [],
+      "labels": [
+        "Max",
+        "HBO Max"
+      ],
+      "layout": "cinematic",
+      "items": [
+        {
+          "art": "the-batman-2022-red-0w-5120x2880.jpg",
+          "title": "The Batman",
+          "focalX": 0.5,
+          "focalY": 0.5
+        },
+        {
+          "art": "superman-official-poster-2025-ef-7680x4320.jpg",
+          "title": "Superman",
+          "focalX": 0.55,
+          "focalY": 0.5
         }
       ]
     }

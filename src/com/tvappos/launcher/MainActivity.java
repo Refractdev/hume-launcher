@@ -78,7 +78,7 @@ public class MainActivity extends Activity {
         if(entry.key.equals("native:search")){showSearch("");return;}
         if(entry.launch==null)return;launching=true;noteLaunched(entry.pkg);noteRecent(entry.key);
         launchFX.start(origin,entry,()->startSafe(entry.launch));
-        handler.postDelayed(()->launching=false,500);
+        handler.postDelayed(()->launching=false,ShellMotion.LAUNCH_UNLOCK_MS);
     }
     void startSafe(Intent intent){if(intent==null)return;try{startActivity(intent);overridePendingTransition(android.R.anim.fade_in,android.R.anim.fade_out);}catch(ActivityNotFoundException|SecurityException e){launching=false;toast("This app is unavailable");}}
     void noteLaunched(String pkg){if(pkg==null||pkg.isEmpty()||pkg.equals(getPackageName()))return;List<String> recent=new ArrayList<>(Arrays.asList(getSharedPreferences("clean",0).getString("recent","").split(",")));recent.remove("");recent.remove(pkg);recent.add(0,pkg);while(recent.size()>10)recent.remove(recent.size()-1);getSharedPreferences("clean",0).edit().putString("recent",android.text.TextUtils.join(",",recent)).apply();}
@@ -86,8 +86,8 @@ public class MainActivity extends Activity {
     void showControlCenter(){closeSearch();overlays.controls("General");}
     void showProfilePicker(boolean onWake){closeSearch();overlays.profiles();}
     void switchProfile(String id){closeSearch();overlays.close();Profiles.setCurrent(this,id);home.folder=null;shelf.owner=null;reload(null);}
-    void showSearch(String query){if(search!=null)return;overlays.close();if(shelf.full)shelf.collapse();search=new SearchPanel(this);root.addView(search.layer,match());home.view.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);search.firstKey().requestFocus();search.layer.setAlpha(0);search.layer.animate().alpha(1).setDuration(Motion.d(ShellMotion.SEARCH_ENTER_MS)).start();if(query!=null&&!query.isEmpty())search.setQuery(query);}
-    void closeSearch(){if(search==null)return;SearchPanel old=search;search=null;old.release();old.layer.animate().cancel();old.layer.animate().alpha(0).setDuration(Motion.d(ShellMotion.SEARCH_EXIT_MS)).withEndAction(()->root.removeView(old.layer)).start();handler.postDelayed(()->root.removeView(old.layer),Math.max(1,Motion.d(ShellMotion.SEARCH_CLEANUP_MS)));home.view.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);home.restoreFocus();}
+    void showSearch(String query){if(search!=null)return;overlays.close();shelf.pause();if(shelf.full)shelf.collapse();search=new SearchPanel(this);root.addView(search.layer,match());home.view.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);search.firstKey().requestFocus();search.layer.setAlpha(0);search.layer.animate().alpha(1).setDuration(Motion.d(ShellMotion.SEARCH_ENTER_MS)).setInterpolator(Motion.SETTLE).start();if(query!=null&&!query.isEmpty())search.setQuery(query);}
+    void closeSearch(){if(search==null)return;SearchPanel old=search;search=null;old.release();old.layer.animate().cancel();old.layer.animate().alpha(0).setDuration(Motion.d(ShellMotion.SEARCH_EXIT_MS)).setInterpolator(Motion.SETTLE).withEndAction(()->root.removeView(old.layer)).start();handler.postDelayed(()->root.removeView(old.layer),Math.max(1,Motion.d(ShellMotion.SEARCH_CLEANUP_MS)));home.view.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);home.restoreFocus();}
     void addBlurredBackdrop(FrameLayout layer,int dim){
         ImageView diffuse=new ImageView(this);diffuse.setBackground(TvStyle.backdrop(this));ClassicMaterial.alignBackdrop(this,diffuse);layer.addView(diffuse,match());boolean opaque=prefs.getBoolean("reduce_transparency",false);
         View veil=new View(this);veil.setBackgroundColor(opaque?TvStyle.BACKGROUND:dim);layer.addView(veil,match());
@@ -102,7 +102,7 @@ public class MainActivity extends Activity {
             }
             if(backHeld){if(event.getAction()==KeyEvent.ACTION_UP)backHeld=false;return true;}
         }
-        if(key==KeyEvent.KEYCODE_MENU){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){if(menuPending)handler.removeCallbacks(menuTap);menuHeld=false;handler.postDelayed(menuHold,600);}else if(event.getAction()==KeyEvent.ACTION_UP){handler.removeCallbacks(menuHold);if(!menuHeld){if(menuPending){handler.removeCallbacks(menuTap);menuPending=false;overlays.switcher();}else{menuPending=true;handler.postDelayed(menuTap,350);}}}return true;}
+        if(key==KeyEvent.KEYCODE_MENU){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){if(menuPending)handler.removeCallbacks(menuTap);menuHeld=false;handler.postDelayed(menuHold,ShellMotion.MENU_HOLD_MS);}else if(event.getAction()==KeyEvent.ACTION_UP){handler.removeCallbacks(menuHold);if(!menuHeld){if(menuPending){handler.removeCallbacks(menuTap);menuPending=false;overlays.switcher();}else{menuPending=true;handler.postDelayed(menuTap,ShellMotion.MENU_TAP_MS);}}}return true;}
         if(key==KeyEvent.KEYCODE_APP_SWITCH&&event.getAction()==KeyEvent.ACTION_DOWN){overlays.switcher();return true;}
         if(key==KeyEvent.KEYCODE_SEARCH&&event.getAction()==KeyEvent.ACTION_DOWN){showSearch("");return true;}
         if(search!=null&&search.dispatch(event))return true;
@@ -110,13 +110,13 @@ public class MainActivity extends Activity {
         if(search==null&&!overlays.opened()&&home.keys(event))return true;
         return super.dispatchKeyEvent(event)||Clicks.moveFocus(getWindow(),event);
     }
-    public void onBackPressed(){if(search!=null){closeSearch();return;}if(overlays.opened()){overlays.back();return;}if(home.moving){home.finishMove(false);return;}if(shelf.full){shelf.collapse();return;}if(home.folder!=null){home.closeFolder();return;}if(home.focused==0&&!home.tiles.isEmpty()&&home.tiles.get(0).hasFocus()){startSafe(new Intent(this,ScreenSaverActivity.class));return;}home.focused=0;home.restoreFocus();}
+    public void onBackPressed(){if(search!=null){closeSearch();return;}if(overlays.opened()){overlays.back();return;}if(home.moving){home.finishMove(false);return;}if(shelf.full){shelf.collapse();return;}if(home.folder!=null){home.closeFolder();return;}home.focused=0;home.restoreFocus();}
     void chooseShelfArt(String key){artTarget=key;Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);if(pick.resolveActivity(getPackageManager())!=null)startActivityForResult(pick,81);else TvDialog.confirm(this,"Photo Picker Unavailable","No photo picker is installed on this TV.","Done",()->{});}
     protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(search!=null&&request==SearchPanel.REQ_VOICE&&result==RESULT_OK)search.onVoice(data);if(request==81&&result==RESULT_OK&&data!=null&&data.getData()!=null&&!artTarget.isEmpty()){try{getContentResolver().takePersistableUriPermission(data.getData(),Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(SecurityException ignored){}prefs.edit().putString("shelf_art:"+artTarget,data.getData().toString()).apply();shelf.owner=null;home.restoreFocus();}}
 
     public void onRequestPermissionsResult(int code,String[] permissions,int[] grants){super.onRequestPermissionsResult(code,permissions,grants);if(search!=null&&code==SearchPanel.REQ_MIC)search.onMicPermission(grants.length>0&&grants[0]==android.content.pm.PackageManager.PERMISSION_GRANTED);}
     void registerChanges(){
-        packages=new BroadcastReceiver(){public void onReceive(Context c,Intent i){handler.removeCallbacks(reloadApps);handler.postDelayed(reloadApps,350);}};IntentFilter f=new IntentFilter();f.addAction(Intent.ACTION_PACKAGE_ADDED);f.addAction(Intent.ACTION_PACKAGE_REMOVED);f.addAction(Intent.ACTION_PACKAGE_CHANGED);f.addDataScheme("package");registerReceiver(packages,f);
+        packages=new BroadcastReceiver(){public void onReceive(Context c,Intent i){handler.removeCallbacks(reloadApps);handler.postDelayed(reloadApps,ShellMotion.PACKAGE_RELOAD_MS);}};IntentFilter f=new IntentFilter();f.addAction(Intent.ACTION_PACKAGE_ADDED);f.addAction(Intent.ACTION_PACKAGE_REMOVED);f.addAction(Intent.ACTION_PACKAGE_CHANGED);f.addDataScheme("package");registerReceiver(packages,f);
         wake=new BroadcastReceiver(){public void onReceive(Context c,Intent i){wakePrompt=true;if(active&&Profiles.askOnWake(c)&&Profiles.list(c).size()>1){wakePrompt=false;overlays.profiles();}}};registerReceiver(wake,new IntentFilter(Intent.ACTION_SCREEN_ON));
     }
     protected void onDestroy(){alive=false;loadGeneration++;handler.removeCallbacksAndMessages(null);if(search!=null)search.release();overlays.dispose();launchFX.cancel();home.destroy();shelf.destroy();worker.shutdownNow();if(packages!=null)unregisterReceiver(packages);if(wake!=null)unregisterReceiver(wake);super.onDestroy();}

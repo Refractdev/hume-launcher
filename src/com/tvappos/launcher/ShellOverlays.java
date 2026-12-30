@@ -21,28 +21,29 @@ final class ShellOverlays {
     String lastControl="power",controlsTab="";
     MediaController media;MediaController.Callback mediaCallback;
     final android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper());
-    final Runnable mediaTick=new Runnable(){public void run(){if(layer!=null&&media!=null){updateProgress();handler.postDelayed(this,1000);}}};
+    final Runnable mediaTick=new Runnable(){public void run(){if(layer!=null&&media!=null){updateProgress();handler.postDelayed(this,ShellMotion.MEDIA_REFRESH_MS);}}};
     TextView mediaProgress;FrameLayout mediaTrack;View mediaFill;
     ShellOverlays(MainActivity a){this.a=a;}
     boolean opened(){return layer!=null;}
     void begin(int tint){begin(tint,true);}
     void begin(int tint,boolean blur){
         if(a.search!=null)a.closeSearch();
+        a.shelf.pause();
         recentAppsOpen=false;
         a.home.status.setVisibility(View.VISIBLE);controlsTab="";releaseMedia();if(layer!=null){a.root.removeView(layer);layer=null;}else returnTo=a.getCurrentFocus();
         layer=new FrameLayout(a);layer.setClipChildren(false);layer.setClipToPadding(false);layer.setClickable(true);if(blur)a.addBlurredBackdrop(layer,tint);else layer.setBackgroundColor(tint);a.root.addView(layer,a.match());
         a.home.view.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);a.shelf.view.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
-        layer.setAlpha(0);layer.animate().alpha(1).setDuration(Motion.d(ShellMotion.OVERLAY_ENTER_MS)).start();Clicks.quiet(layer);
+        layer.setAlpha(0);layer.animate().alpha(1).setDuration(Motion.d(ShellMotion.OVERLAY_ENTER_MS)).setInterpolator(Motion.SETTLE).start();Clicks.quiet(layer);
     }
     void close(){
         recentAppsOpen=false;
-        releaseMedia();if(layer==null)return;FrameLayout old=layer;layer=null;old.animate().cancel();old.animate().alpha(0).setDuration(Motion.d(ShellMotion.OVERLAY_EXIT_MS)).withEndAction(()->a.root.removeView(old)).start();a.handler.postDelayed(()->{if(old!=layer)a.root.removeView(old);},Math.max(1,Motion.d(ShellMotion.OVERLAY_CLEANUP_MS)));a.home.status.setVisibility(View.VISIBLE);
+        releaseMedia();if(layer==null)return;FrameLayout old=layer;layer=null;old.animate().cancel();old.animate().alpha(0).setDuration(Motion.d(ShellMotion.OVERLAY_EXIT_MS)).setInterpolator(Motion.SETTLE).withEndAction(()->a.root.removeView(old)).start();a.handler.postDelayed(()->{if(old!=layer)a.root.removeView(old);},Math.max(1,Motion.d(ShellMotion.OVERLAY_CLEANUP_MS)));a.home.status.setVisibility(View.VISIBLE);
         a.home.view.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);a.shelf.view.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         if(returnTo!=null&&returnTo.isAttachedToWindow()&&returnTo.isFocusable())returnTo.requestFocus();else a.home.restoreFocus();returnTo=null;
     }
     void dispose(){releaseMedia();if(layer!=null)a.root.removeView(layer);layer=null;returnTo=null;}
     LinearLayout panel(String title,int width){
-        LinearLayout p=new LinearLayout(a);p.setOrientation(1);p.setClipChildren(false);p.setPadding(a.dp(25),a.dp(24),a.dp(25),a.dp(24));p.setBackground(TvStyle.material(a,0xC62A2C31,25));
+        LinearLayout p=new LinearLayout(a);p.setOrientation(1);p.setClipChildren(false);p.setPadding(a.dp(25),a.dp(24),a.dp(25),a.dp(24));p.setBackground(ShellStyle.panel(a,0x9830353B,25));
         TextView heading=TvStyle.text(a,title,24,"semibold");heading.setGravity(Gravity.CENTER);heading.setPadding(0,0,0,a.dp(21));p.addView(heading);
         FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(a.dp(width),-2,Gravity.CENTER);layer.addView(p,lp);return p;
     }
@@ -154,7 +155,7 @@ final class ShellOverlays {
         TextView name=TvStyle.text(a,title,18,"semibold");name.setMaxLines(2);col.addView(name);String artist=metadata==null?"":safe(metadata.getText(MediaMetadata.METADATA_KEY_ARTIST));if(!artist.isEmpty()){TextView by=TvStyle.text(a,artist,14,"regular");by.setTextColor(TvStyle.SECONDARY);by.setPadding(0,a.dp(8),0,a.dp(12));col.addView(by);}mediaTrack=new FrameLayout(a);mediaTrack.setBackground(TvStyle.rounded(a,0x4AFFFFFF,3));mediaFill=new View(a);mediaFill.setBackground(TvStyle.rounded(a,0xFFF4F4F5,3));mediaTrack.addView(mediaFill,new FrameLayout.LayoutParams(0,-1));LinearLayout.LayoutParams trackLp=new LinearLayout.LayoutParams(-1,a.dp(4));trackLp.topMargin=a.dp(11);col.addView(mediaTrack,trackLp);mediaProgress=TvStyle.text(a,"",12,"regular");mediaProgress.setPadding(0,a.dp(8),0,a.dp(10));col.addView(mediaProgress);updateProgress();
         LinearLayout buttons=new LinearLayout(a);long actions=state==null?0:state.getActions();if((actions&PlaybackState.ACTION_SKIP_TO_PREVIOUS)!=0)mediaButton(buttons,"Previous","previous",()->controller.getTransportControls().skipToPrevious());
         boolean playing=state!=null&&state.getState()==PlaybackState.STATE_PLAYING;long required=playing?PlaybackState.ACTION_PAUSE:PlaybackState.ACTION_PLAY;if((actions&(required|PlaybackState.ACTION_PLAY_PAUSE))!=0)mediaButton(buttons,playing?"Pause":"Play",playing?"pause":"play",()->{if(playing)controller.getTransportControls().pause();else controller.getTransportControls().play();});if((actions&PlaybackState.ACTION_SKIP_TO_NEXT)!=0)mediaButton(buttons,"Next","next",()->controller.getTransportControls().skipToNext());col.addView(buttons);body.addView(col,new FrameLayout.LayoutParams(-1,-2));if(buttons.getChildCount()>0)buttons.getChildAt(0).requestFocus();else body.getRootView().findFocus();
-        mediaCallback=new MediaController.Callback(){public void onMetadataChanged(MediaMetadata data){refresh();}public void onPlaybackStateChanged(PlaybackState data){refresh();}public void onSessionDestroyed(){controls("General");}void refresh(){handler.post(()->{if(layer!=null&&media==controller)controls("Playing");});}};controller.registerCallback(mediaCallback,handler);handler.postDelayed(mediaTick,1000);
+        mediaCallback=new MediaController.Callback(){public void onMetadataChanged(MediaMetadata data){refresh();}public void onPlaybackStateChanged(PlaybackState data){refresh();}public void onSessionDestroyed(){controls("General");}void refresh(){handler.post(()->{if(layer!=null&&media==controller)controls("Playing");});}};controller.registerCallback(mediaCallback,handler);handler.postDelayed(mediaTick,ShellMotion.MEDIA_REFRESH_MS);
     }
     void mediaButton(LinearLayout row,String description,String glyph,Runnable action){FocusCard button=new FocusCard(a);button.focusScale=1.07f;button.setFocusable(true);button.setClickable(true);button.setContentDescription(description);button.setBackground(TvStyle.rounded(a,0x30232629,16));ImageView image=new ImageView(a);image.setImageBitmap(Glyphs.get(glyph,a.dp(23),Color.WHITE));button.addView(image,new FrameLayout.LayoutParams(a.dp(25),a.dp(25),Gravity.CENTER));button.setOnFocusChangeListener((v,on)->{button.focused(on);button.setBackground(TvStyle.rounded(a,on?0xFFF4F4F5:0x30232629,16));image.setImageBitmap(Glyphs.get(glyph,a.dp(23),on?0xFF17181A:Color.WHITE));});button.setOnClickListener(v->action.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,a.dp(43),1);lp.setMargins(a.dp(3),0,a.dp(3),0);row.addView(button,lp);}
     void switcher(){switcher(0);}
